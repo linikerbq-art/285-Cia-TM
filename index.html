@@ -86,7 +86,7 @@
     <div id="uploadDashboard" class="hidden space-y-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
         <h2 class="text-base font-extrabold text-white mb-1">Atualizar Documentos (PDF)</h2>
-        <p class="text-xs text-slate-400 mb-4">Novas datas da Carta de Operações são somadas às existentes sem apagar as anteriores. Militares transferidos aparecem apenas na equipe em que estão escalados no dia.</p>
+        <p class="text-xs text-slate-400 mb-4">Na Carta de Operações, novas datas são somadas às anteriores e datas já existentes no novo PDF são substituídas pelo último arquivo enviado.</p>
 
         <div class="space-y-4">
           <!-- Upload Escala -->
@@ -124,18 +124,20 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    const STORAGE_KEY = "cia285_painel_dados_v2";
+    const STORAGE_KEY = "cia285_painel_dados_v3";
 
+    // Tabela HORÁRIO DE EMPENHO conforme PDF 12 - ESCALA DE DEZEMBRO.xlsx
     const HORARIOS_LEGENDA = {
-      "1": "08:00h às 12:00h e 13:30h às 17:00h",
-      "6": "08:00h às 12:00h e 13:30h às 17:00h (Adm)",
-      "7": "08:30h às 13:00h",
-      "8": "17:00h às 03:00h",
-      "9": "16:00h às 00:00h",
+      "1": "14:00H ÀS 00:00H",
+      "6": "08:00H ÀS 12:00H E 13:30H ÀS 17:00H",
+      "7": "08:30H ÀS 13:00H",
+      "8": "17:00H ÀS 03:00H",
+      "9": "16:00H ÀS 00:00H",
       "F": "Folga",
       "FE": "Férias",
       "DI": "Dispensa",
-      "TPB": "Treinamento Policial Básico"
+      "TPB": "Treinamento Policial Básico",
+      "S": "Supervisão"
     };
 
     const DEFAULT_DATA = {
@@ -153,17 +155,18 @@
         "BRAVO": [
           { militar: "SGT MEDEIROS", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
           { militar: "SD FONSECA", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
-          { militar: "SD NATÁLIA", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"TPB",8:"FE",9:"FE",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } }
+          { militar: "SD NATÁLIA", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"F",7:"TPB",8:"FE",9:"FE",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } }
         ],
         "DELTA": [
           { militar: "SGT VARGAS", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
           { militar: "CB FAGNER", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
           { militar: "CB BATALHA", dias: { 1:"FE",2:"FE",3:"FE",4:"FE",5:"FE",6:"FE",7:"FE",8:"FE",9:"FE",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
-          { militar: "CB GOMES", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } }
+          { militar: "CB GOMES", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F" } }
         ],
         "GEPMOR BRAVO": [
           { militar: "SGT CORDEIRO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"DI",7:"F",8:"DI",9:"F",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } },
-          { militar: "CB BRUNO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"TPB",8:"FE",9:"FE",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } },
+          { militar: "CB BRUNO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"F",7:"TPB",8:"FE",9:"FE",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } },
+          { militar: "CB GOMES", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
           { militar: "SD BALZO", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
           { militar: "SD TAVARES", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } }
         ]
@@ -214,6 +217,4 @@
         { data: "2026-12-20", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "INDUSTRIAL (BECO DO ZANGA)", horario: "14:00 às 14:30", apoio: "GEPMOR" }
       ],
       egressos: [
-        { data: "2026-12-02", equipe: "ECHO", nome: "JOÃO PEDRO PEREIRA DA SILVA", endereco: "Ubá/MG" },
-        { data: "2026-12-05", equipe: "ECHO", nome: "WILLIAN MARTINS JÚNIOR", endereco: "Ubá/MG" },
-        
+        { data: "2026-12-02", equipe: "ECHO", nome: "JOÃO PEDRO
