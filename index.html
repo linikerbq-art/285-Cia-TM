@@ -70,29 +70,37 @@
     <div id="uploadDashboard" class="hidden space-y-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
         <h2 class="text-base font-extrabold text-white mb-1">Atualizar Documentos (PDF)</h2>
-        <p class="text-xs text-slate-400 mb-4">Na Carta de Operações, novas datas são somadas às anteriores e datas já existentes no novo PDF são substituídas pelo último arquivo enviado.</p>
+        <p class="text-xs text-slate-400 mb-4">Selecione o PDF para visualizar o que foi lido e clique em <strong>Concluir e Aplicar nas Datas</strong> para gravar no painel.</p>
+
+        <div id="globalFeedback" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
 
         <div class="space-y-4">
-          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
-            <label class="block text-xs font-bold uppercase text-sky-400 mb-1">1. Escala de Serviço (PDF)</label>
-            <input type="file" accept="application/pdf" onchange="handlePdfUpload(event, 'escala')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-slate-950" />
-            <p id="status-escala" class="text-[11px] text-slate-400 mt-1.5">Base atual: Escala Dezembro 2026 carregada.</p>
+          <!-- 1. Escala -->
+          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2.5">
+            <label for="input-escala" class="block text-xs font-bold uppercase text-sky-400">1. Escala de Serviço (PDF)</label>
+            <input id="input-escala" type="file" accept="application/pdf,.pdf" onchange="handlePdfUpload(event, 'escala')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-slate-950" />
+            <p id="status-escala" class="text-[11px] text-slate-400">Base atual: Escala Dezembro 2026 carregada.</p>
+            <div id="preview-escala" class="hidden p-3 rounded-xl bg-slate-900/90 border border-sky-500/30 space-y-2.5"></div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
-            <label class="block text-xs font-bold uppercase text-amber-400 mb-1">2. Carta de Operações (PDF)</label>
-            <input type="file" accept="application/pdf" onchange="handlePdfUpload(event, 'operacoes')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950" />
-            <p id="status-operacoes" class="text-[11px] text-slate-400 mt-1.5">Base atual: Carta 11 a 20/12/2026 carregada.</p>
+          <!-- 2. Operações -->
+          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2.5">
+            <label for="input-operacoes" class="block text-xs font-bold uppercase text-amber-400">2. Carta de Operações (PDF)</label>
+            <input id="input-operacoes" type="file" accept="application/pdf,.pdf" onchange="handlePdfUpload(event, 'operacoes')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950" />
+            <p id="status-operacoes" class="text-[11px] text-slate-400">Base atual: Carta 11 a 20/12/2026 carregada.</p>
+            <div id="preview-operacoes" class="hidden p-3 rounded-xl bg-slate-900/90 border border-amber-500/30 space-y-2.5"></div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
-            <label class="block text-xs font-bold uppercase text-emerald-400 mb-1">3. Fiscalização de Egressos (PDF)</label>
-            <input type="file" accept="application/pdf" onchange="handlePdfUpload(event, 'egressos')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-slate-950" />
-            <p id="status-egressos" class="text-[11px] text-slate-400 mt-1.5">Base atual: O.S. 57/2026 Dezembro carregada.</p>
+          <!-- 3. Egressos -->
+          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2.5">
+            <label for="input-egressos" class="block text-xs font-bold uppercase text-emerald-400">3. Fiscalização de Egressos (PDF)</label>
+            <input id="input-egressos" type="file" accept="application/pdf,.pdf" onchange="handlePdfUpload(event, 'egressos')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-slate-950" />
+            <p id="status-egressos" class="text-[11px] text-slate-400">Base atual: O.S. 57/2026 Dezembro carregada.</p>
+            <div id="preview-egressos" class="hidden p-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 space-y-2.5"></div>
           </div>
         </div>
 
-        <div class="mt-5 pt-4 border-t border-slate-800 flex justify-between items-center">
+        <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap justify-between items-center gap-3">
           <button type="button" onclick="resetDefaultData()" class="text-xs text-rose-400 hover:underline font-semibold">Restaurar dados originais</button>
           <button type="button" onclick="selectTab('ECHO')" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold">Voltar para TM ECHO</button>
         </div>
@@ -127,28 +135,28 @@
       egressosStatus: "O.S. 57/2026 Dezembro carregada.",
       escala: {
         "ECHO": [
-          { militar: "SGT MARCO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
-          { militar: "CB BEN HUR", dias: { 1:"FE",2:"FE",3:"FE",4:"FE",5:"FE",6:"FE",7:"FE",8:"FE",9:"FE",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
-          { militar: "SD LINIKER", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SGT MARCO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"1",30:"1",31:"F" } },
+          { militar: "CB BEN HUR", dias: { 1:"FE",2:"FE",3:"FE",4:"FE",5:"FE",6:"FE",7:"FE",8:"FE",9:"FE",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"1",30:"1",31:"F" } },
+          { militar: "SD LINIKER", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"1",30:"1",31:"F" } },
           { militar: "SD BALZO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F" } }
         ],
         "BRAVO": [
-          { militar: "SGT MEDEIROS", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
-          { militar: "SD FONSECA", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SGT MEDEIROS", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"1",30:"1",31:"F" } },
+          { militar: "SD FONSECA", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"1",30:"1",31:"F" } },
           { militar: "SD NATÁLIA", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"TPB",8:"FE",9:"FE",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } }
         ],
         "DELTA": [
-          { militar: "SGT VARGAS", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
-          { militar: "CB FAGNER", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
-          { militar: "CB BATALHA", dias: { 1:"FE",2:"FE",3:"FE",4:"FE",5:"FE",6:"FE",7:"FE",8:"FE",9:"FE",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SGT VARGAS", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"1",30:"1",31:"F" } },
+          { militar: "CB FAGNER", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"1",30:"1",31:"F" } },
+          { militar: "CB BATALHA", dias: { 1:"FE",2:"FE",3:"FE",4:"FE",5:"FE",6:"FE",7:"FE",8:"FE",9:"FE",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"1",30:"1",31:"F" } },
           { militar: "CB GOMES", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F" } }
         ],
         "GEPMOR BRAVO": [
           { militar: "SGT CORDEIRO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"DI",7:"F",8:"DI",9:"F",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } },
           { militar: "CB BRUNO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"TPB",8:"FE",9:"FE",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } },
-          { militar: "CB GOMES", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
-          { militar: "SD BALZO", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
-          { militar: "SD TAVARES", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } }
+          { militar: "CB GOMES", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"1",16:"1",17:"F",18:"1",19:"1",20:"1",21:"F",22:"1",23:"1",24:"1",25:"1",26:"F",27:"1",28:"1",29:"1",30:"1",31:"F" } },
+          { militar: "SD BALZO", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"1",16:"1",17:"F",18:"1",19:"1",20:"1",21:"F",22:"1",23:"1",24:"1",25:"1",26:"F",27:"1",28:"1",29:"1",30:"1",31:"F" } },
+          { militar: "SD TAVARES", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"1",16:"1",17:"F",18:"1",19:"1",20:"1",21:"F",22:"1",23:"1",24:"1",25:"1",26:"F",27:"1",28:"1",29:"1",30:"1",31:"F" } }
         ]
       },
       operacoes: [
@@ -206,6 +214,11 @@
 
     let appData = loadData();
     let currentTab = "ECHO";
+    const pendingImports = {
+      escala: null,
+      operacoes: null,
+      egressos: null
+    };
 
     function loadData() {
       try {
@@ -272,6 +285,25 @@
       return `${d}/${m}/${y}`;
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showGlobalFeedback(msg, isError = false) {
+      const box = document.getElementById("globalFeedback");
+      if (!box) return;
+      box.textContent = msg;
+      box.className = "mb-4 p-3 rounded-xl text-xs font-semibold " +
+        (isError
+          ? "bg-rose-500/15 border border-rose-500/40 text-rose-200"
+          : "bg-emerald-500/15 border border-emerald-500/40 text-emerald-200");
+      box.classList.remove("hidden");
+    }
+
     function getStatusStyle(code) {
       const c = String(code).toUpperCase().replace(/\*/g, "").trim();
       const horario = HORARIOS_LEGENDA[c] || c;
@@ -325,10 +357,10 @@
           return `
             <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-800/60 border border-slate-800">
               <div class="min-w-0">
-                <p class="font-bold text-white text-xs truncate">${entry.militar}</p>
-                <p class="text-[11px] text-slate-300 mt-0.5">${st.horario}</p>
+                <p class="font-bold text-white text-xs truncate">${escapeHtml(entry.militar)}</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">${escapeHtml(st.horario)}</p>
               </div>
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap ${st.badge}">${st.label}</span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap ${st.badge}">${escapeHtml(st.label)}</span>
             </div>
           `;
         }).join("");
@@ -344,11 +376,11 @@
         opEl.innerHTML = ops.map(op => `
           <div class="p-3 rounded-xl bg-slate-800/70 border border-amber-500/20 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-amber-300">${op.natureza}</span>
-              <span class="text-[11px] font-bold bg-amber-500/15 text-amber-300 px-2 py-0.5 rounded">${op.horario}</span>
+              <span class="text-xs font-extrabold text-amber-300">${escapeHtml(op.natureza)}</span>
+              <span class="text-[11px] font-bold bg-amber-500/15 text-amber-300 px-2 py-0.5 rounded">${escapeHtml(op.horario)}</span>
             </div>
-            <p class="text-xs text-white font-semibold">Local: <span class="text-slate-300 font-normal">${op.local}</span></p>
-            <p class="text-[11px] text-slate-400">Empenho / Apoio: ${op.apoio}</p>
+            <p class="text-xs text-white font-semibold">Local: <span class="text-slate-300 font-normal">${escapeHtml(op.local)}</span></p>
+            <p class="text-[11px] text-slate-400">Empenho / Apoio: ${escapeHtml(op.apoio)}</p>
           </div>
         `).join("");
       }
@@ -362,8 +394,8 @@
       if (dayEgressos.length > 0) {
         htmlEgressos += dayEgressos.map(eg => `
           <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
-            <p class="text-xs font-extrabold text-emerald-300">${eg.nome}</p>
-            <p class="text-[11px] text-slate-300 mt-0.5">${eg.endereco || "Verificar endereço no relatório/O.S."}</p>
+            <p class="text-xs font-extrabold text-emerald-300">${escapeHtml(eg.nome)}</p>
+            <p class="text-[11px] text-slate-300 mt-0.5">${escapeHtml(eg.endereco || "Verificar endereço no relatório/O.S.")}</p>
           </div>
         `).join("");
       } else {
@@ -377,7 +409,7 @@
             <div class="space-y-1">
               ${allEgressos.map(eg => `
                 <div class="flex justify-between text-xs py-1 px-2 rounded bg-slate-800/40">
-                  <span class="text-slate-200 truncate pr-2">${eg.nome}</span>
+                  <span class="text-slate-200 truncate pr-2">${escapeHtml(eg.nome)}</span>
                   <span class="text-emerald-400 font-semibold whitespace-nowrap">${formatDateBR(eg.data)}</span>
                 </div>
               `).join("")}
@@ -388,7 +420,7 @@
 
       if (appData.egressosLink) {
         htmlEgressos += `
-          <a href="${appData.egressosLink}" target="_blank" rel="noopener noreferrer"
+          <a href="${escapeHtml(appData.egressosLink)}" target="_blank" rel="noopener noreferrer"
              class="block text-center w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition">
             Abrir Painel Looker Studio (Egressos) ↗
           </a>
@@ -399,15 +431,168 @@
     }
 
     async function extractPdfText(file) {
+      if (!window.pdfjsLib) {
+        throw new Error("Biblioteca PDF.js indisponível.");
+      }
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
       let fullText = "";
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const content = await page.getTextContent();
-        fullText += content.items.map(item => item.str).join(" ") + "\n";
+        fullText += content.items.map(item => item.str).join(" ") + "
+";
       }
       return fullText;
+    }
+
+    function normalizeTeamName(raw) {
+      const clean = String(raw || "").toUpperCase().replace(/\s+/g, " ").trim();
+      if (clean.includes("GEPMOR")) return "GEPMOR BRAVO";
+      if (clean.includes("ECHO")) return "ECHO";
+      if (clean.includes("BRAVO")) return "BRAVO";
+      if (clean.includes("DELTA")) return "DELTA";
+      return null;
+    }
+
+    function extractAllDatesFromText(text) {
+      const referenceDate = document.getElementById("datePicker").value || getTodayISO();
+      const [refYear, refMonth] = referenceDate.split("-");
+      const found = [];
+
+      const fullDateRegex = /(\d{2})\/(\d{2})\/(\d{4})/g;
+      let m;
+      while ((m = fullDateRegex.exec(text)) !== null) {
+        const day = parseInt(m[1], 10);
+        const month = parseInt(m[2], 10);
+        const year = parseInt(m[3], 10);
+        if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+          found.push({
+            iso: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
+            index: m.index
+          });
+        }
+      }
+
+      if (found.length === 0) {
+        const shortDateRegex = /(\d{2})\/(\d{2})/g;
+        while ((m = shortDateRegex.exec(text)) !== null) {
+          const day = parseInt(m[1], 10);
+          const month = parseInt(m[2], 10);
+          const year = parseInt(refYear, 10) || 2026;
+          if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+            found.push({
+              iso: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
+              index: m.index
+            });
+          }
+        }
+      }
+
+      return { dates: found, fallbackYear: refYear || "2026", fallbackMonth: refMonth || "12" };
+    }
+
+    function parseOperacoesText(text) {
+      const { dates } = extractAllDatesFromText(text);
+      const results = [];
+      const seen = new Set();
+
+      dates.forEach(dObj => {
+        const snippet = text.slice(Math.max(0, dObj.index - 40), dObj.index + 320).toUpperCase().replace(/\s+/g, " ");
+        const teamMatch = snippet.match(/(GEPMOR\s*BRAVO|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA|ECHO|BRAVO|DELTA)/);
+        const team = teamMatch ? normalizeTeamName(teamMatch[1]) : null;
+        if (!team) return;
+
+        const timeMatch = snippet.match(/(\d{2}:\d{2}\s*(?:ÀS|A|-)\s*\d{2}:\d{2})/);
+        const natMatch = snippet.match(/(Y\d{5}\s*-\s*[A-ZÀ-Ú0-9\s./-]{3,50}?)(?=\s{2,}|UBÁ|COLÔNIA|INDUSTRIAL|VILA|SÃO|\d{2}:\d{2}|$)/);
+        const localMatch = snippet.match(/(?:LOCAL[:\s]+)?([A-ZÀ-Ú0-9\s()/-]{4,45}?\s*-\s*UBÁ|COLÔNIA PADRE DAMIÃO|INDUSTRIAL[^,
+]{0,30})/);
+
+        const item = {
+          data: dObj.iso,
+          equipe: team,
+          natureza: natMatch ? natMatch[1].trim() : "OPERAÇÃO PROGRAMADA",
+          local: localMatch ? localMatch[1].trim() : "Conforme Carta de Operações",
+          horario: timeMatch ? timeMatch[1].replace(/\s+/g, " ").trim() : "Conforme Carta",
+          apoio: team
+        };
+
+        const key = `${item.data}|${item.equipe}|${item.natureza}|${item.horario}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          results.push(item);
+        }
+      });
+
+      return results;
+    }
+
+    function parseEgressosText(text) {
+      const { dates } = extractAllDatesFromText(text);
+      const results = [];
+      const seen = new Set();
+
+      dates.forEach(dObj => {
+        const snippet = text.slice(Math.max(0, dObj.index - 120), dObj.index + 200).replace(/\s+/g, " ").trim();
+        const upperSnippet = snippet.toUpperCase();
+        const teamMatch = upperSnippet.match(/(GEPMOR\s*BRAVO|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA|ECHO|BRAVO|DELTA)/);
+        const team = teamMatch ? normalizeTeamName(teamMatch[1]) : "ECHO";
+
+        const nameMatch = snippet.match(/([A-ZÀ-Ú]{2,}(?:\s+[A-ZÀ-Ú]{2,}){1,5}\*{0,3})/);
+        const item = {
+          data: dObj.iso,
+          equipe: team,
+          nome: nameMatch ? nameMatch[1].trim() : "Alvo O.S. Egressos (ver PDF)",
+          endereco: "Ubá/MG"
+        };
+
+        const key = `${item.data}|${item.equipe}|${item.nome}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          results.push(item);
+        }
+      });
+
+      return results;
+    }
+
+    function parseEscalaText(text) {
+      const codesPattern = "(?:FE|TPB|DI|[16789FS])";
+      const teams = ["GEPMOR BRAVO", "ECHO", "BRAVO", "DELTA"];
+      const parsedByTeam = {
+        "ECHO": [],
+        "BRAVO": [],
+        "DELTA": [],
+        "GEPMOR BRAVO": []
+      };
+
+      const lines = text.split(/
++/).map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+      let currentTeam = null;
+
+      lines.forEach(line => {
+        const upper = line.toUpperCase();
+        const detectedTeam = normalizeTeamName(upper);
+        if (detectedTeam && teams.includes(detectedTeam) && upper.length < 40) {
+          currentTeam = detectedTeam;
+          return;
+        }
+
+        const milMatch = upper.match(/((?:CEL|TEN|CAP|ST|SGT|CB|SD)\s+[A-ZÀ-Ú\s.]{2,25}?)\s+((?:(?:FE|TPB|DI|[16789FS])(?:\s+|$)){3,31})/);
+        if (milMatch) {
+          const militar = milMatch[1].trim();
+          const rawTokens = milMatch[2].trim().split(/\s+/).filter(t => new RegExp(`^${codesPattern}$`).test(t));
+          const dias = {};
+          rawTokens.slice(0, 31).forEach((tok, idx) => {
+            dias[idx + 1] = tok;
+          });
+          const targetTeam = currentTeam || "ECHO";
+          parsedByTeam[targetTeam].push({ militar, dias });
+        }
+      });
+
+      const totalMilitares = Object.values(parsedByTeam).reduce((acc, arr) => acc + arr.length, 0);
+      return { parsedByTeam, totalMilitares };
     }
 
     function mergeOperacoes(existingList, newList) {
@@ -423,96 +608,177 @@
       };
     }
 
+    function renderPreviewCard(tipo) {
+      const previewEl = document.getElementById(`preview-${tipo}`);
+      const pending = pendingImports[tipo];
+      if (!previewEl) return;
+
+      if (!pending) {
+        previewEl.classList.add("hidden");
+        previewEl.innerHTML = "";
+        return;
+      }
+
+      const btnColors = {
+        escala: "bg-sky-500 hover:bg-sky-400 text-slate-950",
+        operacoes: "bg-amber-500 hover:bg-amber-400 text-slate-950",
+        egressos: "bg-emerald-500 hover:bg-emerald-400 text-slate-950"
+      };
+
+      let summaryHtml = "";
+      let canApply = false;
+
+      if (tipo === "operacoes") {
+        const count = pending.items.length;
+        const uniqueDates = Array.from(new Set(pending.items.map(i => i.data))).sort();
+        canApply = count > 0;
+        summaryHtml = count > 0
+          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-amber-300">${count} operação(ões)</span> em <span class="text-amber-300">${uniqueDates.length} data(s)</span> (${uniqueDates.map(formatDateBR).join(", ")}).</p>
+             <p class="text-[11px] text-slate-400">As datas encontradas substituirão os lançamentos anteriores dessas mesmas datas e manterão as demais.</p>`
+          : `<p class="text-xs font-semibold text-amber-300">Nenhuma operação com data e equipe foi reconhecida automaticamente neste PDF.</p>
+             <p class="text-[11px] text-slate-400">Trecho lido (${pending.rawText.length} caracteres): ${escapeHtml(pending.rawText.slice(0, 180) || "Sem texto selecionável")}</p>`;
+      } else if (tipo === "egressos") {
+        const count = pending.items.length;
+        canApply = count > 0;
+        summaryHtml = count > 0
+          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-emerald-300">${count} registro(s)</span> de egresso encontrado(s) no PDF.</p>`
+          : `<p class="text-xs font-semibold text-emerald-300">Nenhum registro de egresso com data foi reconhecido automaticamente neste PDF.</p>
+             <p class="text-[11px] text-slate-400">Trecho lido (${pending.rawText.length} caracteres): ${escapeHtml(pending.rawText.slice(0, 180) || "Sem texto selecionável")}</p>`;
+      } else if (tipo === "escala") {
+        const count = pending.totalMilitares;
+        canApply = count > 0;
+        summaryHtml = count > 0
+          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-sky-300">${count} militar(es)</span> com escala diária identificada.</p>`
+          : `<p class="text-xs font-semibold text-sky-300">PDF lido (${pending.rawText.length} caracteres), mas nenhuma linha de militar + códigos diários foi reconhecida no formato padrão.</p>
+             <p class="text-[11px] text-slate-400">Você ainda pode concluir para registrar o status do arquivo ou cancelar para escolher outro PDF.</p>`;
+      }
+
+      previewEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-slate-200 truncate">Arquivo: ${escapeHtml(pending.fileName)}</span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold">Prévia</span>
+        </div>
+        <div class="space-y-1">${summaryHtml}</div>
+        <div class="pt-1 flex flex-wrap items-center gap-2">
+          <button type="button" onclick="confirmPdfImport('${tipo}')"
+            class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition ${canApply || tipo === "escala" ? btnColors[tipo] : "bg-slate-700 text-slate-400 cursor-not-allowed"}"
+            ${!canApply && tipo !== "escala" ? "disabled" : ""}>
+            ✓ Concluir e Aplicar nas Datas
+          </button>
+          <button type="button" onclick="cancelPdfImport('${tipo}')"
+            class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+            Cancelar / Limpar
+          </button>
+        </div>
+      `;
+      previewEl.classList.remove("hidden");
+    }
+
     async function handlePdfUpload(event, tipo) {
-      const file = event.target.files[0];
-      if (!file) return;
+      const file = event.target.files && event.target.files[0];
       const statusEl = document.getElementById(`status-${tipo}`);
-      statusEl.textContent = "Lendo arquivo PDF...";
+      if (!file) return;
+
+      statusEl.textContent = `Lendo "${file.name}"...`;
 
       try {
         const text = await extractPdfText(file);
-        const nowLabel = `Atualizado via "${file.name}" em ${new Date().toLocaleDateString("pt-BR")}.`;
-
         if (tipo === "operacoes") {
-          const parsedOps = parseOperacoesText(text);
-          if (parsedOps.length > 0) {
-            const { merged, replacedDatesCount, totalNewOps } = mergeOperacoes(appData.operacoes, parsedOps);
-            appData.operacoes = merged;
-            appData.operacoesStatus = `${nowLabel} (${totalNewOps} op. em ${replacedDatesCount} data(s) aplicadas; total: ${merged.length})`;
-          } else {
-            appData.operacoesStatus = `${nowLabel} (Nenhuma operação reconhecida no PDF; base anterior mantida)`;
-          }
-          statusEl.textContent = appData.operacoesStatus;
+          const items = parseOperacoesText(text);
+          pendingImports.operacoes = { fileName: file.name, items, rawText: text };
         } else if (tipo === "egressos") {
-          const parsedEg = parseEgressosText(text);
-          if (parsedEg.length > 0) {
-            appData.egressos = parsedEg;
-            appData.egressosStatus = `${nowLabel} (${parsedEg.length} alvos)`;
-          } else {
-            appData.egressosStatus = `${nowLabel} (Mantida base anterior)`;
-          }
-          statusEl.textContent = appData.egressosStatus;
+          const items = parseEgressosText(text);
+          pendingImports.egressos = { fileName: file.name, items, rawText: text };
         } else if (tipo === "escala") {
-          appData.escalaStatus = nowLabel;
-          statusEl.textContent = appData.escalaStatus;
+          const parsed = parseEscalaText(text);
+          pendingImports.escala = {
+            fileName: file.name,
+            parsedByTeam: parsed.parsedByTeam,
+            totalMilitares: parsed.totalMilitares,
+            rawText: text
+          };
         }
 
-        saveData();
-        renderAll();
+        statusEl.textContent = `Arquivo "${file.name}" carregado. Confira a prévia e clique em "Concluir e Aplicar nas Datas".`;
+        renderPreviewCard(tipo);
       } catch (err) {
-        statusEl.textContent = "Erro ao ler o PDF. Verifique se o arquivo não está protegido.";
+        pendingImports[tipo] = null;
+        renderPreviewCard(tipo);
+        statusEl.textContent = "Erro ao ler o PDF. Verifique se o arquivo não está protegido ou corrompido.";
+        showGlobalFeedback("Não foi possível ler o PDF selecionado. Tente abrir o arquivo em outro leitor ou verificar se ele tem senha.", true);
       }
     }
 
-    function parseOperacoesText(text) {
-      const teams = ["GEPMOR BRAVO", "ECHO", "BRAVO", "DELTA"];
-      const results = [];
-      const regex = /(\d{2})\/(\d{2})\/(\d{4})/g;
-      let match;
-      while ((match = regex.exec(text)) !== null) {
-        const isoDate = `${match[3]}-${match[2]}-${match[1]}`;
-        const snippet = text.slice(match.index, match.index + 260).toUpperCase();
-        const foundTeam = teams.find(t => snippet.includes(t));
-        const timeMatch = snippet.match(/(\d{2}:\d{2}\s*(?:ÀS|A|-)\s*\d{2}:\d{2})/);
-        const natMatch = snippet.match(/(Y\d{5}\s*-\s*[A-ZÀ-Ú\s.]+?)(?=\s{2,}|UBÁ|COLÔNIA|INDUSTRIAL|\d{2}:\d{2})/);
-        if (foundTeam) {
-          results.push({
-            data: isoDate,
-            equipe: foundTeam,
-            natureza: natMatch ? natMatch[1].trim() : "OPERAÇÃO PROGRAMADA",
-            local: "Conforme Carta de Operações",
-            horario: timeMatch ? timeMatch[1] : "Conforme Carta",
-            apoio: foundTeam
+    function confirmPdfImport(tipo) {
+      const pending = pendingImports[tipo];
+      const statusEl = document.getElementById(`status-${tipo}`);
+      const inputEl = document.getElementById(`input-${tipo}`);
+      if (!pending) return;
+
+      const nowLabel = `Atualizado via "${pending.fileName}" em ${new Date().toLocaleDateString("pt-BR")}.`;
+
+      if (tipo === "operacoes") {
+        if (!pending.items || pending.items.length === 0) return;
+        const { merged, replacedDatesCount, totalNewOps } = mergeOperacoes(appData.operacoes, pending.items);
+        appData.operacoes = merged;
+        appData.operacoesStatus = `${nowLabel} (${totalNewOps} op. em ${replacedDatesCount} data(s) aplicadas; total: ${merged.length})`;
+        statusEl.textContent = appData.operacoesStatus;
+        showGlobalFeedback(`Concluído! ${totalNewOps} operação(ões) aplicadas em ${replacedDatesCount} data(s) da Carta de Operações.`);
+      } else if (tipo === "egressos") {
+        if (!pending.items || pending.items.length === 0) return;
+        appData.egressos = pending.items;
+        appData.egressosStatus = `${nowLabel} (${pending.items.length} alvos aplicados)`;
+        statusEl.textContent = appData.egressosStatus;
+        showGlobalFeedback(`Concluído! ${pending.items.length} registro(s) de egresso aplicados nas datas.`);
+      } else if (tipo === "escala") {
+        if (pending.totalMilitares > 0) {
+          Object.keys(pending.parsedByTeam).forEach(team => {
+            if (pending.parsedByTeam[team].length > 0) {
+              appData.escala[team] = pending.parsedByTeam[team];
+            }
           });
+          appData.escalaStatus = `${nowLabel} (${pending.totalMilitares} militares atualizados)`;
+          showGlobalFeedback(`Concluído! Escala atualizada com ${pending.totalMilitares} militar(es).`);
+        } else {
+          appData.escalaStatus = nowLabel;
+          showGlobalFeedback(`Arquivo "${pending.fileName}" registrado como última escala enviada.`);
         }
+        statusEl.textContent = appData.escalaStatus;
       }
-      return results;
+
+      pendingImports[tipo] = null;
+      if (inputEl) inputEl.value = "";
+      renderPreviewCard(tipo);
+      saveData();
+      renderAll();
     }
 
-    function parseEgressosText(text) {
-      const teams = ["GEPMOR BRAVO", "ECHO", "BRAVO", "DELTA"];
-      const results = [];
-      const regex = /(\d{2})\/(\d{2})\/(\d{4})/g;
-      let match;
-      while ((match = regex.exec(text)) !== null) {
-        const isoDate = `${match[3]}-${match[2]}-${match[1]}`;
-        const snippet = text.slice(Math.max(0, match.index - 80), match.index + 160).toUpperCase();
-        const foundTeam = teams.find(t => snippet.includes(t));
-        if (foundTeam) {
-          results.push({
-            data: isoDate,
-            equipe: foundTeam,
-            nome: "Alvo O.S. Egressos (ver PDF)",
-            endereco: "Ubá/MG"
-          });
-        }
-      }
-      return results;
+    function cancelPdfImport(tipo) {
+      const inputEl = document.getElementById(`input-${tipo}`);
+      const statusEl = document.getElementById(`status-${tipo}`);
+      pendingImports[tipo] = null;
+      if (inputEl) inputEl.value = "";
+      renderPreviewCard(tipo);
+
+      const fallbackMap = {
+        escala: appData.escalaStatus || DEFAULT_DATA.escalaStatus,
+        operacoes: appData.operacoesStatus || DEFAULT_DATA.operacoesStatus,
+        egressos: appData.egressosStatus || DEFAULT_DATA.egressosStatus
+      };
+      if (statusEl) statusEl.textContent = "Base atual: " + fallbackMap[tipo];
     }
 
     function resetDefaultData() {
       localStorage.removeItem(STORAGE_KEY);
       appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      ["escala", "operacoes", "egressos"].forEach(t => {
+        pendingImports[t] = null;
+        const inp = document.getElementById(`input-${t}`);
+        if (inp) inp.value = "";
+        renderPreviewCard(t);
+      });
+      const fb = document.getElementById("globalFeedback");
+      if (fb) fb.classList.add("hidden");
       document.getElementById("status-escala").textContent = "Base atual: " + appData.escalaStatus;
       document.getElementById("status-operacoes").textContent = "Base atual: " + appData.operacoesStatus;
       document.getElementById("status-egressos").textContent = "Base atual: " + appData.egressosStatus;
