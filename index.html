@@ -18,92 +18,73 @@
   </style>
 </head>
 <body class="min-h-screen pb-10">
-  <!-- Cabeçalho -->
   <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20 px-4 py-3 shadow-md">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
       <div>
         <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">285ª CIA TM • UBÁ</span>
         <h1 id="headerTitle" class="text-lg font-extrabold text-white leading-tight">TM ECHO — Painel do Dia</h1>
       </div>
-      <!-- Seletor de Data -->
       <div class="flex items-center bg-slate-800 rounded-lg border border-slate-700 p-1">
-        <button onclick="changeDay(-1)" class="px-2.5 py-1 text-slate-300 hover:text-white font-bold">‹</button>
+        <button type="button" onclick="changeDay(-1)" class="px-2.5 py-1 text-slate-300 hover:text-white font-bold">‹</button>
         <input type="date" id="datePicker" onchange="renderAll()" class="bg-transparent text-xs font-semibold text-white px-1 focus:outline-none" />
-        <button onclick="changeDay(1)" class="px-2.5 py-1 text-slate-300 hover:text-white font-bold">›</button>
+        <button type="button" onclick="changeDay(1)" class="px-2.5 py-1 text-slate-300 hover:text-white font-bold">›</button>
       </div>
     </div>
 
-    <!-- Abas de Equipes na Tela Inicial -->
     <nav class="max-w-3xl mx-auto mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
-      <button onclick="selectTab('ECHO')" id="tab-ECHO" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-amber-500 text-slate-950">TM ECHO</button>
-      <button onclick="selectTab('BRAVO')" id="tab-BRAVO" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">TM BRAVO</button>
-      <button onclick="selectTab('DELTA')" id="tab-DELTA" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">TM DELTA</button>
-      <button onclick="selectTab('GEPMOR BRAVO')" id="tab-GEPMOR BRAVO" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">GEPMOR BRAVO</button>
-      <button onclick="selectTab('UPLOAD')" id="tab-UPLOAD" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-emerald-400 border border-emerald-500/30 hover:bg-slate-700">+ Atualizar PDFs</button>
+      <button type="button" onclick="selectTab('ECHO')" id="tab-ECHO" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-amber-500 text-slate-950">TM ECHO</button>
+      <button type="button" onclick="selectTab('BRAVO')" id="tab-BRAVO" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">TM BRAVO</button>
+      <button type="button" onclick="selectTab('DELTA')" id="tab-DELTA" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">TM DELTA</button>
+      <button type="button" onclick="selectTab('GEPMOR BRAVO')" id="tab-GEPMOR BRAVO" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">GEPMOR BRAVO</button>
+      <button type="button" onclick="selectTab('UPLOAD')" id="tab-UPLOAD" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-emerald-400 border border-emerald-500/30 hover:bg-slate-700">+ Atualizar PDFs</button>
     </nav>
   </header>
 
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
-    <!-- Painel Principal da Equipe -->
     <div id="teamDashboard" class="space-y-4">
-      
-      <!-- 1º CARTÃO: ESCALA DE SERVIÇO -->
       <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-extrabold uppercase tracking-wide text-sky-400 flex items-center gap-2">
-            <span>1. Escala de Serviço</span>
-          </h2>
+          <h2 class="text-sm font-extrabold uppercase tracking-wide text-sky-400">1. Escala de Serviço</h2>
           <span id="escalaBadge" class="text-[11px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full font-semibold">Dezembro/2026</span>
         </div>
         <div id="escalaContent" class="space-y-2 text-sm"></div>
       </section>
 
-      <!-- 2º CARTÃO: CARTA DE OPERAÇÕES -->
       <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-extrabold uppercase tracking-wide text-amber-400 flex items-center gap-2">
-            <span>2. Carta de Operações</span>
-          </h2>
+          <h2 class="text-sm font-extrabold uppercase tracking-wide text-amber-400">2. Carta de Operações</h2>
           <span id="opBadge" class="text-[11px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full font-semibold">Empenho do Dia</span>
         </div>
         <div id="operacaoContent" class="space-y-2 text-sm"></div>
       </section>
 
-      <!-- 3º CARTÃO: FISCALIZAÇÃO DE EGRESSOS -->
       <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-extrabold uppercase tracking-wide text-emerald-400 flex items-center gap-2">
-            <span>3. Fiscalização de Egressos</span>
-          </h2>
+          <h2 class="text-sm font-extrabold uppercase tracking-wide text-emerald-400">3. Fiscalização de Egressos</h2>
           <span id="egressoBadge" class="text-[11px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full font-semibold">O.S. 57/2026</span>
         </div>
         <div id="egressoContent" class="space-y-3 text-sm"></div>
       </section>
-
     </div>
 
-    <!-- Tela de Atualização de PDFs -->
     <div id="uploadDashboard" class="hidden space-y-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
         <h2 class="text-base font-extrabold text-white mb-1">Atualizar Documentos (PDF)</h2>
         <p class="text-xs text-slate-400 mb-4">Na Carta de Operações, novas datas são somadas às anteriores e datas já existentes no novo PDF são substituídas pelo último arquivo enviado.</p>
 
         <div class="space-y-4">
-          <!-- Upload Escala -->
           <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
             <label class="block text-xs font-bold uppercase text-sky-400 mb-1">1. Escala de Serviço (PDF)</label>
             <input type="file" accept="application/pdf" onchange="handlePdfUpload(event, 'escala')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-slate-950" />
             <p id="status-escala" class="text-[11px] text-slate-400 mt-1.5">Base atual: Escala Dezembro 2026 carregada.</p>
           </div>
 
-          <!-- Upload Carta de Operações -->
           <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
             <label class="block text-xs font-bold uppercase text-amber-400 mb-1">2. Carta de Operações (PDF)</label>
             <input type="file" accept="application/pdf" onchange="handlePdfUpload(event, 'operacoes')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950" />
             <p id="status-operacoes" class="text-[11px] text-slate-400 mt-1.5">Base atual: Carta 11 a 20/12/2026 carregada.</p>
           </div>
 
-          <!-- Upload Egressos -->
           <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
             <label class="block text-xs font-bold uppercase text-emerald-400 mb-1">3. Fiscalização de Egressos (PDF)</label>
             <input type="file" accept="application/pdf" onchange="handlePdfUpload(event, 'egressos')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-slate-950" />
@@ -112,8 +93,8 @@
         </div>
 
         <div class="mt-5 pt-4 border-t border-slate-800 flex justify-between items-center">
-          <button onclick="resetDefaultData()" class="text-xs text-rose-400 hover:underline font-semibold">Restaurar dados originais</button>
-          <button onclick="selectTab('ECHO')" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold">Voltar para TM ECHO</button>
+          <button type="button" onclick="resetDefaultData()" class="text-xs text-rose-400 hover:underline font-semibold">Restaurar dados originais</button>
+          <button type="button" onclick="selectTab('ECHO')" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold">Voltar para TM ECHO</button>
         </div>
       </div>
     </div>
@@ -124,7 +105,7 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    const STORAGE_KEY = "cia285_painel_dados_v4";
+    const STORAGE_KEY = "cia285_painel_dados_v6";
 
     const HORARIOS_LEGENDA = {
       "1": "14:00H ÀS 00:00H",
@@ -217,4 +198,332 @@
       ],
       egressos: [
         { data: "2026-12-02", equipe: "ECHO", nome: "JOÃO PEDRO PEREIRA DA SILVA", endereco: "Ubá/MG" },
-        { data: "2026-12-05", equ
+        { data: "2026-12-05", equipe: "ECHO", nome: "WILLIAN MARTINS JÚNIOR", endereco: "Ubá/MG" },
+        { data: "2026-12-06", equipe: "ECHO", nome: "OTAVIO SIQUEIRA ALMEIDA***", endereco: "Ubá/MG" },
+        { data: "2026-12-08", equipe: "ECHO", nome: "MATEUS OLIMPIO MARCELINO DA SILVA***", endereco: "Ubá/MG" }
+      ]
+    };
+
+    let appData = loadData();
+    let currentTab = "ECHO";
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split("T")[0];
+    }
+
+    function changeDay(delta) {
+      const picker = document.getElementById("datePicker");
+      const current = picker.value || getTodayISO();
+      const [y, m, d] = current.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      const nextISO = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      picker.value = nextISO;
+      renderAll();
+    }
+
+    function selectTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        if (btn.id === "tab-UPLOAD") {
+          btn.className = "tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition " +
+            (tab === "UPLOAD" ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-emerald-400 border border-emerald-500/30 hover:bg-slate-700");
+        } else {
+          btn.className = "tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition " +
+            (btn.id === `tab-${tab}` ? "bg-amber-500 text-slate-950" : "bg-slate-800 text-slate-300 hover:bg-slate-700");
+        }
+      });
+
+      const teamDash = document.getElementById("teamDashboard");
+      const uploadDash = document.getElementById("uploadDashboard");
+      const title = document.getElementById("headerTitle");
+
+      if (tab === "UPLOAD") {
+        teamDash.classList.add("hidden");
+        uploadDash.classList.remove("hidden");
+        title.textContent = "Atualização de PDFs";
+      } else {
+        teamDash.classList.remove("hidden");
+        uploadDash.classList.add("hidden");
+        const prefix = tab.startsWith("GEPMOR") ? tab : `TM ${tab}`;
+        title.textContent = `${prefix} — Painel do Dia`;
+        renderAll();
+      }
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function getStatusStyle(code) {
+      const c = String(code).toUpperCase().replace(/\*/g, "").trim();
+      const horario = HORARIOS_LEGENDA[c] || c;
+      if (["1", "6", "7", "8", "9"].includes(c)) {
+        return {
+          label: `Cód. ${c}`,
+          badge: "bg-sky-500/20 text-sky-300 border border-sky-500/30",
+          horario
+        };
+      }
+      if (c === "F") {
+        return {
+          label: "Folga",
+          badge: "bg-slate-800 text-slate-400",
+          horario: "Folga"
+        };
+      }
+      if (c === "FE") {
+        return {
+          label: "Férias",
+          badge: "bg-amber-500/20 text-amber-300 border border-amber-500/30",
+          horario: "Férias"
+        };
+      }
+      return {
+        label: c,
+        badge: "bg-purple-500/20 text-purple-300 border border-purple-500/30",
+        horario
+      };
+    }
+
+    function renderAll() {
+      if (currentTab === "UPLOAD") return;
+      const dateISO = document.getElementById("datePicker").value || getTodayISO();
+      const [, , dayStr] = dateISO.split("-");
+      const dayNum = parseInt(dayStr, 10);
+
+      const escalaList = appData.escala[currentTab] || [];
+      const activeDayMilitares = escalaList
+        .map(item => ({ militar: item.militar, code: item.dias ? item.dias[dayNum] : undefined }))
+        .filter(entry => entry.code !== undefined && entry.code !== null && String(entry.code).trim() !== "");
+
+      const escalaEl = document.getElementById("escalaContent");
+      document.getElementById("escalaBadge").textContent = formatDateBR(dateISO);
+
+      if (activeDayMilitares.length === 0) {
+        escalaEl.innerHTML = `<p class="text-slate-400 text-xs">Nenhum militar escalado na equipe ${currentTab} em ${formatDateBR(dateISO)}.</p>`;
+      } else {
+        escalaEl.innerHTML = activeDayMilitares.map(entry => {
+          const st = getStatusStyle(entry.code);
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-800/60 border border-slate-800">
+              <div class="min-w-0">
+                <p class="font-bold text-white text-xs truncate">${entry.militar}</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">${st.horario}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap ${st.badge}">${st.label}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const ops = (appData.operacoes || []).filter(o => o.data === dateISO && o.equipe === currentTab);
+      const opEl = document.getElementById("operacaoContent");
+      document.getElementById("opBadge").textContent = `${ops.length} ${ops.length === 1 ? "operação" : "operações"}`;
+
+      if (ops.length === 0) {
+        opEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-800/40 text-xs text-slate-400">Nenhuma operação lançada na Carta para ${currentTab} em ${formatDateBR(dateISO)}.</div>`;
+      } else {
+        opEl.innerHTML = ops.map(op => `
+          <div class="p-3 rounded-xl bg-slate-800/70 border border-amber-500/20 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-amber-300">${op.natureza}</span>
+              <span class="text-[11px] font-bold bg-amber-500/15 text-amber-300 px-2 py-0.5 rounded">${op.horario}</span>
+            </div>
+            <p class="text-xs text-white font-semibold">Local: <span class="text-slate-300 font-normal">${op.local}</span></p>
+            <p class="text-[11px] text-slate-400">Empenho / Apoio: ${op.apoio}</p>
+          </div>
+        `).join("");
+      }
+
+      const allEgressos = (appData.egressos || []).filter(e => e.equipe === currentTab);
+      const dayEgressos = allEgressos.filter(e => e.data === dateISO);
+      const egressoEl = document.getElementById("egressoContent");
+      document.getElementById("egressoBadge").textContent = dayEgressos.length > 0 ? `${dayEgressos.length} hoje` : "O.S. 57/2026";
+
+      let htmlEgressos = "";
+      if (dayEgressos.length > 0) {
+        htmlEgressos += dayEgressos.map(eg => `
+          <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
+            <p class="text-xs font-extrabold text-emerald-300">${eg.nome}</p>
+            <p class="text-[11px] text-slate-300 mt-0.5">${eg.endereco || "Verificar endereço no relatório/O.S."}</p>
+          </div>
+        `).join("");
+      } else {
+        htmlEgressos += `<div class="p-3 rounded-xl bg-slate-800/40 text-xs text-slate-400">Nenhum egresso agendado especificamente para ${formatDateBR(dateISO)}.</div>`;
+      }
+
+      if (allEgressos.length > 0) {
+        htmlEgressos += `
+          <div class="pt-2 border-t border-slate-800">
+            <p class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">Alvos do Mês (${currentTab})</p>
+            <div class="space-y-1">
+              ${allEgressos.map(eg => `
+                <div class="flex justify-between text-xs py-1 px-2 rounded bg-slate-800/40">
+                  <span class="text-slate-200 truncate pr-2">${eg.nome}</span>
+                  <span class="text-emerald-400 font-semibold whitespace-nowrap">${formatDateBR(eg.data)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if (appData.egressosLink) {
+        htmlEgressos += `
+          <a href="${appData.egressosLink}" target="_blank" rel="noopener noreferrer"
+             class="block text-center w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition">
+            Abrir Painel Looker Studio (Egressos) ↗
+          </a>
+        `;
+      }
+
+      egressoEl.innerHTML = htmlEgressos;
+    }
+
+    async function extractPdfText(file) {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let fullText = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        fullText += content.items.map(item => item.str).join(" ") + "\n";
+      }
+      return fullText;
+    }
+
+    function mergeOperacoes(existingList, newList) {
+      const current = existingList || [];
+      const newDates = new Set(newList.map(item => item.data));
+      const keptFromPrevious = current.filter(item => !newDates.has(item.data));
+      const merged = [...keptFromPrevious, ...newList];
+      merged.sort((a, b) => a.data.localeCompare(b.data));
+      return {
+        merged,
+        replacedDatesCount: newDates.size,
+        totalNewOps: newList.length
+      };
+    }
+
+    async function handlePdfUpload(event, tipo) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById(`status-${tipo}`);
+      statusEl.textContent = "Lendo arquivo PDF...";
+
+      try {
+        const text = await extractPdfText(file);
+        const nowLabel = `Atualizado via "${file.name}" em ${new Date().toLocaleDateString("pt-BR")}.`;
+
+        if (tipo === "operacoes") {
+          const parsedOps = parseOperacoesText(text);
+          if (parsedOps.length > 0) {
+            const { merged, replacedDatesCount, totalNewOps } = mergeOperacoes(appData.operacoes, parsedOps);
+            appData.operacoes = merged;
+            appData.operacoesStatus = `${nowLabel} (${totalNewOps} op. em ${replacedDatesCount} data(s) aplicadas; total: ${merged.length})`;
+          } else {
+            appData.operacoesStatus = `${nowLabel} (Nenhuma operação reconhecida no PDF; base anterior mantida)`;
+          }
+          statusEl.textContent = appData.operacoesStatus;
+        } else if (tipo === "egressos") {
+          const parsedEg = parseEgressosText(text);
+          if (parsedEg.length > 0) {
+            appData.egressos = parsedEg;
+            appData.egressosStatus = `${nowLabel} (${parsedEg.length} alvos)`;
+          } else {
+            appData.egressosStatus = `${nowLabel} (Mantida base anterior)`;
+          }
+          statusEl.textContent = appData.egressosStatus;
+        } else if (tipo === "escala") {
+          appData.escalaStatus = nowLabel;
+          statusEl.textContent = appData.escalaStatus;
+        }
+
+        saveData();
+        renderAll();
+      } catch (err) {
+        statusEl.textContent = "Erro ao ler o PDF. Verifique se o arquivo não está protegido.";
+      }
+    }
+
+    function parseOperacoesText(text) {
+      const teams = ["GEPMOR BRAVO", "ECHO", "BRAVO", "DELTA"];
+      const results = [];
+      const regex = /(\d{2})\/(\d{2})\/(\d{4})/g;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        const isoDate = `${match[3]}-${match[2]}-${match[1]}`;
+        const snippet = text.slice(match.index, match.index + 260).toUpperCase();
+        const foundTeam = teams.find(t => snippet.includes(t));
+        const timeMatch = snippet.match(/(\d{2}:\d{2}\s*(?:ÀS|A|-)\s*\d{2}:\d{2})/);
+        const natMatch = snippet.match(/(Y\d{5}\s*-\s*[A-ZÀ-Ú\s.]+?)(?=\s{2,}|UBÁ|COLÔNIA|INDUSTRIAL|\d{2}:\d{2})/);
+        if (foundTeam) {
+          results.push({
+            data: isoDate,
+            equipe: foundTeam,
+            natureza: natMatch ? natMatch[1].trim() : "OPERAÇÃO PROGRAMADA",
+            local: "Conforme Carta de Operações",
+            horario: timeMatch ? timeMatch[1] : "Conforme Carta",
+            apoio: foundTeam
+          });
+        }
+      }
+      return results;
+    }
+
+    function parseEgressosText(text) {
+      const teams = ["GEPMOR BRAVO", "ECHO", "BRAVO", "DELTA"];
+      const results = [];
+      const regex = /(\d{2})\/(\d{2})\/(\d{4})/g;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        const isoDate = `${match[3]}-${match[2]}-${match[1]}`;
+        const snippet = text.slice(Math.max(0, match.index - 80), match.index + 160).toUpperCase();
+        const foundTeam = teams.find(t => snippet.includes(t));
+        if (foundTeam) {
+          results.push({
+            data: isoDate,
+            equipe: foundTeam,
+            nome: "Alvo O.S. Egressos (ver PDF)",
+            endereco: "Ubá/MG"
+          });
+        }
+      }
+      return results;
+    }
+
+    function resetDefaultData() {
+      localStorage.removeItem(STORAGE_KEY);
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      document.getElementById("status-escala").textContent = "Base atual: " + appData.escalaStatus;
+      document.getElementById("status-operacoes").textContent = "Base atual: " + appData.operacoesStatus;
+      document.getElementById("status-egressos").textContent = "Base atual: " + appData.egressosStatus;
+      selectTab("ECHO");
+    }
+
+    document.getElementById("datePicker").value = getTodayISO();
+    document.getElementById("status-escala").textContent = "Base atual: " + (appData.escalaStatus || DEFAULT_DATA.escalaStatus);
+    document.getElementById("status-operacoes").textContent = "Base atual: " + (appData.operacoesStatus || DEFAULT_DATA.operacoesStatus);
+    document.getElementById("status-egressos").textContent = "Base atual: " + (appData.egressosStatus || DEFAULT_DATA.egressosStatus);
+    renderAll();
+  </script>
+</body>
+</html>
