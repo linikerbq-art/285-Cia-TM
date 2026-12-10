@@ -440,8 +440,19 @@
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const content = await page.getTextContent();
-        fullText += content.items.map(item => item.str).join(" ") + "
-";
+        let pageText = "";
+        let lastY = null;
+        for (const item of content.items) {
+          const y = item.transform ? item.transform[5] : null;
+          if (lastY !== null && y !== null && Math.abs(y - lastY) > 4) {
+            pageText += "\n";
+          } else if (pageText.length > 0 && !pageText.endsWith("\n")) {
+            pageText += " ";
+          }
+          pageText += item.str;
+          if (y !== null) lastY = y;
+        }
+        fullText += pageText + "\n";
       }
       return fullText;
     }
@@ -460,7 +471,7 @@
       const [refYear, refMonth] = referenceDate.split("-");
       const found = [];
 
-      const fullDateRegex = /(\d{2})\/(\d{2})\/(\d{4})/g;
+      const fullDateRegex = /\b(\d{2})\/(\d{2})\/(\d{4})\b/g;
       let m;
       while ((m = fullDateRegex.exec(text)) !== null) {
         const day = parseInt(m[1], 10);
@@ -475,7 +486,7 @@
       }
 
       if (found.length === 0) {
-        const shortDateRegex = /(\d{2})\/(\d{2})/g;
+        const shortDateRegex = /\b(\d{2})\/(\d{2})\b/g;
         while ((m = shortDateRegex.exec(text)) !== null) {
           const day = parseInt(m[1], 10);
           const month = parseInt(m[2], 10);
@@ -499,14 +510,13 @@
 
       dates.forEach(dObj => {
         const snippet = text.slice(Math.max(0, dObj.index - 40), dObj.index + 320).toUpperCase().replace(/\s+/g, " ");
-        const teamMatch = snippet.match(/(GEPMOR\s*BRAVO|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA|ECHO|BRAVO|DELTA)/);
+        const teamMatch = snippet.match(/\b(GEPMOR\s*BRAVO|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA|ECHO|BRAVO|DELTA)\b/);
         const team = teamMatch ? normalizeTeamName(teamMatch[1]) : null;
         if (!team) return;
 
         const timeMatch = snippet.match(/(\d{2}:\d{2}\s*(?:ÀS|A|-)\s*\d{2}:\d{2})/);
         const natMatch = snippet.match(/(Y\d{5}\s*-\s*[A-ZÀ-Ú0-9\s./-]{3,50}?)(?=\s{2,}|UBÁ|COLÔNIA|INDUSTRIAL|VILA|SÃO|\d{2}:\d{2}|$)/);
-        const localMatch = snippet.match(/(?:LOCAL[:\s]+)?([A-ZÀ-Ú0-9\s()/-]{4,45}?\s*-\s*UBÁ|COLÔNIA PADRE DAMIÃO|INDUSTRIAL[^,
-]{0,30})/);
+        const localMatch = snippet.match(/(?:LOCAL[:\s]+)?([A-ZÀ-Ú0-9\s()/-]{4,45}?\s*-\s*UBÁ|COLÔNIA PADRE DAMIÃO|INDUSTRIAL[^,\n]{0,30})/);
 
         const item = {
           data: dObj.iso,
@@ -535,10 +545,10 @@
       dates.forEach(dObj => {
         const snippet = text.slice(Math.max(0, dObj.index - 120), dObj.index + 200).replace(/\s+/g, " ").trim();
         const upperSnippet = snippet.toUpperCase();
-        const teamMatch = upperSnippet.match(/(GEPMOR\s*BRAVO|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA|ECHO|BRAVO|DELTA)/);
+        const teamMatch = upperSnippet.match(/\b(GEPMOR\s*BRAVO|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA|ECHO|BRAVO|DELTA)\b/);
         const team = teamMatch ? normalizeTeamName(teamMatch[1]) : "ECHO";
 
-        const nameMatch = snippet.match(/([A-ZÀ-Ú]{2,}(?:\s+[A-ZÀ-Ú]{2,}){1,5}\*{0,3})/);
+        const nameMatch = snippet.match(/\b([A-ZÀ-Ú]{2,}(?:\s+[A-ZÀ-Ú]{2,}){1,5}\*{0,3})\b/);
         const item = {
           data: dObj.iso,
           equipe: team,
@@ -558,7 +568,6 @@
 
     function parseEscalaText(text) {
       const codesPattern = "(?:FE|TPB|DI|[16789FS])";
-      const teams = ["GEPMOR BRAVO", "ECHO", "BRAVO", "DELTA"];
       const parsedByTeam = {
         "ECHO": [],
         "BRAVO": [],
@@ -566,20 +575,20 @@
         "GEPMOR BRAVO": []
       };
 
-      const lines = text.split(/
-+/).map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+      const lines = text.split(/\n+/).map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
       let currentTeam = null;
 
       lines.forEach(line => {
         const upper = line.toUpperCase();
-        const detectedTeam = normalizeTeamName(upper);
-        if (detectedTeam && teams.includes(detectedTeam) && upper.length < 40) {
-          currentTeam = detectedTeam;
-          return;
+        const teamHeaderMatch = upper.match(/\b(GEPMOR\s*BRAVO|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA)\b/);
+        if (teamHeaderMatch) {
+          const detected = normalizeTeamName(teamHeaderMatch[1]);
+          if (detected) currentTeam = detected;
         }
 
-        const milMatch = upper.match(/((?:CEL|TEN|CAP|ST|SGT|CB|SD)\s+[A-ZÀ-Ú\s.]{2,25}?)\s+((?:(?:FE|TPB|DI|[16789FS])(?:\s+|$)){3,31})/);
-        if (milMatch) {
+        const milRegex = new RegExp(`\\b((?:CEL|TEN|CAP|ST|SGT|CB|SD)\\s+[A-ZÀ-Ú\\s.]{2,25}?)\\s+((?:${codesPattern}(?:\\s+|$)){3,31})`, "g");
+        let milMatch;
+        while ((milMatch = milRegex.exec(upper)) !== null) {
           const militar = milMatch[1].trim();
           const rawTokens = milMatch[2].trim().split(/\s+/).filter(t => new RegExp(`^${codesPattern}$`).test(t));
           const dias = {};
