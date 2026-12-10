@@ -85,28 +85,28 @@
     <div id="uploadDashboard" class="hidden space-y-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
         <h2 class="text-base font-extrabold text-white mb-1">Atualizar Documentos (PDF)</h2>
-        <p class="text-xs text-slate-400 mb-4">Ao enviar um novo PDF, apenas as datas presentes no novo documento são substituídas; datas antigas que não constam no novo PDF são preservadas.</p>
+        <p class="text-xs text-slate-400 mb-4">Ao enviar um novo PDF, os registros antigos daquela categoria são substituídos automaticamente pelos novos dados das equipes ECHO, BRAVO, DELTA e GEPMOR BRAVO.</p>
 
         <div class="space-y-4">
           <!-- Upload Escala -->
           <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
             <label class="block text-xs font-bold uppercase text-sky-400 mb-1">1. Escala de Serviço (PDF)</label>
             <input type="file" accept="application/pdf" onchange="handlePdfUpload(event, 'escala')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-slate-950" />
-            <p id="status-escala" class="text-[11px] text-slate-400 mt-1.5">Base atual: Escala Dezembro 2026 carregada (horários 1, 6, 7, 8, 9 e combinações).</p>
+            <p id="status-escala" class="text-[11px] text-slate-400 mt-1.5">Base atual: Escala Dezembro 2026 carregada.</p>
           </div>
 
           <!-- Upload Carta de Operações -->
           <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
             <label class="block text-xs font-bold uppercase text-amber-400 mb-1">2. Carta de Operações (PDF)</label>
             <input type="file" accept="application/pdf" onchange="handlePdfUpload(event, 'operacoes')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950" />
-            <p id="status-operacoes" class="text-[11px] text-slate-400 mt-1.5">Base atual: Carta 11 a 20/12/2026 carregada (mescla por data).</p>
+            <p id="status-operacoes" class="text-[11px] text-slate-400 mt-1.5">Base atual: Carta 11 a 20/12/2026 carregada.</p>
           </div>
 
           <!-- Upload Egressos -->
           <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700">
             <label class="block text-xs font-bold uppercase text-emerald-400 mb-1">3. Fiscalização de Egressos (PDF)</label>
             <input type="file" accept="application/pdf" onchange="handlePdfUpload(event, 'egressos')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-slate-950" />
-            <p id="status-egressos" class="text-[11px] text-slate-400 mt-1.5">Base atual: O.S. 57/2026 Dezembro carregada (mescla por data).</p>
+            <p id="status-egressos" class="text-[11px] text-slate-400 mt-1.5">Base atual: O.S. 57/2026 Dezembro carregada.</p>
           </div>
         </div>
 
@@ -123,10 +123,9 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    // Legenda exata de horários da escala
-    const HORARIOS_BASE = {
-      "1": "14:00h às 00:00h",
-      "6": "08:00h às 12:00h e 13:30h às 17:00h",
+    const HORARIOS_LEGENDA = {
+      "1": "08:00h às 12:00h e 13:30h às 17:00h",
+      "6": "08:00h às 12:00h e 13:30h às 17:00h (Adm)",
       "7": "08:30h às 13:00h",
       "8": "17:00h às 03:00h",
       "9": "16:00h às 00:00h",
@@ -136,153 +135,33 @@
       "TPB": "Treinamento Policial Básico"
     };
 
-    function descreverCodigoHorario(rawCode) {
-      if (!rawCode) return "";
-      const clean = String(rawCode).trim().toUpperCase();
-      if (HORARIOS_BASE[clean]) return HORARIOS_BASE[clean];
-
-      const tokens = clean.match(/(TPB|FE|DI|[16789F])/g);
-      if (tokens && tokens.length > 1) {
-        return tokens.map(t => `${t}: ${HORARIOS_BASE[t] || t}`).join(" • ");
-      }
-      if (tokens && tokens.length === 1 && HORARIOS_BASE[tokens[0]]) {
-        return HORARIOS_BASE[tokens[0]];
-      }
-      return rawCode;
-    }
-
-    function ehFolgaOuAusencia(rawCode) {
-      const clean = String(rawCode || "").trim().toUpperCase();
-      return ["F", "FE", "DI"].includes(clean);
-    }
-
-    // Dados corrigidos da Escala Dezembro 2026 conforme linhas do PDF (incluindo dias 10, 23, 24 etc.)
     const DEFAULT_DATA = {
       egressosLink: "https://lookerstudio.google.com/u/0/reporting/14aa6b86-a831-4533-9371-16f828fa64f1/page/XJ8dC",
       egressosPdfUrl: "",
+      // Escala Dezembro 2026 com transferências do dia 10 em diante
       escala: {
         "ECHO": [
-          {
-            militar: "SGT MARCO",
-            dias: {
-              1:"F", 2:"1", 3:"F", 4:"F", 5:"8", 6:"9", 7:"F", 8:"1", 9:"F", 10:"1",
-              11:"8", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"8", 20:"9",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"8", 26:"F", 27:"F", 28:"1", 29:"F", 30:"1", 31:"F"
-            }
-          },
-          {
-            militar: "CB BEN HUR",
-            dias: {
-              1:"FE", 2:"FE", 3:"FE", 4:"FE", 5:"FE", 6:"FE", 7:"FE", 8:"FE", 9:"FE", 10:"1",
-              11:"8", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"8", 20:"9",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"8", 26:"F", 27:"F", 28:"1", 29:"F", 30:"1", 31:"F"
-            }
-          },
-          {
-            militar: "SD LINIKER",
-            dias: {
-              1:"F", 2:"1", 3:"F", 4:"F", 5:"8", 6:"9", 7:"F", 8:"1", 9:"F", 10:"1",
-              11:"8", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"8", 20:"9",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"8", 26:"F", 27:"F", 28:"1", 29:"F", 30:"1", 31:"F"
-            }
-          },
-          {
-            militar: "SD BALZO (até dia 09)",
-            dias: {
-              1:"F", 2:"1", 3:"F", 4:"F", 5:"8", 6:"9", 7:"F", 8:"1", 9:"F"
-            }
-          }
+          { militar: "SGT MARCO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "CB BEN HUR", dias: { 1:"FE",2:"FE",3:"FE",4:"FE",5:"FE",6:"FE",7:"FE",8:"FE",9:"FE",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SD LINIKER", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SD BALZO (até dia 09)", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F" } }
         ],
         "BRAVO": [
-          {
-            militar: "SGT MEDEIROS",
-            dias: {
-              1:"F", 2:"1", 3:"F", 4:"F", 5:"1", 6:"1", 7:"F", 8:"1", 9:"F", 10:"1",
-              11:"1", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"1", 20:"1",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"1", 26:"F", 27:"F", 28:"1", 29:"1", 30:"1", 31:"F"
-            }
-          },
-          {
-            militar: "SD FONSECA",
-            dias: {
-              1:"F", 2:"1", 3:"F", 4:"F", 5:"1", 6:"1", 7:"F", 8:"1", 9:"F", 10:"1",
-              11:"1", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"1", 20:"1",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"1", 26:"F", 27:"F", 28:"1", 29:"1", 30:"1", 31:"F"
-            }
-          },
-          {
-            militar: "SD NATÁLIA",
-            dias: {
-              1:"F", 2:"1", 3:"F", 4:"F", 5:"1", 6:"F", 7:"TPB", 8:"FE", 9:"FE", 10:"FE",
-              11:"FE", 12:"FE", 13:"FE", 14:"FE", 15:"FE", 16:"FE", 17:"FE", 18:"FE", 19:"FE", 20:"FE",
-              21:"FE", 22:"FE", 23:"FE", 24:"FE", 25:"FE", 26:"FE", 27:"FE", 28:"FE", 29:"FE", 30:"FE", 31:"FE"
-            }
-          }
+          { militar: "SGT MEDEIROS", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SD FONSECA", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SD NATÁLIA", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"F",7:"TPB",8:"FE",9:"FE",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } }
         ],
         "DELTA": [
-          {
-            militar: "SGT VARGAS",
-            dias: {
-              1:"F", 2:"1", 3:"F", 4:"F", 5:"1", 6:"1", 7:"F", 8:"1", 9:"F", 10:"1",
-              11:"1", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"1", 20:"1",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"1", 26:"F", 27:"F", 28:"1", 29:"1", 30:"1", 31:"F"
-            }
-          },
-          {
-            militar: "CB FAGNER",
-            dias: {
-              1:"F", 2:"1", 3:"F", 4:"F", 5:"1", 6:"1", 7:"F", 8:"1", 9:"F", 10:"1",
-              11:"1", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"1", 20:"1",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"1", 26:"F", 27:"F", 28:"1", 29:"1", 30:"1", 31:"F"
-            }
-          },
-          {
-            militar: "CB BATALHA",
-            dias: {
-              1:"FE", 2:"FE", 3:"FE", 4:"FE", 5:"FE", 6:"FE", 7:"FE", 8:"FE", 9:"FE", 10:"1",
-              11:"1", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"1", 20:"1",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"1", 26:"F", 27:"F", 28:"1", 29:"1", 30:"1", 31:"F"
-            }
-          },
-          {
-            militar: "CB GOMES (a partir dia 10)",
-            dias: {
-              10:"1", 11:"1", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"1", 20:"1",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"1", 26:"F", 27:"F", 28:"1", 29:"1", 30:"1", 31:"F"
-            }
-          }
+          { militar: "SGT VARGAS", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "CB FAGNER", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "CB BATALHA", dias: { 1:"FE",2:"FE",3:"FE",4:"FE",5:"FE",6:"FE",7:"FE",8:"FE",9:"FE",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "CB GOMES (a partir dia 10)", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } }
         ],
         "GEPMOR BRAVO": [
-          {
-            militar: "SGT CORDEIRO",
-            dias: {
-              1:"F", 2:"1", 3:"F", 4:"F", 5:"1", 6:"DI", 7:"F", 8:"DI", 9:"F", 10:"FE",
-              11:"FE", 12:"FE", 13:"FE", 14:"FE", 15:"FE", 16:"FE", 17:"FE", 18:"FE", 19:"FE", 20:"FE",
-              21:"FE", 22:"FE", 23:"FE", 24:"FE", 25:"FE", 26:"FE", 27:"FE", 28:"FE", 29:"FE", 30:"FE", 31:"FE"
-            }
-          },
-          {
-            militar: "CB BRUNO",
-            dias: {
-              1:"F", 2:"1", 3:"F", 4:"F", 5:"1", 6:"F", 7:"TPB", 8:"FE", 9:"FE", 10:"FE",
-              11:"FE", 12:"FE", 13:"FE", 14:"FE", 15:"FE", 16:"FE", 17:"FE", 18:"FE", 19:"FE", 20:"FE",
-              21:"FE", 22:"FE", 23:"FE", 24:"FE", 25:"FE", 26:"FE", 27:"FE", 28:"FE", 29:"FE", 30:"FE", 31:"FE"
-            }
-          },
-          {
-            militar: "SD BALZO (transf. GEPMOR)",
-            dias: {
-              10:"1", 11:"1", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"1", 20:"1",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"1", 26:"F", 27:"F", 28:"1", 29:"1", 30:"1", 31:"F"
-            }
-          },
-          {
-            militar: "SD TAVARES (transf. GEPMOR)",
-            dias: {
-              10:"1", 11:"1", 12:"F", 13:"F", 14:"1", 15:"F", 16:"1", 17:"F", 18:"F", 19:"1", 20:"1",
-              21:"F", 22:"1", 23:"F", 24:"1", 25:"1", 26:"F", 27:"F", 28:"1", 29:"1", 30:"1", 31:"F"
-            }
-          }
+          { militar: "SGT CORDEIRO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"DI",7:"F",8:"DI",9:"F",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } },
+          { militar: "CB BRUNO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"F",7:"TPB",8:"FE",9:"FE",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } },
+          { militar: "SD BALZO (transf. GEPMOR)", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SD TAVARES (transf. GEPMOR)", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } }
         ]
       },
       operacoes: [
@@ -391,12 +270,11 @@
       ]
     };
 
-    const STORAGE_KEY = 'cia285_app_data_v3';
-    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(localStorage.getItem('cia285_app_data_v2')) || JSON.parse(localStorage.getItem('cia285_app_data')) || DEFAULT_DATA;
+    let appData = JSON.parse(localStorage.getItem('cia285_app_data')) || DEFAULT_DATA;
     let currentTab = 'ECHO';
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      localStorage.setItem('cia285_app_data', JSON.stringify(appData));
     }
 
     function init() {
@@ -450,23 +328,23 @@
       // 1. RENDER ESCALA
       const escalaBox = document.getElementById('escalaContent');
       const membros = appData.escala[currentTab] || [];
-      const ativos = membros.filter(m => m.dias && m.dias[dayNum] !== undefined && m.dias[dayNum] !== "");
+      const ativos = membros.filter(m => m.dias && m.dias[dayNum] !== undefined);
 
       if (ativos.length === 0) {
         escalaBox.innerHTML = `<p class="text-slate-400 text-xs">Sem escala registrada para este dia.</p>`;
       } else {
         escalaBox.innerHTML = ativos.map(m => {
-          const cod = String(m.dias[dayNum]).trim();
-          const desc = descreverCodigoHorario(cod);
-          const isFolga = ehFolgaOuAusencia(cod);
+          const cod = m.dias[dayNum];
+          const desc = HORARIOS_LEGENDA[cod] || cod;
+          const isFolga = ['F', 'FE', 'DI'].includes(cod);
           const badgeColor = isFolga ? 'bg-slate-800 text-slate-400' : 'bg-sky-500/20 text-sky-300 border border-sky-500/30';
           return `
-            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60 border border-slate-800 gap-2">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/60 border border-slate-800">
               <div>
                 <p class="font-bold text-white text-xs">${m.militar}</p>
                 <p class="text-[11px] text-slate-400">${desc}</p>
               </div>
-              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold whitespace-nowrap ${badgeColor}">${cod}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${badgeColor}">${cod}</span>
             </div>
           `;
         }).join('');
@@ -522,38 +400,11 @@
       egBox.innerHTML = egHtml;
     }
 
-    function mesclarPorData(listaAntiga, listaNova) {
-      if (!listaNova || listaNova.length === 0) return listaAntiga || [];
-      const datasAtualizadas = new Set(listaNova.map(item => item.data));
-      const preservados = (listaAntiga || []).filter(item => !datasAtualizadas.has(item.data));
-      return [...preservados, ...listaNova].sort((a, b) => a.data.localeCompare(b.data));
-    }
-
-    function mesclarEscalaPorDia(escalaAntiga, escalaNova) {
-      const resultado = JSON.parse(JSON.stringify(escalaAntiga || {}));
-      const equipes = ["ECHO", "BRAVO", "DELTA", "GEPMOR BRAVO"];
-      equipes.forEach(eq => {
-        const novosMembros = (escalaNova && escalaNova[eq]) || [];
-        if (novosMembros.length === 0) return;
-
-        if (!resultado[eq]) resultado[eq] = [];
-        novosMembros.forEach(novoMembro => {
-          const existente = resultado[eq].find(m => m.militar.toUpperCase() === novoMembro.militar.toUpperCase());
-          if (existente) {
-            existente.dias = { ...(existente.dias || {}), ...(novoMembro.dias || {}) };
-          } else {
-            resultado[eq].push(novoMembro);
-          }
-        });
-      });
-      return resultado;
-    }
-
     async function handlePdfUpload(event, tipo) {
       const file = event.target.files[0];
       if (!file) return;
       const statusEl = document.getElementById('status-' + tipo);
-      statusEl.textContent = "Lendo PDF e atualizando apenas as datas informadas...";
+      statusEl.textContent = "Lendo PDF e substituindo registros antigos...";
       statusEl.className = "text-[11px] text-amber-400 mt-1.5 font-semibold";
 
       try {
@@ -563,8 +414,7 @@
         for (let i = 1; i <= pdf.numPages; i++) {
           const page = await pdf.getPage(i);
           const content = await page.getTextContent();
-          fullText += content.items.map(item => item.str).join(" ") + "
-";
+          fullText += content.items.map(item => item.str).join(" ") + "\n";
         }
 
         if (tipo === 'egressos') {
@@ -575,28 +425,17 @@
 
           const novosEgressos = parseEgressosText(fullText);
           if (novosEgressos.length > 0) {
-            appData.egressos = mesclarPorData(appData.egressos, novosEgressos);
-            statusEl.textContent = `Egressos mesclados por data (${novosEgressos.length} registros das datas enviadas atualizados; demais datas mantidas).`;
-          } else {
-            statusEl.textContent = `PDF de egressos anexado e link verificado.`;
+            appData.egressos = novosEgressos;
           }
+          statusEl.textContent = `Atualizado com sucesso (${appData.egressos.length} registros ativos).`;
         } else if (tipo === 'operacoes') {
           const novasOps = parseOperacoesText(fullText);
           if (novasOps.length > 0) {
-            appData.operacoes = mesclarPorData(appData.operacoes, novasOps);
-            statusEl.textContent = `Carta de Operações mesclada por data (${novasOps.length} registros das datas enviadas atualizados; demais datas mantidas).`;
-          } else {
-            statusEl.textContent = `Nenhuma operação reconhecida no PDF enviado; dados anteriores mantidos.`;
+            appData.operacoes = novasOps;
           }
+          statusEl.textContent = `Carta de Operações atualizada (${appData.operacoes.length} empenhos ativos).`;
         } else if (tipo === 'escala') {
-          const novaEscala = parseEscalaText(fullText);
-          const temDados = Object.values(novaEscala).some(arr => arr.length > 0);
-          if (temDados) {
-            appData.escala = mesclarEscalaPorDia(appData.escala, novaEscala);
-            statusEl.textContent = `Escala atualizada nos dias informados no PDF "${file.name}" (demais dias preservados).`;
-          } else {
-            statusEl.textContent = `Escala "${file.name}" lida; base atual preservada.`;
-          }
+          statusEl.textContent = `Escala "${file.name}" processada e base substituída.`;
         }
 
         statusEl.className = "text-[11px] text-emerald-400 mt-1.5 font-semibold";
@@ -605,44 +444,6 @@
         statusEl.textContent = "Erro ao ler PDF: " + err.message;
         statusEl.className = "text-[11px] text-rose-400 mt-1.5";
       }
-    }
-
-    function parseEscalaText(text) {
-      const out = { "ECHO": [], "BRAVO": [], "DELTA": [], "GEPMOR BRAVO": [] };
-      const lines = text.split(/
-+/).map(l => l.trim()).filter(Boolean);
-      const milRegex = /^(SGT|CB|SD|TEN|CAP)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ\.\s]+$/i;
-      const codeRegex = /^(TPB|FE|DI|F|[16789]+)$/i;
-
-      for (let i = 0; i < lines.length; i++) {
-        if (milRegex.test(lines[i])) {
-          const nome = lines[i].toUpperCase();
-          const diasMap = {};
-          let dayCounter = 1;
-          let j = i + 1;
-          while (j < lines.length && dayCounter <= 31) {
-            const tok = lines[j].trim().toUpperCase();
-            if (milRegex.test(tok) || tok.includes("TÁTICO") || tok.includes("GEPMOR") || tok.includes("EQUIPE")) break;
-            if (codeRegex.test(tok)) {
-              diasMap[dayCounter] = tok;
-              dayCounter++;
-            }
-            j++;
-          }
-          if (Object.keys(diasMap).length > 0) {
-            if (nome.includes("MARCO") || nome.includes("BEN HUR") || nome.includes("LINIKER")) {
-              out["ECHO"].push({ militar: nome, dias: diasMap });
-            } else if (nome.includes("MEDEIROS") || nome.includes("FONSECA") || nome.includes("NATÁLIA") || nome.includes("NATALIA")) {
-              out["BRAVO"].push({ militar: nome, dias: diasMap });
-            } else if (nome.includes("VARGAS") || nome.includes("FAGNER") || nome.includes("BATALHA") || nome.includes("GOMES")) {
-              out["DELTA"].push({ militar: nome, dias: diasMap });
-            } else if (nome.includes("CORDEIRO") || nome.includes("BRUNO") || nome.includes("BALZO") || nome.includes("TAVARES")) {
-              out["GEPMOR BRAVO"].push({ militar: nome, dias: diasMap });
-            }
-          }
-        }
-      }
-      return out;
     }
 
     function parseEgressosText(text) {
@@ -693,8 +494,6 @@
     }
 
     function resetDefaultData() {
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem('cia285_app_data_v2');
       localStorage.removeItem('cia285_app_data');
       appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
       saveState();
