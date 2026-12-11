@@ -1,0 +1,1681 @@
+{
+  "egressosLink": "https://lookerstudio.google.com/u/0/reporting/14aa6b86-a831-4533-9371-16f828fa64f1/page/XJ8dC",
+  "escalaStatus": "Atualizado via \"12 - ESCALA DE DEZEMBRO.xlsx - ESCALA.pdf\" em 10/12/2026. (12 militares atualizados)",
+  "operacoesStatus": "Atualizado via \"CARTA DE OPERAÇÕES 285 CIA TM 21 A 31 DE DEZEMBRO (2).xlsx - 2110-3110.pdf\" em 10/12/2026. (41 op. aplicadas para GEPMOR BRAVO, BRAVO, ECHO, DELTA)",
+  "egressosStatus": "Atualizado via \"Ordem de Serviço 57-26 VISITA DE EGRESSO DEZEMBRO.pdf\" em 11/12/2026. (56 alvos aplicados para GEPMOR BRAVO, BRAVO, DELTA, ECHO)",
+  "pph": {
+    "3": "BRAVO",
+    "5": "ECHO",
+    "8": "DELTA",
+    "9": "ECHO",
+    "11": "BRAVO",
+    "13": "DELTA",
+    "14": "ECHO",
+    "17": "BRAVO",
+    "19": "ECHO",
+    "22": "DELTA",
+    "23": "BRAVO",
+    "25": "ECHO",
+    "27": "BRAVO",
+    "28": "DELTA",
+    "30": "ECHO"
+  },
+  "escala": {
+    "ECHO": [
+      {
+        "militar": "SGT MARCO",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "8",
+          "6": "9",
+          "7": "F",
+          "8": "1",
+          "9": "F",
+          "10": "1",
+          "11": "8",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "8",
+          "20": "9",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "8",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        }
+      },
+      {
+        "militar": "CB BEN HUR",
+        "dias": {
+          "1": "FE",
+          "2": "FE",
+          "3": "FE",
+          "4": "FE",
+          "5": "FE",
+          "6": "FE",
+          "7": "FE",
+          "8": "FE",
+          "9": "FE",
+          "10": "1",
+          "11": "8",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "8",
+          "20": "9",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "8",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        }
+      },
+      {
+        "militar": "SD LINIKER",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "8",
+          "6": "9",
+          "7": "F",
+          "8": "1",
+          "9": "F",
+          "10": "1",
+          "11": "8",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "8",
+          "20": "9",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "8",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        }
+      },
+      {
+        "militar": "SD BALZO",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "8",
+          "6": "9",
+          "7": "F",
+          "8": "1",
+          "9": "F"
+        },
+        "notas": {
+          "20": "GEPMOR",
+          "21": "GEPMOR"
+        }
+      }
+    ],
+    "BRAVO": [
+      {
+        "militar": "SGT MEDEIROS",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "1",
+          "6": "1",
+          "7": "F",
+          "8": "1",
+          "9": "F",
+          "10": "1",
+          "11": "1",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "1",
+          "20": "1",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "1",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        }
+      },
+      {
+        "militar": "SD FONSECA",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "1",
+          "6": "1",
+          "7": "F",
+          "8": "1",
+          "9": "F",
+          "10": "1",
+          "11": "1",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "1",
+          "20": "1",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "1",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        }
+      },
+      {
+        "militar": "SD NATÁLIA",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "1",
+          "6": "F",
+          "7": "TPB",
+          "8": "FE",
+          "9": "FE",
+          "10": "FE",
+          "11": "FE",
+          "12": "FE",
+          "13": "FE",
+          "14": "FE",
+          "15": "FE",
+          "16": "FE",
+          "17": "FE",
+          "18": "FE",
+          "19": "FE",
+          "20": "FE",
+          "21": "FE",
+          "22": "FE",
+          "23": "FE",
+          "24": "FE",
+          "25": "FE",
+          "26": "FE",
+          "27": "FE",
+          "28": "FE",
+          "29": "FE",
+          "30": "FE",
+          "31": "FE"
+        }
+      },
+      {
+        "militar": "SD TAVARES",
+        "dias": {
+          "10": "1",
+          "11": "1",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "1",
+          "20": "1",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "1",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        },
+        "notas": {
+          "1": "GEPMOR",
+          "2": "GEPMOR",
+          "3": "GEPMOR",
+          "4": "GEPMOR",
+          "5": "GEPMOR",
+          "6": "GEPMOR",
+          "7": "GEPMOR",
+          "8": "GEPMOR",
+          "9": "GEPMOR"
+        }
+      }
+    ],
+    "DELTA": [
+      {
+        "militar": "SGT VARGAS",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "1",
+          "6": "1",
+          "7": "F",
+          "8": "1",
+          "9": "F",
+          "10": "1",
+          "11": "1",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "1",
+          "20": "1",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "1",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        }
+      },
+      {
+        "militar": "CB FAGNER",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "1",
+          "6": "1",
+          "7": "F",
+          "8": "1",
+          "9": "F",
+          "10": "1",
+          "11": "1",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "1",
+          "20": "1",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "1",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        }
+      },
+      {
+        "militar": "CB BATALHA",
+        "dias": {
+          "1": "FE",
+          "2": "FE",
+          "3": "FE",
+          "4": "FE",
+          "5": "FE",
+          "6": "FE",
+          "7": "FE",
+          "8": "FE",
+          "9": "FE",
+          "10": "1",
+          "11": "1",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "1",
+          "20": "1",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "1",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        }
+      },
+      {
+        "militar": "CB GOMES",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "1",
+          "6": "1",
+          "7": "F",
+          "8": "1",
+          "9": "F"
+        },
+        "notas": {
+          "20": "GEPMOR",
+          "21": "GEPMOR"
+        }
+      }
+    ],
+    "GEPMOR BRAVO": [
+      {
+        "militar": "SGT CORDEIRO",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "1",
+          "6": "DI",
+          "7": "F",
+          "8": "DI",
+          "9": "F",
+          "10": "FE",
+          "11": "FE",
+          "12": "FE",
+          "13": "FE",
+          "14": "FE",
+          "15": "FE",
+          "16": "FE",
+          "17": "FE",
+          "18": "FE",
+          "19": "FE",
+          "20": "FE",
+          "21": "FE",
+          "22": "FE",
+          "23": "FE",
+          "24": "FE",
+          "25": "FE",
+          "26": "FE",
+          "27": "FE",
+          "28": "FE",
+          "29": "FE",
+          "30": "FE",
+          "31": "FE"
+        }
+      },
+      {
+        "militar": "CB BRUNO",
+        "dias": {
+          "1": "F",
+          "2": "1",
+          "3": "F",
+          "4": "F",
+          "5": "1",
+          "6": "F",
+          "8": "TPB",
+          "10": "FE",
+          "11": "FE",
+          "12": "FE",
+          "13": "FE",
+          "14": "FE",
+          "15": "FE",
+          "16": "FE",
+          "17": "FE",
+          "18": "FE",
+          "19": "FE",
+          "20": "FE",
+          "21": "FE",
+          "22": "FE",
+          "23": "FE",
+          "24": "FE",
+          "25": "FE",
+          "26": "FE",
+          "27": "FE",
+          "28": "FE",
+          "29": "FE",
+          "30": "FE",
+          "31": "FE"
+        }
+      },
+      {
+        "militar": "CB GOMES",
+        "dias": {
+          "10": "1",
+          "11": "1",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "1",
+          "20": "1",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "1",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        },
+        "notas": {
+          "4": "TM DELTA",
+          "5": "TM DELTA",
+          "6": "TM DELTA"
+        }
+      },
+      {
+        "militar": "SD BALZO",
+        "dias": {
+          "10": "1",
+          "11": "1",
+          "12": "F",
+          "13": "F",
+          "14": "1",
+          "15": "F",
+          "16": "1",
+          "17": "F",
+          "18": "F",
+          "19": "1",
+          "20": "1",
+          "21": "F",
+          "22": "1",
+          "23": "F",
+          "24": "1",
+          "25": "1",
+          "26": "F",
+          "27": "F",
+          "28": "1",
+          "29": "F",
+          "30": "1",
+          "31": "F"
+        },
+        "notas": {
+          "4": "TM ECHO",
+          "5": "TM ECHO",
+          "6": "TM ECHO"
+        }
+      }
+    ]
+  },
+  "operacoes": [
+    {
+      "data": "2026-12-11",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-11",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-11",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-11",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-12",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-12",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL- UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-12",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-12",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-13",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-13",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-13",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-13",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-15",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO / TM ALPHA"
+    },
+    {
+      "data": "2026-12-15",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO"
+    },
+    {
+      "data": "2026-12-15",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO / TM CHARLIE"
+    },
+    {
+      "data": "2026-12-15",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA"
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-17",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-17",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-17",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-17",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-18",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA"
+    },
+    {
+      "data": "2026-12-18",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-18",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-18",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-18",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-19",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-19",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-19",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PALMEIRAS/ CÓRREGO DOS BRAGUINHAS- UBA",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-19",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBA",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-21",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-21",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-21",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-21",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL- UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-23",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-23",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-23",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-23",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-24",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-24",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-24",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-24",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-26",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-26",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-26",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PALMEIRAS/ CÓRREGO DOS BRAGUINHAS- UBA",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-26",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-26",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-28",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-28",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-28",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-28",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-29",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-29",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-29",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-29",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-31",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-31",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-31",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-31",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    }
+  ],
+  "egressos": [
+    {
+      "data": "2026-12-02",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "EVERTON DE LOURDES CARVALHO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-02",
+      "equipe": "BRAVO",
+      "nome": "FREDERICO CÂNDIDO DE ARAÚJO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-02",
+      "equipe": "DELTA",
+      "nome": "GABRIEL DE SOUZA FELISBERTO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-02",
+      "equipe": "ECHO",
+      "nome": "JOÃO PEDRO PEREIRA DA SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-05",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "SIMONE DA SILVA COSTA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-05",
+      "equipe": "BRAVO",
+      "nome": "TEOFILO DE MELO SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-05",
+      "equipe": "DELTA",
+      "nome": "WELLINGTON LOPES PEREIRA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-05",
+      "equipe": "ECHO",
+      "nome": "WILLIAN MARTINS JÚNIOR",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-06",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "ALEXANDRE DA SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-06",
+      "equipe": "BRAVO",
+      "nome": "MATHEUS COSTA PIEROPAN***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-06",
+      "equipe": "DELTA",
+      "nome": "CARLOS HENRIQUE DE ASSIS DELFINO***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-06",
+      "equipe": "ECHO",
+      "nome": "OTAVIO SIQUEIRA ALMEIDA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-08",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "KASSIO GUIMARAES DOS SANTOS***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-08",
+      "equipe": "BRAVO",
+      "nome": "AFONSO CARLOS BESSA DA SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-08",
+      "equipe": "DELTA",
+      "nome": "ANDERSON SILVA DE ALMEIDA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-08",
+      "equipe": "ECHO",
+      "nome": "MATEUS OLIMPIO MARCELINO DA SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-10",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "WELLINGTON BRANDAO DA COSTA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-10",
+      "equipe": "BRAVO",
+      "nome": "WEMERSON JUNIO VICENTE***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-10",
+      "equipe": "DELTA",
+      "nome": "JOSE WILLIAM SCHIAVON LEOPOLDINO***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-10",
+      "equipe": "ECHO",
+      "nome": "TOMAS HUMBERTO SILVA DOS SANTOS***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-11",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "ALEXSANDER FREITAS AGOSTINHO MARCELINO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-11",
+      "equipe": "BRAVO",
+      "nome": "ANDERSON JANUÁRIO GONÇALVES FILHO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-11",
+      "equipe": "DELTA",
+      "nome": "CARLOS EDUARDO LEANDRO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-11",
+      "equipe": "ECHO",
+      "nome": "EMERSON JAIRO DE PAULA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "KENEDY DE ALMEIDA LOPES",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "BRAVO",
+      "nome": "LUCIANO MOREIRA RODRIGUES",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "DELTA",
+      "nome": "MARCO ANTÔNIO SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "ECHO",
+      "nome": "MARCOS PAULO DONOLA DE OLIVEIRA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "SIMONE DA SILVA COSTA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "BRAVO",
+      "nome": "TEOFILO DE MELO SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "DELTA",
+      "nome": "WELLINGTON LOPES PEREIRA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "ECHO",
+      "nome": "WILLIAN MARTINS JÚNIOR",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-19",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "KASSIO GUIMARAES DOS SANTOS***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-19",
+      "equipe": "BRAVO",
+      "nome": "AFONSO CARLOS BESSA DA SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-19",
+      "equipe": "DELTA",
+      "nome": "ANDERSON SILVA DE ALMEIDA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-19",
+      "equipe": "ECHO",
+      "nome": "MATEUS OLIMPIO MARCELINO DA SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "JOSE WILLIAM SCHIAVON LEOPOLDINO***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "BRAVO",
+      "nome": "TOMAS HUMBERTO SILVA DOS SANTOS***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "DELTA",
+      "nome": "ALEXSANDER FREITAS AGOSTINHO MARCELINO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "ECHO",
+      "nome": "PAULO VITOR FAGUNDES DA SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "ALEXSANDER FREITAS AGOSTINHO MARCELINO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "BRAVO",
+      "nome": "ANDERSON JANUÁRIO GONÇALVES FILHO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "DELTA",
+      "nome": "CARLOS EDUARDO LEANDRO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "ECHO",
+      "nome": "EMERSON JAIRO DE PAULA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-25",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "KENEDY DE ALMEIDA LOPES",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-25",
+      "equipe": "BRAVO",
+      "nome": "LUCIANO MOREIRA RODRIGUES",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-25",
+      "equipe": "DELTA",
+      "nome": "MARCO ANTÔNIO SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-25",
+      "equipe": "ECHO",
+      "nome": "MARCOS PAULO DONOLA DE OLIVEIRA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "SIMONE DA SILVA COSTA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "BRAVO",
+      "nome": "TEOFILO DE MELO SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "DELTA",
+      "nome": "WELLINGTON LOPES PEREIRA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "ECHO",
+      "nome": "WILLIAN MARTINS JÚNIOR",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "OTAVIO SIQUEIRA ALMEIDA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "BRAVO",
+      "nome": "GUILHERME AUGUSTO CASAL***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "DELTA",
+      "nome": "HELIO AUGUSTO GONCALVES RUFFATO***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "ECHO",
+      "nome": "LEONARDO RODRIGUES FERNANDES***",
+      "endereco": "Ubá/MG"
+    }
+  ]
+}
