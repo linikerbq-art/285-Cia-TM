@@ -116,7 +116,7 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    const STORAGE_KEY = "cia285_painel_dados_v10";
+    const STORAGE_KEY = "cia285_painel_dados_v11";
     const TEAMS_LIST = ["ECHO", "BRAVO", "DELTA", "GEPMOR BRAVO"];
 
     const HORARIOS_LEGENDA = {
@@ -245,7 +245,7 @@
 
     function loadData() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("cia285_painel_dados_v10");
         if (saved) {
           const parsed = JSON.parse(saved);
           return {
@@ -534,7 +534,10 @@
         "Κ": "K", "Μ": "M", "Ν": "N", "Ο": "O", "Ρ": "P", "С": "C",
         "Τ": "T", "Υ": "Y", "Χ": "X"
       };
-      const replaced = String(str || "").replace(/[ΑΒΕΖΗΙΚΜΝΟΡСТΥΧ]/g, ch => greekMap[ch] || ch);
+      const replaced = String(str || "")
+        .replace(/\u00A0/g, " ")
+        .replace(/[\u200B-\u200D\uFEFF]/g, "")
+        .replace(/[ΑΒΕΖΗΙΚΜΝΟΡСТΥΧ]/g, ch => greekMap[ch] || ch);
       return replaced
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -601,12 +604,38 @@
       }).filter(r => r.text.length > 0);
     }
 
+    // Leitura universal de bytes compatível com Android, iPhone (Safari) e WhatsApp WebView
+    function readFileAsUint8Array(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(new Uint8Array(reader.result));
+        reader.onerror = () => reject(new Error("Falha ao ler arquivo no dispositivo."));
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
     async function extractPdfStructured(file) {
       if (!window.pdfjsLib) {
         throw new Error("Biblioteca PDF.js indisponível.");
       }
-      const arrayBuffer = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+
+      const uint8Data = await readFileAsUint8Array(file);
+      let pdf;
+
+      try {
+        pdf = await pdfjsLib.getDocument({
+          data: uint8Data.slice(),
+          isEvalSupported: false
+        }).promise;
+      } catch (workerErr) {
+        // Fallback sem Worker para iOS Safari / WebView do WhatsApp
+        pdf = await pdfjsLib.getDocument({
+          data: uint8Data.slice(),
+          disableWorker: true,
+          isEvalSupported: false
+        }).promise;
+      }
+
       const pages = [];
       const allLines = [];
 
@@ -616,7 +645,7 @@
         const items = content.items
           .filter(it => it.str && it.str.trim() !== "")
           .map(it => ({
-            str: it.str.trim(),
+            str: it.str.replace(/\u00A0/g, " ").trim(),
             x: it.transform ? it.transform[4] : 0,
             y: it.transform ? it.transform[5] : 0,
             w: it.width || 0
@@ -1111,17 +1140,14 @@
 
         const upper = normalizeHomoglyphsAndAccents(trimmed);
 
-        // Ignora cabeçalhos de tabela ou dias da semana isolados
         if (isOperacoesTableHeader(trimmed) || isStandaloneWeekday(trimmed)) continue;
 
-        // Ignora células que são apenas datas
         const withoutDates = trimmed
           .replace(/\b(?:\d{1,2}\s*(?:,|E)\s*)*\d{1,2}\/\d{1,2}(?:\/(?:20\d{2}|\d{2}))?\b/gi, "")
           .replace(/^[-–|•\s]+|[-–|•\s]+$/g, "")
           .trim();
         if (!withoutDates) continue;
 
-        // Extrai horários (Início / Término / Hora)
         const cellTimes = extractAllTimesFromText(withoutDates);
         if (cellTimes.length > 0) {
           cellTimes.forEach(t => {
@@ -1134,7 +1160,6 @@
           if (!withoutTimes) continue;
         }
 
-        // Identifica Natureza (ex: Y07001 - BATIDA POLICIAL)
         const natCodeMatch = withoutDates.match(/(Y\d{4,5}\s*[-–]?\s*[^|]+)/i);
         if (natCodeMatch) {
           natureza = natCodeMatch[1].replace(/\b\d{1,2}[:H]\d{2}.*$/i, "").trim().toUpperCase();
@@ -1145,19 +1170,16 @@
           continue;
         }
 
-        // Identifica Recurso / Equipe (ex: GEPMOR, ROCCA / TM BRAVO, TM ECHO / TM ALPHA)
         if (hasAnyUnitReference(withoutDates) && withoutDates.length <= 55 && !/\b(?:RUA|AV\.|AVENIDA|BAIRRO|BECO|PRACA|PRAÇA|RODOVIA|COLONIA|COLÔNIA|FAZENDINHA|PIRES|DOMINGOS|CASAL|INDUSTRIAL|SOLAR|PALMEIRAS)\b/.test(upper)) {
           apoioParts.push(withoutDates.toUpperCase());
           continue;
         }
 
-        // Se existir coluna Responsável conhecida à direita
         if (colRespMinX !== null && cellX !== null && cellX >= colRespMinX) {
           respParts.push(withoutDates);
           continue;
         }
 
-        // Caso contrário, é o Local / Endereço Completo
         localParts.push(withoutDates);
       }
 
@@ -1203,16 +1225,13 @@
       const seen = new Set();
       let activeSectionTeams = [];
 
-      // Tenta extrair via coordenadas espaciais das páginas (suporta célula de DATA mesclada verticalmente)
       if (pages && pages.length > 0) {
         for (const items of pages) {
           if (!items || items.length === 0) continue;
 
-          // Detecta se existe cabeçalho "RESPONSÁVEL" para não misturar no Local
           const respHeader = items.find(it => /^RESPONS[ÁA]VEL$/i.test(normalizeHomoglyphsAndAccents(it.str)));
           const colRespMinX = respHeader ? respHeader.x - 12 : null;
 
-          // Detecta todos os itens que contêm datas na página (normalmente na coluna esquerda)
           const dateItems = [];
           for (const it of items) {
             const dList = extractDatesFromLine(it.str, docMeta);
@@ -1221,7 +1240,6 @@
             }
           }
 
-          // Filtra âncoras de data na coluna de DATA (lado esquerdo)
           let dateAnchors = [];
           if (dateItems.length > 0) {
             const minDateX = Math.min(...dateItems.map(d => d.x));
@@ -1230,10 +1248,8 @@
               .sort((a, b) => b.y - a.y);
           }
 
-          // Agrupa todos os itens da página em linhas horizontais
           const pageRows = groupItemsIntoHorizontalLines(items, 5, 14);
 
-          // Filtra apenas linhas de conteúdo válidas (ignorando cabeçalhos da tabela)
           const contentRows = [];
           for (const r of pageRows) {
             if (isOperacoesTableHeader(r.text)) continue;
@@ -1248,7 +1264,6 @@
           }
 
           if (dateAnchors.length > 0 && contentRows.length > 0) {
-            // Verifica se a coluna DATA está alinhada pelo topo ou centralizada verticalmente
             const topContentY = contentRows[0].y;
             const isTopAligned = Math.abs(dateAnchors[0].y - topContentY) <= 14;
 
@@ -1266,7 +1281,6 @@
                 }
                 return chosen.dates;
               } else {
-                // Centralizada verticalmente: usa os pontos médios entre datas consecutivas
                 let best = dateAnchors[0];
                 let bestDist = Math.abs(rowY - best.y);
                 for (let i = 1; i < dateAnchors.length; i++) {
@@ -1280,7 +1294,6 @@
               }
             };
 
-            // Agrupa linhas da mesma data em operações individuais (cada operação tem seu horário/natureza/recurso)
             const opRecords = [];
             for (const row of contentRows) {
               const rowDates = getDatesForRowY(row.y);
@@ -1335,7 +1348,6 @@
         return results;
       }
 
-      // Fallback textual caso o PDF não possua âncoras espaciais padrão
       const logicalLines = mergeWrappedLines(lines, docMeta);
       for (const line of logicalLines) {
         if (isOperacoesTableHeader(line)) continue;
@@ -1360,13 +1372,13 @@
       return results;
     }
 
-    // ================= PARSER 3: FISCALIZAÇÃO DE EGRESSOS =================
+    // ================= PARSER 3: FISCALIZAÇÃO DE EGRESSOS (BLINDADO) =================
 
     function isNonNameTableText(str) {
       const upper = normalizeHomoglyphsAndAccents(str);
       if (!upper) return true;
       return (
-        /^(?:EQUIPE|FRACAO|EGRESSO(?:\s+A\s+SER\s+FISCALIZADO)?|NOME|ENDERECO|BAIRRO|MUNICIPIO|CIDADE|DATA|OBSERVACAO|OBS|ORDEM DE SERVICO|FISCALIZACAO|285[Aª]?\s*CIA|PMMG|ALVO|SITUACAO|RECOBRIMENTO|RADIO|PATRULHAMENTO|TATICO MOVEL)$/.test(upper) ||
+        /^(?:EQUIPE|FRACAO|EGRESSOS?(?:\s+A\s+SER(?:EM)?\s+FISCALIZADOS?)?|NOME(?:\s+DO\s+EGRESSO)?|ENDERECO|BAIRRO|MUNICIPIO|CIDADE|DATA(?:\s+PREVISTA|\s+FISCALIZACAO)?|OBSERVACAO|OBS|ORDEM DE SERVICO|FISCALIZACAO|285[Aª]?\s*CIA|PMMG|ALVOS?|SITUACAO|RECOBRIMENTO|RADIO|PATRULHAMENTO|TATICO MOVEL|INFOPEN|SEAP|BENEFICIO)$/.test(upper) ||
         /^OBS\.?:/.test(upper) ||
         /^EGRESSOS DE PRIORIDADE/.test(upper) ||
         /^OS MILITARES DEVERAO/.test(upper) ||
@@ -1379,38 +1391,63 @@
       );
     }
 
+    function looksLikeAddressText(str) {
+      const upper = normalizeHomoglyphsAndAccents(str);
+      return /\b(?:RUA|R\.|AV\.|AVENIDA|TRAVESSA|TV\.|PRACA|PCA|RODOVIA|ROD\.|ESTRADA|BECO|ALAMEDA|BAIRRO|CENTRO|COLONIA|ZONA\s+RURAL|N[º°O]?\s*\d+)\b/.test(upper);
+    }
+
     function parseEgressosTabular(pages, fullText) {
       const docMeta = inferDocumentMonthYear(fullText);
 
       let colNameStart = null;
+      let colAddrStart = null;
       let colDateStart = null;
 
+      // 1. Detecta cabeçalhos normalizando acentos e caracteres homóglifos
       for (const items of pages) {
-        const hdrName = items.find(it => /\bEGRESSO\b/i.test(it.str));
-        const hdrDate = items.find(it => /^DATA$/i.test(it.str.trim()));
-        if (hdrName && hdrDate && hdrDate.x > hdrName.x + 50) {
-          colNameStart = hdrName.x - 14;
-          colDateStart = hdrDate.x - 14;
+        const hdrName = items.find(it => /\b(?:EGRESSOS?|NOME|ALVOS?)\b/.test(normalizeHomoglyphsAndAccents(it.str)));
+        const hdrAddr = items.find(it => /\b(?:ENDERECO|BAIRRO|LOCAL)\b/.test(normalizeHomoglyphsAndAccents(it.str)));
+        const hdrDate = items.find(it => /^DATA\b/.test(normalizeHomoglyphsAndAccents(it.str)));
+
+        if (hdrName && hdrDate && hdrDate.x > hdrName.x + 30) {
+          colNameStart = hdrName.x - 16;
+          colDateStart = hdrDate.x - 16;
+          if (hdrAddr && hdrAddr.x > hdrName.x + 30 && hdrAddr.x < hdrDate.x - 15) {
+            colAddrStart = hdrAddr.x - 12;
+          }
           break;
         }
       }
 
+      // 2. Fallback por agrupamento real das coordenadas X de Equipe, Nome e Data
       if (colNameStart === null || colDateStart === null) {
-        const teamXs = [];
+        const teamRightXs = [];
         const dateXs = [];
+        const middleXs = [];
+
         for (const items of pages) {
           for (const it of items) {
-            if (classifyTeam(it.str)) teamXs.push(it.x);
-            if (/^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?$/.test(it.str.trim())) dateXs.push(it.x);
+            const norm = normalizeHomoglyphsAndAccents(it.str);
+            if (isNonNameTableText(norm)) continue;
+            if (classifyTeam(norm) && norm.length <= 28) {
+              teamRightXs.push(it.x + (it.w || 40));
+            } else if (/^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?$/.test(norm)) {
+              dateXs.push(it.x);
+            } else if (/[A-Z]{2,}/.test(norm)) {
+              middleXs.push(it.x);
+            }
           }
         }
-        if (teamXs.length > 0 && dateXs.length > 0) {
-          teamXs.sort((a, b) => a - b);
+
+        if (teamRightXs.length > 0 && dateXs.length > 0) {
+          teamRightXs.sort((a, b) => a - b);
           dateXs.sort((a, b) => a - b);
-          const medTeamX = teamXs[Math.floor(teamXs.length / 2)];
+          const medTeamRight = teamRightXs[Math.floor(teamRightXs.length / 2)];
           const medDateX = dateXs[Math.floor(dateXs.length / 2)];
-          if (medDateX > medTeamX + 100) {
-            colNameStart = medTeamX + 80;
+
+          const candidateNameXs = middleXs.filter(x => x > medTeamRight - 5 && x < medDateX - 20).sort((a, b) => a - b);
+          if (medDateX > medTeamRight + 40) {
+            colNameStart = candidateNameXs.length > 0 ? candidateNameXs[0] - 8 : medTeamRight + 6;
             colDateStart = medDateX - 16;
           }
         }
@@ -1425,13 +1462,21 @@
       for (let pIdx = 0; pIdx < pages.length; pIdx++) {
         const items = pages[pIdx];
         const colTeamItems = items.filter(it => it.x < colNameStart);
-        const colNameItems = items.filter(it => it.x >= colNameStart && it.x < colDateStart);
+        const colNameItems = items.filter(it =>
+          it.x >= colNameStart &&
+          it.x < (colAddrStart !== null ? colAddrStart : colDateStart)
+        );
+        const colAddrItems = colAddrStart !== null
+          ? items.filter(it => it.x >= colAddrStart && it.x < colDateStart)
+          : [];
         const colDateItems = items.filter(it => it.x >= colDateStart);
 
         const teamLines = groupItemsIntoHorizontalLines(colTeamItems, 4.5, 50);
         const dateLines = groupItemsIntoHorizontalLines(colDateItems, 4.5, 50);
         const nameLines = groupItemsIntoHorizontalLines(colNameItems, 4.5, 50)
           .filter(nl => !isNonNameTableText(nl.text) && !/^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?$/.test(nl.text.trim()));
+        const addrLines = groupItemsIntoHorizontalLines(colAddrItems, 4.5, 50)
+          .filter(al => !isNonNameTableText(al.text));
 
         const teamAnchors = [];
         for (const tl of teamLines) {
@@ -1461,30 +1506,28 @@
               classified: teamAnchors[i].classified,
               dates: dateAnchors[i].dates,
               yRef: (teamAnchors[i].y + dateAnchors[i].y) / 2,
-              nameParts: []
+              nameParts: [],
+              addrParts: []
             });
           }
         } else {
-          const usedDates = new Set();
-          for (let i = 0; i < teamAnchors.length; i++) {
-            const ta = teamAnchors[i];
-            let bestIdx = -1;
-            let bestDist = Infinity;
-            for (let j = 0; j < dateAnchors.length; j++) {
-              if (usedDates.has(j)) continue;
-              const dist = Math.abs(ta.y - dateAnchors[j].y);
-              if (dist < bestDist && dist <= 32) {
-                bestDist = dist;
-                bestIdx = j;
-              }
-            }
-            if (bestIdx !== -1) {
-              usedDates.add(bestIdx);
+          // Suporta células mescladas ou linhas quebradas em múltiplas alturas
+          const anchors = teamAnchors.length >= dateAnchors.length ? teamAnchors : dateAnchors;
+          for (let i = 0; i < anchors.length; i++) {
+            const ta = teamAnchors.length >= dateAnchors.length
+              ? teamAnchors[i]
+              : teamAnchors.reduce((best, cur) => Math.abs(cur.y - anchors[i].y) < Math.abs(best.y - anchors[i].y) ? cur : best, teamAnchors[0]);
+            const da = dateAnchors.length >= teamAnchors.length
+              ? dateAnchors[i]
+              : dateAnchors.reduce((best, cur) => Math.abs(cur.y - anchors[i].y) < Math.abs(best.y - anchors[i].y) ? cur : best, dateAnchors[0]);
+
+            if (ta && da && Math.abs(ta.y - da.y) <= 65) {
               pageRows.push({
                 classified: ta.classified,
-                dates: dateAnchors[bestIdx].dates,
-                yRef: (ta.y + dateAnchors[bestIdx].y) / 2,
-                nameParts: []
+                dates: da.dates,
+                yRef: (ta.y + da.y) / 2,
+                nameParts: [],
+                addrParts: []
               });
             }
           }
@@ -1492,28 +1535,32 @@
 
         if (pageRows.length === 0) continue;
 
-        for (const nl of nameLines) {
-          if (allRows.length > 0 && nl.y > pageRows[0].yRef + 14) {
-            allRows[allRows.length - 1].nameParts.push(nl.text);
-            continue;
+        const assignLineToNearestRow = (lineObj, targetField) => {
+          if (allRows.length > 0 && lineObj.y > pageRows[0].yRef + 16) {
+            allRows[allRows.length - 1][targetField].push(lineObj.text);
+            return;
           }
-
           let bestRow = null;
           let bestScore = Infinity;
-
           for (const row of pageRows) {
-            const dy = row.yRef - nl.y;
-            if (Math.abs(dy) > 45) continue;
+            const dy = row.yRef - lineObj.y;
+            if (Math.abs(dy) > 55) continue;
             const weightedDist = dy >= 0 ? dy * 0.8 : Math.abs(dy) * 1.25;
             if (weightedDist < bestScore) {
               bestScore = weightedDist;
               bestRow = row;
             }
           }
-
           if (bestRow) {
-            bestRow.nameParts.push(nl.text);
+            bestRow[targetField].push(lineObj.text);
           }
+        };
+
+        for (const nl of nameLines) {
+          assignLineToNearestRow(nl, "nameParts");
+        }
+        for (const al of addrLines) {
+          assignLineToNearestRow(al, "addrParts");
         }
 
         allRows.push(...pageRows);
@@ -1539,12 +1586,14 @@
           continue;
         }
 
+        const fullAddr = row.addrParts.join(" - ").replace(/\s+/g, " ").trim() || "Ubá/MG";
+
         for (const dateISO of row.dates) {
           const item = {
             data: dateISO,
             equipe: row.classified.team,
             nome: fullName,
-            endereco: "Ubá/MG"
+            endereco: fullAddr
           };
           const key = `${item.data}|${item.equipe}|${item.nome}`;
           if (!seen.has(key)) {
@@ -1563,11 +1612,16 @@
         return tabular;
       }
 
+      // Plano B textual universal (suporta linhas sem separador "|", nomes curtos e data no cabeçalho)
       const docMeta = inferDocumentMonthYear(fullText);
+      const docDates = extractDatesFromLine(fullText, docMeta);
+      const defaultDate = docDates[0] || (document.getElementById("datePicker").value || getTodayISO());
+
       const logicalLines = mergeWrappedLines(lines, docMeta);
       const results = [];
       const seen = new Set();
       let currentSectionClassified = null;
+      let ignoredOtherUnitsCount = 0;
 
       for (const line of logicalLines) {
         if (isDocumentHeaderLine(line)) continue;
@@ -1581,7 +1635,8 @@
           }
         }
 
-        const dates = extractDatesFromLine(line, docMeta);
+        const lineDates = extractDatesFromLine(line, docMeta);
+        const dates = lineDates.length > 0 ? lineDates : (currentSectionClassified ? [defaultDate] : []);
         if (dates.length === 0) continue;
 
         const cells = line.split("|").map(c => c.trim()).filter(Boolean);
@@ -1594,15 +1649,31 @@
           }
         }
         if (!rowClassified) rowClassified = currentSectionClassified;
-        if (!rowClassified || rowClassified.type !== "APP") continue;
+        if (!rowClassified) continue;
+
+        if (rowClassified.type !== "APP") {
+          ignoredOtherUnitsCount++;
+          continue;
+        }
 
         let nome = "";
+        let endereco = "";
+
         for (const cell of cells) {
           if (isNonNameTableText(cell)) continue;
-          if (classifyTeam(cell) && cell.length <= 28) continue;
-          const withoutDates = cell.replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g, "").trim();
-          if (withoutDates && /[A-ZÀ-Ú]{2,}\s+[A-ZÀ-Ú]{2,}/i.test(withoutDates)) {
-            nome = nome ? `${nome} ${withoutDates}` : withoutDates;
+          // Remove apenas o nome da equipe e a data de dentro da célula, preservando o nome do egresso mesmo na mesma coluna
+          const cleanedCell = cell
+            .replace(/\b(?:TM\s+|TATICO\s+|EQUIPE\s+|GUARNICAO\s+|GU\s+|PATRULHA\s+)?(?:GEPMOR(?:\s*[-/]?\s*BRAVO)?|ECHO|BRAVO|DELTA)\b/gi, "")
+            .replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g, "")
+            .replace(/^[-–|•:\s]+|[-–|•:\s]+$/g, "")
+            .trim();
+
+          if (!cleanedCell || isNonNameTableText(cleanedCell)) continue;
+
+          if (looksLikeAddressText(cleanedCell)) {
+            endereco = endereco ? `${endereco} - ${cleanedCell}` : cleanedCell;
+          } else if (/[A-ZÀ-Ú]{2,}\s+[A-ZÀ-Ú]{2,}/i.test(normalizeHomoglyphsAndAccents(cleanedCell))) {
+            nome = nome ? `${nome} ${cleanedCell}` : cleanedCell;
           }
         }
 
@@ -1613,7 +1684,7 @@
             data: dateISO,
             equipe: rowClassified.team,
             nome: nome.replace(/\s+/g, " ").trim(),
-            endereco: "Ubá/MG"
+            endereco: endereco || "Ubá/MG"
           };
           const key = `${item.data}|${item.equipe}|${item.nome}`;
           if (!seen.has(key)) {
@@ -1623,7 +1694,7 @@
         }
       }
 
-      return { items: results, ignoredOtherUnitsCount: 0 };
+      return { items: results, ignoredOtherUnitsCount };
     }
 
     // ================= MESCLAGEM, PRÉVIA E APLICAÇÃO =================
@@ -1674,6 +1745,11 @@
       return hasTransfer ? `${soldier.militar} (dias ${minD} a ${maxD})` : soldier.militar;
     }
 
+    function toggleRawDiagnostic(tipo) {
+      const el = document.getElementById(`raw-diag-${tipo}`);
+      if (el) el.classList.toggle("hidden");
+    }
+
     function renderPreviewCard(tipo) {
       const previewEl = document.getElementById(`preview-${tipo}`);
       const pending = pendingImports[tipo];
@@ -1710,7 +1786,7 @@
              ${renderTeamBreakdownHtml(pending.items)}
              <div class="space-y-1 pt-1.5">${sampleOpsHtml}</div>`
           : `<p class="text-xs font-semibold text-amber-300">Nenhuma operação com data e equipe foi reconhecida automaticamente neste PDF.</p>
-             <p class="text-[11px] text-slate-400">Trecho lido (${pending.rawText.length} caracteres): ${escapeHtml(pending.rawText.slice(0, 180) || "Sem texto selecionável")}</p>`;
+             <p class="text-[11px] text-slate-400">Caracteres lidos: ${pending.rawText.length}.</p>`;
       } else if (tipo === "egressos") {
         const count = pending.items.length;
         canApply = count > 0;
@@ -1729,8 +1805,8 @@
              ${renderTeamBreakdownHtml(pending.items)}
              <div class="space-y-1 pt-1.5">${sampleRows}</div>
              ${ignoredNote}`
-          : `<p class="text-xs font-semibold text-emerald-300">Nenhum registro de egresso com data foi reconhecido automaticamente neste PDF.</p>
-             <p class="text-[11px] text-slate-400">Trecho lido (${pending.rawText.length} caracteres): ${escapeHtml(pending.rawText.slice(0, 180) || "Sem texto selecionável")}</p>`;
+          : `<p class="text-xs font-semibold text-emerald-300">Nenhum registro de egresso foi reconhecido automaticamente neste PDF.</p>
+             <p class="text-[11px] text-slate-400">Se o arquivo for uma foto/imagem escaneada (0 caracteres), ele não possui texto selecionável.</p>`;
       } else if (tipo === "escala") {
         const count = pending.totalMilitares;
         canApply = count > 0;
@@ -1758,8 +1834,11 @@
       previewEl.innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <span class="text-[11px] font-bold text-slate-200 truncate">Arquivo: ${escapeHtml(pending.fileName)}</span>
-          <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold">Prévia</span>
+          <button type="button" onclick="toggleRawDiagnostic('${tipo}')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">
+            Ver texto lido (${pending.rawText.length})
+          </button>
         </div>
+        <pre id="raw-diag-${tipo}" class="hidden max-h-36 overflow-auto p-2 rounded bg-slate-950 text-[10px] text-slate-300 whitespace-pre-wrap border border-slate-800">${escapeHtml(pending.rawText || "(Nenhum texto selecionável encontrado no PDF)")}</pre>
         <div class="space-y-1">${summaryHtml}</div>
         <div class="pt-1 flex flex-wrap items-center gap-2">
           <button type="button" onclick="confirmPdfImport('${tipo}')"
@@ -1813,7 +1892,7 @@
       } catch (err) {
         pendingImports[tipo] = null;
         renderPreviewCard(tipo);
-        statusEl.textContent = "Erro ao ler o PDF. Verifique se o arquivo não está protegido ou corrompido.";
+        statusEl.textContent = "Erro ao ler o PDF: " + (err && err.message ? err.message : "arquivo inválido.");
         showGlobalFeedback("Não foi possível ler o PDF selecionado. Verifique se o arquivo possui texto selecionável ou não tem senha.", true);
       }
     }
@@ -1884,6 +1963,7 @@
 
     function resetDefaultData() {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem("cia285_painel_dados_v10");
       appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
       ["escala", "operacoes", "egressos"].forEach(t => {
         pendingImports[t] = null;
