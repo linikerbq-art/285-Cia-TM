@@ -70,7 +70,7 @@
     <div id="uploadDashboard" class="hidden space-y-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
         <h2 class="text-base font-extrabold text-white mb-1">Atualizar Documentos (PDF)</h2>
-        <p class="text-xs text-slate-400 mb-4">Selecione o PDF para visualizar o que foi lido e clique em <strong>Concluir e Aplicar nas Datas</strong> para gravar no painel.</p>
+        <p class="text-xs text-slate-400 mb-4">Selecione o PDF para conferir a divisão por equipe (ECHO, BRAVO, DELTA e GEPMOR BRAVO) e clique em <strong>Concluir e Aplicar nas Datas</strong>.</p>
 
         <div id="globalFeedback" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
 
@@ -113,7 +113,8 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    const STORAGE_KEY = "cia285_painel_dados_v6";
+    const STORAGE_KEY = "cia285_painel_dados_v7";
+    const TEAMS_LIST = ["ECHO", "BRAVO", "DELTA", "GEPMOR BRAVO"];
 
     const HORARIOS_LEGENDA = {
       "1": "14:00H ÀS 00:00H",
@@ -338,8 +339,9 @@
     function renderAll() {
       if (currentTab === "UPLOAD") return;
       const dateISO = document.getElementById("datePicker").value || getTodayISO();
-      const [, , dayStr] = dateISO.split("-");
+      const [yearStr, monthStr, dayStr] = dateISO.split("-");
       const dayNum = parseInt(dayStr, 10);
+      const monthPrefix = `${yearStr}-${monthStr}`;
 
       const escalaList = appData.escala[currentTab] || [];
       const activeDayMilitares = escalaList
@@ -385,10 +387,17 @@
         `).join("");
       }
 
-      const allEgressos = (appData.egressos || []).filter(e => e.equipe === currentTab);
-      const dayEgressos = allEgressos.filter(e => e.data === dateISO);
+      const allTeamEgressos = (appData.egressos || [])
+        .filter(e => e.equipe === currentTab)
+        .sort((a, b) => a.data.localeCompare(b.data));
+      const dayEgressos = allTeamEgressos.filter(e => e.data === dateISO);
+      const monthEgressos = allTeamEgressos.filter(e => e.data.startsWith(monthPrefix));
+      const listToShow = monthEgressos.length > 0 ? monthEgressos : allTeamEgressos;
+
       const egressoEl = document.getElementById("egressoContent");
-      document.getElementById("egressoBadge").textContent = dayEgressos.length > 0 ? `${dayEgressos.length} hoje` : "O.S. 57/2026";
+      document.getElementById("egressoBadge").textContent = dayEgressos.length > 0
+        ? `${dayEgressos.length} hoje`
+        : `${listToShow.length} no mês`;
 
       let htmlEgressos = "";
       if (dayEgressos.length > 0) {
@@ -402,14 +411,17 @@
         htmlEgressos += `<div class="p-3 rounded-xl bg-slate-800/40 text-xs text-slate-400">Nenhum egresso agendado especificamente para ${formatDateBR(dateISO)}.</div>`;
       }
 
-      if (allEgressos.length > 0) {
+      if (listToShow.length > 0) {
         htmlEgressos += `
           <div class="pt-2 border-t border-slate-800">
             <p class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">Alvos do Mês (${currentTab})</p>
             <div class="space-y-1">
-              ${allEgressos.map(eg => `
-                <div class="flex justify-between text-xs py-1 px-2 rounded bg-slate-800/40">
-                  <span class="text-slate-200 truncate pr-2">${escapeHtml(eg.nome)}</span>
+              ${listToShow.map(eg => `
+                <div class="flex items-center justify-between gap-2 text-xs py-1.5 px-2 rounded bg-slate-800/40">
+                  <div class="min-w-0">
+                    <p class="text-slate-200 truncate font-medium">${escapeHtml(eg.nome)}</p>
+                    ${eg.endereco && eg.endereco !== "Ubá/MG" ? `<p class="text-[10px] text-slate-400 truncate">${escapeHtml(eg.endereco)}</p>` : ""}
+                  </div>
                   <span class="text-emerald-400 font-semibold whitespace-nowrap">${formatDateBR(eg.data)}</span>
                 </div>
               `).join("")}
@@ -430,143 +442,402 @@
       egressoEl.innerHTML = htmlEgressos;
     }
 
-    async function extractPdfText(file) {
+    async function extractPdfStructured(file) {
       if (!window.pdfjsLib) {
         throw new Error("Biblioteca PDF.js indisponível.");
       }
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-      let fullText = "";
+      const allLines = [];
+
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const content = await page.getTextContent();
-        let pageText = "";
-        let lastY = null;
-        for (const item of content.items) {
-          const y = item.transform ? item.transform[5] : null;
-          if (lastY !== null && y !== null && Math.abs(y - lastY) > 4) {
-            pageText += "\n";
-          } else if (pageText.length > 0 && !pageText.endsWith("\n")) {
-            pageText += " ";
+        const items = content.items
+          .filter(it => it.str && it.str.trim() !== "")
+          .map(it => ({
+            str: it.str.trim(),
+            x: it.transform ? it.transform[4] : 0,
+            y: it.transform ? it.transform[5] : 0,
+            w: it.width || 0
+          }));
+
+        // Ordena de cima para baixo (Y decrescente) e esquerda para direita (X crescente)
+        items.sort((a, b) => {
+          if (Math.abs(b.y - a.y) > 5) return b.y - a.y;
+          return a.x - b.x;
+        });
+
+        const rows = [];
+        for (const item of items) {
+          let row = rows.find(r => Math.abs(r.y - item.y) <= 5);
+          if (!row) {
+            row = { y: item.y, cells: [] };
+            rows.push(row);
           }
-          pageText += item.str;
-          if (y !== null) lastY = y;
+          row.cells.push(item);
         }
-        fullText += pageText + "\n";
+
+        rows.sort((a, b) => b.y - a.y);
+
+        for (const row of rows) {
+          row.cells.sort((a, b) => a.x - b.x);
+          let lineStr = "";
+          let prevEnd = null;
+          for (const cell of row.cells) {
+            if (prevEnd !== null) {
+              const gap = cell.x - prevEnd;
+              lineStr += gap > 14 ? " | " : " ";
+            }
+            lineStr += cell.str;
+            prevEnd = cell.x + cell.w;
+          }
+          if (lineStr.trim()) {
+            allLines.push(lineStr.trim());
+          }
+        }
       }
-      return fullText;
+
+      return {
+        lines: allLines,
+        fullText: allLines.join("\n")
+      };
     }
 
-    function normalizeTeamName(raw) {
-      const clean = String(raw || "").toUpperCase().replace(/\s+/g, " ").trim();
-      if (clean.includes("GEPMOR")) return "GEPMOR BRAVO";
-      if (clean.includes("ECHO")) return "ECHO";
-      if (clean.includes("BRAVO")) return "BRAVO";
-      if (clean.includes("DELTA")) return "DELTA";
-      return null;
-    }
-
-    function extractAllDatesFromText(text) {
-      const referenceDate = document.getElementById("datePicker").value || getTodayISO();
-      const [refYear, refMonth] = referenceDate.split("-");
+    function detectTeamsInText(raw) {
+      const upper = String(raw || "").toUpperCase();
       const found = [];
 
-      const fullDateRegex = /\b(\d{2})\/(\d{2})\/(\d{4})\b/g;
-      let m;
-      while ((m = fullDateRegex.exec(text)) !== null) {
-        const day = parseInt(m[1], 10);
-        const month = parseInt(m[2], 10);
-        const year = parseInt(m[3], 10);
-        if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
-          found.push({
-            iso: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
-            index: m.index
-          });
+      // 1. Detecta GEPMOR / GEPMOR BRAVO primeiro e remove do texto temporário para não confundir com BRAVO
+      const gepmorRegex = /\b(?:TM\s+|EQUIPE\s+|GUARNI[ÇC][ÃA]O\s+|GU\s+|PATRULHA\s+)?GEPMOR(?:\s*[-/]?\s*BRAVO)?\b/g;
+      let withoutGepmor = upper;
+      if (gepmorRegex.test(upper)) {
+        found.push("GEPMOR BRAVO");
+        withoutGepmor = upper.replace(gepmorRegex, " ");
+      }
+
+      // 2. Detecta ECHO, BRAVO e DELTA (com ou sem prefixo TM / EQUIPE / GUARNIÇÃO / GU / PATRULHA)
+      const teamPatterns = [
+        { name: "ECHO", regex: /\b(?:TM\s+|EQUIPE\s+|GUARNI[ÇC][ÃA]O\s+|GU\s+|PATRULHA\s+)?ECHO\b/ },
+        { name: "BRAVO", regex: /\b(?:TM\s+|EQUIPE\s+|GUARNI[ÇC][ÃA]O\s+|GU\s+|PATRULHA\s+)?BRAVO\b/ },
+        { name: "DELTA", regex: /\b(?:TM\s+|EQUIPE\s+|GUARNI[ÇC][ÃA]O\s+|GU\s+|PATRULHA\s+)?DELTA\b/ }
+      ];
+
+      for (const tp of teamPatterns) {
+        if (tp.regex.test(withoutGepmor)) {
+          found.push(tp.name);
         }
       }
 
-      if (found.length === 0) {
-        const shortDateRegex = /\b(\d{2})\/(\d{2})\b/g;
-        while ((m = shortDateRegex.exec(text)) !== null) {
-          const day = parseInt(m[1], 10);
-          const month = parseInt(m[2], 10);
-          const year = parseInt(refYear, 10) || 2026;
-          if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
-            found.push({
-              iso: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
-              index: m.index
-            });
+      return found;
+    }
+
+    function isTeamSectionHeader(line) {
+      const clean = line.replace(/\|/g, " ").replace(/\s+/g, " ").trim().toUpperCase();
+      // Se a linha contém data, horário ou código de natureza, não é apenas cabeçalho de seção
+      if (/\b\d{1,2}\/\d{1,2}\b/.test(clean)) return false;
+      if (/\b\d{1,2}[:H]\d{2}\b/.test(clean)) return false;
+      if (/\bY\d{4,5}\b/.test(clean)) return false;
+      const teams = detectTeamsInText(clean);
+      return teams.length > 0 && clean.length <= 65;
+    }
+
+    function isDocumentHeaderLine(line) {
+      const upper = line.toUpperCase();
+      return (
+        /PER[ÍI]ODO\s*(?:DE|:)?\s*\d{1,2}\/\d{1,2}/.test(upper) ||
+        /VIG[ÊE]NCIA\s*(?:DE|:)?\s*\d{1,2}\/\d{1,2}/.test(upper) ||
+        /CARTA\s+DE\s+OPERA[ÇC][ÕO]ES/.test(upper) ||
+        /ORDEM\s+DE\s+SERVI[ÇC]O/.test(upper)
+      );
+    }
+
+    function inferDocumentMonthYear(fullText) {
+      const referenceDate = document.getElementById("datePicker").value || getTodayISO();
+      const [refYear, refMonth] = referenceDate.split("-");
+
+      const fullDateMatch = fullText.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d{2})\b/);
+      if (fullDateMatch) {
+        return {
+          month: String(parseInt(fullDateMatch[2], 10)).padStart(2, "0"),
+          year: fullDateMatch[3]
+        };
+      }
+
+      const monthNames = {
+        "JANEIRO": "01", "JAN": "01",
+        "FEVEREIRO": "02", "FEV": "02",
+        "MARCO": "03", "MARÇO": "03", "MAR": "03",
+        "ABRIL": "04", "ABR": "04",
+        "MAIO": "05", "MAI": "05",
+        "JUNHO": "06", "JUN": "06",
+        "JULHO": "07", "JUL": "07",
+        "AGOSTO": "08", "AGO": "08",
+        "SETEMBRO": "09", "SET": "09",
+        "OUTUBRO": "10", "OUT": "10",
+        "NOVEMBRO": "11", "NOV": "11",
+        "DEZEMBRO": "12", "DEZ": "12"
+      };
+
+      const upper = fullText.toUpperCase();
+      const monthYearRegex = /\b(JANEIRO|FEVEREIRO|MAR[ÇC]O|ABRIL|MAIO|JUNHO|JULHO|AGOSTO|SETEMBRO|OUTUBRO|NOVEMBRO|DEZEMBRO|JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ)\s*(?:DE|\/|-)?\s*(20\d{2})\b/;
+      const myMatch = upper.match(monthYearRegex);
+      if (myMatch) {
+        return {
+          month: monthNames[myMatch[1]] || refMonth || "12",
+          year: myMatch[2]
+        };
+      }
+
+      return { month: refMonth || "12", year: refYear || "2026" };
+    }
+
+    function extractDatesFromLine(line, docMeta) {
+      const dates = [];
+      const seen = new Set();
+
+      const addDate = (y, m, d) => {
+        const day = parseInt(d, 10);
+        const month = parseInt(m, 10);
+        const year = parseInt(y, 10);
+        if (month >= 1 && month <= 12 && day >= 1 && day <= 31 && year >= 2020 && year <= 2099) {
+          const iso = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          if (!seen.has(iso)) {
+            seen.add(iso);
+            dates.push(iso);
+          }
+        }
+      };
+
+      // 1. Datas agrupadas no formato "11, 13, 15 e 17/12/2026" ou "11, 13/12"
+      const groupedRegex = /\b((?:\d{1,2}\s*(?:,|E)\s*)+\d{1,2})\/(\d{1,2})(?:\/(20\d{2}|\d{2}))?\b/gi;
+      let gm;
+      while ((gm = groupedRegex.exec(line)) !== null) {
+        const daysList = gm[1].match(/\d{1,2}/g) || [];
+        const month = gm[2];
+        const rawYear = gm[3];
+        const year = rawYear ? (rawYear.length === 2 ? `20${rawYear}` : rawYear) : docMeta.year;
+        daysList.forEach(d => addDate(year, month, d));
+      }
+
+      // 2. Datas completas DD/MM/AAAA ou DD/MM/AA
+      const fullRegex = /\b(\d{1,2})\/(\d{1,2})\/(20\d{2}|\d{2})\b/g;
+      let fm;
+      while ((fm = fullRegex.exec(line)) !== null) {
+        const year = fm[3].length === 2 ? `20${fm[3]}` : fm[3];
+        addDate(year, fm[2], fm[1]);
+      }
+
+      // 3. Datas curtas DD/MM (sem /ano na sequência)
+      const shortRegex = /\b(\d{1,2})\/(\d{1,2})\b(?!\/\d)/g;
+      let sm;
+      while ((sm = shortRegex.exec(line)) !== null) {
+        addDate(docMeta.year, sm[2], sm[1]);
+      }
+
+      return dates;
+    }
+
+    function mergeWrappedLines(lines, docMeta) {
+      const merged = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const hasDate = extractDatesFromLine(line, docMeta).length > 0;
+
+        if (!hasDate && !isTeamSectionHeader(line) && !isDocumentHeaderLine(line) && merged.length > 0) {
+          const prev = merged[merged.length - 1];
+          const prevHasDate = extractDatesFromLine(prev, docMeta).length > 0;
+          if (prevHasDate && !isDocumentHeaderLine(prev)) {
+            merged[merged.length - 1] = `${prev} | ${line}`;
+            continue;
+          }
+        }
+        merged.push(line);
+      }
+      return merged;
+    }
+
+    function parseOperacoesText(lines, fullText) {
+      const docMeta = inferDocumentMonthYear(fullText);
+      const logicalLines = mergeWrappedLines(lines, docMeta);
+      const results = [];
+      const seen = new Set();
+      let currentSectionTeams = [];
+
+      for (const line of logicalLines) {
+        if (isDocumentHeaderLine(line)) {
+          const headerTeams = detectTeamsInText(line);
+          if (headerTeams.length > 0) currentSectionTeams = headerTeams;
+          continue;
+        }
+
+        if (isTeamSectionHeader(line)) {
+          currentSectionTeams = detectTeamsInText(line);
+          continue;
+        }
+
+        const dates = extractDatesFromLine(line, docMeta);
+        if (dates.length === 0) continue;
+
+        const cells = line.split("|").map(c => c.trim()).filter(Boolean);
+        const lineTeams = detectTeamsInText(line);
+        const targetTeams = lineTeams.length > 0 ? lineTeams : currentSectionTeams;
+        if (targetTeams.length === 0) continue;
+
+        const upperLine = line.toUpperCase();
+        const timeMatch = upperLine.match(/(\d{1,2}[:H]\d{2}\s*(?:ÀS|AS|A|-|–)\s*\d{1,2}[:H]\d{2}|\d{1,2}[:H]\d{2})/);
+        const horario = timeMatch ? timeMatch[1].replace(/\s+/g, " ").trim() : "Conforme Carta";
+
+        let natureza = "";
+        const natCodeMatch = upperLine.match(/(Y\d{4,5}\s*[-–]\s*[^|]+)/);
+        if (natCodeMatch) {
+          natureza = natCodeMatch[1].replace(/\d{1,2}[:H]\d{2}.*$/, "").trim();
+        } else {
+          const natCell = cells.find(c =>
+            /(?:BATIDA|INCURS[ÃA]O|OPERA[ÇC][ÃA]O|OP\.|BLITZ|CERCO|PATRULHAMENTO|ABORDAGEM|FISCALIZA[ÇC][ÃA]O)/i.test(c)
+          );
+          if (natCell) natureza = natCell.trim();
+        }
+        if (!natureza) natureza = "OPERAÇÃO PROGRAMADA";
+
+        // Identifica célula de Apoio / Empenho e célula de Local
+        let apoioCell = "";
+        let localCell = "";
+
+        for (const cell of cells) {
+          const cUpper = cell.toUpperCase();
+          if (extractDatesFromLine(cell, docMeta).length > 0 && cell.length < 30) continue;
+          if (/^\d{1,2}[:H]\d{2}/.test(cUpper) && cell.length < 22) continue;
+          if (natureza && cUpper.includes(natureza.slice(0, 12))) continue;
+
+          if (detectTeamsInText(cell).length > 0) {
+            apoioCell = apoioCell ? `${apoioCell} / ${cell}` : cell;
+          } else if (cell.length >= 3 && !/^(DATA|HOR[ÁA]RIO|NATUREZA|LOCAL|EQUIPE|APOIO|EMPENHO)$/i.test(cell)) {
+            localCell = localCell ? `${localCell} - ${cell}` : cell;
+          }
+        }
+
+        const local = localCell || "Conforme Carta de Operações";
+
+        for (const dateISO of dates) {
+          for (const team of targetTeams) {
+            const item = {
+              data: dateISO,
+              equipe: team,
+              natureza,
+              local,
+              horario,
+              apoio: apoioCell || team
+            };
+            const key = `${item.data}|${item.equipe}|${item.natureza}|${item.horario}|${item.local}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              results.push(item);
+            }
           }
         }
       }
 
-      return { dates: found, fallbackYear: refYear || "2026", fallbackMonth: refMonth || "12" };
+      return results;
     }
 
-    function parseOperacoesText(text) {
-      const { dates } = extractAllDatesFromText(text);
+    function isHeaderOrLabelText(str) {
+      const upper = str.toUpperCase().trim();
+      return /^(DATA|EQUIPE|FRA[ÇC][ÃA]O|EGRESSO|NOME|ENDERE[ÇC]O|BAIRRO|MUNIC[ÍI]PIO|CIDADE|OBSERVA[ÇC][ÃA]O|OBS|ORDEM DE SERVI[ÇC]O|FISCALIZA[ÇC][ÃA]O|285[ªA]\s*CIA|PMMG|ALVO|SITUA[ÇC][ÃA]O)$/i.test(upper);
+    }
+
+    function looksLikeAddress(str) {
+      const upper = str.toUpperCase();
+      return (
+        /\b(?:RUA|R\.|AV\.?|AVENIDA|TRAVESSA|TV\.?|BECO|PRA[ÇC]A|P[ÇC]A|ESTRADA|C[ÓO]RREGO|ROD\.?|RODOVIA|S[ÍI]TIO|FAZENDA|ALAMEDA|VILA|BAIRRO)\b/.test(upper) ||
+        /\bN[º°]?\s*\d+/.test(upper) ||
+        /,\s*\d+/.test(upper) ||
+        /UB[ÁA]\s*\/\s*MG/i.test(upper)
+      );
+    }
+
+    function parseEgressosText(lines, fullText) {
+      const docMeta = inferDocumentMonthYear(fullText);
+      const logicalLines = mergeWrappedLines(lines, docMeta);
       const results = [];
       const seen = new Set();
 
-      dates.forEach(dObj => {
-        const snippet = text.slice(Math.max(0, dObj.index - 40), dObj.index + 320).toUpperCase().replace(/\s+/g, " ");
-        const teamMatch = snippet.match(/\b(GEPMOR\s*BRAVO|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA|ECHO|BRAVO|DELTA)\b/);
-        const team = teamMatch ? normalizeTeamName(teamMatch[1]) : null;
-        if (!team) return;
+      const allDocumentTeams = detectTeamsInText(fullText);
+      let currentSectionTeams = allDocumentTeams.length === 1 ? [allDocumentTeams[0]] : [];
 
-        const timeMatch = snippet.match(/(\d{2}:\d{2}\s*(?:ÀS|A|-)\s*\d{2}:\d{2})/);
-        const natMatch = snippet.match(/(Y\d{5}\s*-\s*[A-ZÀ-Ú0-9\s./-]{3,50}?)(?=\s{2,}|UBÁ|COLÔNIA|INDUSTRIAL|VILA|SÃO|\d{2}:\d{2}|$)/);
-        const localMatch = snippet.match(/(?:LOCAL[:\s]+)?([A-ZÀ-Ú0-9\s()/-]{4,45}?\s*-\s*UBÁ|COLÔNIA PADRE DAMIÃO|INDUSTRIAL[^,\n]{0,30})/);
-
-        const item = {
-          data: dObj.iso,
-          equipe: team,
-          natureza: natMatch ? natMatch[1].trim() : "OPERAÇÃO PROGRAMADA",
-          local: localMatch ? localMatch[1].trim() : "Conforme Carta de Operações",
-          horario: timeMatch ? timeMatch[1].replace(/\s+/g, " ").trim() : "Conforme Carta",
-          apoio: team
-        };
-
-        const key = `${item.data}|${item.equipe}|${item.natureza}|${item.horario}`;
-        if (!seen.has(key)) {
-          seen.add(key);
-          results.push(item);
+      for (const line of logicalLines) {
+        if (isDocumentHeaderLine(line)) {
+          const headerTeams = detectTeamsInText(line);
+          if (headerTeams.length > 0) currentSectionTeams = headerTeams;
+          continue;
         }
-      });
+
+        if (isTeamSectionHeader(line)) {
+          currentSectionTeams = detectTeamsInText(line);
+          continue;
+        }
+
+        const dates = extractDatesFromLine(line, docMeta);
+        if (dates.length === 0) continue;
+
+        const cells = line.split("|").map(c => c.trim()).filter(Boolean);
+        const lineTeams = detectTeamsInText(line);
+        const targetTeams = lineTeams.length > 0
+          ? lineTeams
+          : (currentSectionTeams.length > 0 ? currentSectionTeams : [currentTab !== "UPLOAD" ? currentTab : "ECHO"]);
+
+        let nome = "";
+        let endereco = "";
+
+        for (const cell of cells) {
+          if (isHeaderOrLabelText(cell)) continue;
+          // Ignora células que são apenas data ou apenas nome de equipe
+          const withoutDates = cell.replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g, "").trim();
+          if (!withoutDates) continue;
+          if (detectTeamsInText(cell).length > 0 && cell.length <= 28) continue;
+
+          if (looksLikeAddress(cell)) {
+            endereco = endereco ? `${endereco} - ${cell}` : cell;
+          } else if (!nome && /[A-ZÀ-Ú]{2,}\s+[A-ZÀ-Ú]{2,}/i.test(withoutDates)) {
+            nome = withoutDates.replace(/\s+/g, " ").trim();
+          } else if (nome && !endereco && withoutDates.length >= 3) {
+            endereco = withoutDates.replace(/\s+/g, " ").trim();
+          }
+        }
+
+        if (!nome) {
+          // Fallback: busca nome próprio em caixa alta na linha fora da data e equipe
+          const cleanedLine = line
+            .replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g, " ")
+            .replace(/\b(?:GEPMOR\s*BRAVO|GEPMOR|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA|ECHO|BRAVO|DELTA)\b/gi, " ")
+            .replace(/\|/g, " ");
+          const nameMatch = cleanedLine.match(/\b([A-ZÀ-Ú]{2,}(?:\s+(?:DA|DE|DO|DAS|DOS|E|[A-ZÀ-Ú]{2,})){1,6}\*{0,3})\b/);
+          if (nameMatch) nome = nameMatch[1].trim();
+        }
+
+        if (!nome) continue;
+
+        for (const dateISO of dates) {
+          for (const team of targetTeams) {
+            const item = {
+              data: dateISO,
+              equipe: team,
+              nome,
+              endereco: endereco || "Ubá/MG"
+            };
+            const key = `${item.data}|${item.equipe}|${item.nome}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              results.push(item);
+            }
+          }
+        }
+      }
 
       return results;
     }
 
-    function parseEgressosText(text) {
-      const { dates } = extractAllDatesFromText(text);
-      const results = [];
-      const seen = new Set();
-
-      dates.forEach(dObj => {
-        const snippet = text.slice(Math.max(0, dObj.index - 120), dObj.index + 200).replace(/\s+/g, " ").trim();
-        const upperSnippet = snippet.toUpperCase();
-        const teamMatch = upperSnippet.match(/\b(GEPMOR\s*BRAVO|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA|ECHO|BRAVO|DELTA)\b/);
-        const team = teamMatch ? normalizeTeamName(teamMatch[1]) : "ECHO";
-
-        const nameMatch = snippet.match(/\b([A-ZÀ-Ú]{2,}(?:\s+[A-ZÀ-Ú]{2,}){1,5}\*{0,3})\b/);
-        const item = {
-          data: dObj.iso,
-          equipe: team,
-          nome: nameMatch ? nameMatch[1].trim() : "Alvo O.S. Egressos (ver PDF)",
-          endereco: "Ubá/MG"
-        };
-
-        const key = `${item.data}|${item.equipe}|${item.nome}`;
-        if (!seen.has(key)) {
-          seen.add(key);
-          results.push(item);
-        }
-      });
-
-      return results;
-    }
-
-    function parseEscalaText(text) {
+    function parseEscalaText(lines) {
       const codesPattern = "(?:FE|TPB|DI|[16789FS])";
       const parsedByTeam = {
         "ECHO": [],
@@ -575,15 +846,16 @@
         "GEPMOR BRAVO": []
       };
 
-      const lines = text.split(/\n+/).map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
       let currentTeam = null;
 
       lines.forEach(line => {
-        const upper = line.toUpperCase();
-        const teamHeaderMatch = upper.match(/\b(GEPMOR\s*BRAVO|TM\s*ECHO|TM\s*BRAVO|TM\s*DELTA)\b/);
-        if (teamHeaderMatch) {
-          const detected = normalizeTeamName(teamHeaderMatch[1]);
-          if (detected) currentTeam = detected;
+        const clean = line.replace(/\|/g, " ").replace(/\s+/g, " ").trim();
+        const upper = clean.toUpperCase();
+
+        const detectedTeams = detectTeamsInText(upper);
+        if (detectedTeams.length === 1 && !/\b(?:CEL|TEN|CAP|ST|SGT|CB|SD)\b/.test(upper)) {
+          currentTeam = detectedTeams[0];
+          return;
         }
 
         const milRegex = new RegExp(`\\b((?:CEL|TEN|CAP|ST|SGT|CB|SD)\\s+[A-ZÀ-Ú\\s.]{2,25}?)\\s+((?:${codesPattern}(?:\\s+|$)){3,31})`, "g");
@@ -606,15 +878,40 @@
 
     function mergeOperacoes(existingList, newList) {
       const current = existingList || [];
-      const newDates = new Set(newList.map(item => item.data));
-      const keptFromPrevious = current.filter(item => !newDates.has(item.data));
+      const replacedKeys = new Set(newList.map(item => `${item.data}|${item.equipe}`));
+      const keptFromPrevious = current.filter(item => !replacedKeys.has(`${item.data}|${item.equipe}`));
       const merged = [...keptFromPrevious, ...newList];
       merged.sort((a, b) => a.data.localeCompare(b.data));
+      const uniqueDates = new Set(newList.map(item => item.data));
       return {
         merged,
-        replacedDatesCount: newDates.size,
+        replacedDatesCount: uniqueDates.size,
         totalNewOps: newList.length
       };
+    }
+
+    function mergeEgressos(existingList, newList) {
+      const current = existingList || [];
+      // Substitui registros do mesmo mês + equipe presentes no novo PDF, preservando os demais meses/equipes
+      const replacedMonthTeams = new Set(newList.map(item => `${item.data.slice(0, 7)}|${item.equipe}`));
+      const keptFromPrevious = current.filter(item => !replacedMonthTeams.has(`${item.data.slice(0, 7)}|${item.equipe}`));
+      const merged = [...keptFromPrevious, ...newList];
+      merged.sort((a, b) => a.data.localeCompare(b.data));
+      return merged;
+    }
+
+    function renderTeamBreakdownHtml(items) {
+      return `
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          ${TEAMS_LIST.map(team => {
+            const count = items.filter(i => i.equipe === team).length;
+            const style = count > 0
+              ? "bg-slate-800 text-white border border-slate-600"
+              : "bg-slate-900 text-slate-500 border border-slate-800";
+            return `<span class="text-[10px] px-2 py-0.5 rounded font-bold ${style}">${team}: ${count}</span>`;
+          }).join("")}
+        </div>
+      `;
     }
 
     function renderPreviewCard(tipo) {
@@ -643,21 +940,29 @@
         canApply = count > 0;
         summaryHtml = count > 0
           ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-amber-300">${count} operação(ões)</span> em <span class="text-amber-300">${uniqueDates.length} data(s)</span> (${uniqueDates.map(formatDateBR).join(", ")}).</p>
-             <p class="text-[11px] text-slate-400">As datas encontradas substituirão os lançamentos anteriores dessas mesmas datas e manterão as demais.</p>`
+             ${renderTeamBreakdownHtml(pending.items)}
+             <p class="text-[11px] text-slate-400 pt-1">Atualiza as datas e equipes encontradas acima, mantendo os demais lançamentos.</p>`
           : `<p class="text-xs font-semibold text-amber-300">Nenhuma operação com data e equipe foi reconhecida automaticamente neste PDF.</p>
              <p class="text-[11px] text-slate-400">Trecho lido (${pending.rawText.length} caracteres): ${escapeHtml(pending.rawText.slice(0, 180) || "Sem texto selecionável")}</p>`;
       } else if (tipo === "egressos") {
         const count = pending.items.length;
         canApply = count > 0;
         summaryHtml = count > 0
-          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-emerald-300">${count} registro(s)</span> de egresso encontrado(s) no PDF.</p>`
+          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-emerald-300">${count} registro(s)</span> de egresso encontrado(s) no PDF.</p>
+             ${renderTeamBreakdownHtml(pending.items)}`
           : `<p class="text-xs font-semibold text-emerald-300">Nenhum registro de egresso com data foi reconhecido automaticamente neste PDF.</p>
              <p class="text-[11px] text-slate-400">Trecho lido (${pending.rawText.length} caracteres): ${escapeHtml(pending.rawText.slice(0, 180) || "Sem texto selecionável")}</p>`;
       } else if (tipo === "escala") {
         const count = pending.totalMilitares;
         canApply = count > 0;
         summaryHtml = count > 0
-          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-sky-300">${count} militar(es)</span> com escala diária identificada.</p>`
+          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-sky-300">${count} militar(es)</span> com escala diária identificada.</p>
+             <div class="flex flex-wrap gap-1.5 pt-1">
+               ${TEAMS_LIST.map(team => {
+                 const c = (pending.parsedByTeam[team] || []).length;
+                 return `<span class="text-[10px] px-2 py-0.5 rounded font-bold ${c > 0 ? "bg-slate-800 text-white border border-slate-600" : "bg-slate-900 text-slate-500 border border-slate-800"}">${team}: ${c}</span>`;
+               }).join("")}
+             </div>`
           : `<p class="text-xs font-semibold text-sky-300">PDF lido (${pending.rawText.length} caracteres), mas nenhuma linha de militar + códigos diários foi reconhecida no formato padrão.</p>
              <p class="text-[11px] text-slate-400">Você ainda pode concluir para registrar o status do arquivo ou cancelar para escolher outro PDF.</p>`;
       }
@@ -691,30 +996,30 @@
       statusEl.textContent = `Lendo "${file.name}"...`;
 
       try {
-        const text = await extractPdfText(file);
+        const { lines, fullText } = await extractPdfStructured(file);
         if (tipo === "operacoes") {
-          const items = parseOperacoesText(text);
-          pendingImports.operacoes = { fileName: file.name, items, rawText: text };
+          const items = parseOperacoesText(lines, fullText);
+          pendingImports.operacoes = { fileName: file.name, items, rawText: fullText };
         } else if (tipo === "egressos") {
-          const items = parseEgressosText(text);
-          pendingImports.egressos = { fileName: file.name, items, rawText: text };
+          const items = parseEgressosText(lines, fullText);
+          pendingImports.egressos = { fileName: file.name, items, rawText: fullText };
         } else if (tipo === "escala") {
-          const parsed = parseEscalaText(text);
+          const parsed = parseEscalaText(lines);
           pendingImports.escala = {
             fileName: file.name,
             parsedByTeam: parsed.parsedByTeam,
             totalMilitares: parsed.totalMilitares,
-            rawText: text
+            rawText: fullText
           };
         }
 
-        statusEl.textContent = `Arquivo "${file.name}" carregado. Confira a prévia e clique em "Concluir e Aplicar nas Datas".`;
+        statusEl.textContent = `Arquivo "${file.name}" carregado. Confira a prévia por equipe e clique em "Concluir e Aplicar nas Datas".`;
         renderPreviewCard(tipo);
       } catch (err) {
         pendingImports[tipo] = null;
         renderPreviewCard(tipo);
         statusEl.textContent = "Erro ao ler o PDF. Verifique se o arquivo não está protegido ou corrompido.";
-        showGlobalFeedback("Não foi possível ler o PDF selecionado. Tente abrir o arquivo em outro leitor ou verificar se ele tem senha.", true);
+        showGlobalFeedback("Não foi possível ler o PDF selecionado. Verifique se o arquivo possui texto selecionável ou não tem senha.", true);
       }
     }
 
@@ -730,15 +1035,17 @@
         if (!pending.items || pending.items.length === 0) return;
         const { merged, replacedDatesCount, totalNewOps } = mergeOperacoes(appData.operacoes, pending.items);
         appData.operacoes = merged;
-        appData.operacoesStatus = `${nowLabel} (${totalNewOps} op. em ${replacedDatesCount} data(s) aplicadas; total: ${merged.length})`;
+        const teamsUpdated = Array.from(new Set(pending.items.map(i => i.equipe))).join(", ");
+        appData.operacoesStatus = `${nowLabel} (${totalNewOps} op. aplicadas para ${teamsUpdated})`;
         statusEl.textContent = appData.operacoesStatus;
-        showGlobalFeedback(`Concluído! ${totalNewOps} operação(ões) aplicadas em ${replacedDatesCount} data(s) da Carta de Operações.`);
+        showGlobalFeedback(`Concluído! ${totalNewOps} operação(ões) aplicadas em ${replacedDatesCount} data(s) para: ${teamsUpdated}.`);
       } else if (tipo === "egressos") {
         if (!pending.items || pending.items.length === 0) return;
-        appData.egressos = pending.items;
-        appData.egressosStatus = `${nowLabel} (${pending.items.length} alvos aplicados)`;
+        appData.egressos = mergeEgressos(appData.egressos, pending.items);
+        const teamsUpdated = Array.from(new Set(pending.items.map(i => i.equipe))).join(", ");
+        appData.egressosStatus = `${nowLabel} (${pending.items.length} alvos aplicados para ${teamsUpdated})`;
         statusEl.textContent = appData.egressosStatus;
-        showGlobalFeedback(`Concluído! ${pending.items.length} registro(s) de egresso aplicados nas datas.`);
+        showGlobalFeedback(`Concluído! ${pending.items.length} registro(s) de egresso aplicados para: ${teamsUpdated}.`);
       } else if (tipo === "escala") {
         if (pending.totalMilitares > 0) {
           Object.keys(pending.parsedByTeam).forEach(team => {
