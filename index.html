@@ -103,6 +103,21 @@
           </div>
         </div>
 
+        <!-- Compartilhamento com a Equipe -->
+        <div class="mt-5 p-3.5 rounded-xl bg-indigo-950/30 border border-indigo-500/30 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase text-indigo-300">Compartilhar Atualização com Outros Celulares</h3>
+          <p class="text-[11px] text-slate-300">Como o site no GitHub não tem servidor próprio, os PDFs salvos aqui ficam no seu aparelho. Para que <strong>outros celulares</strong> vejam os egressos, escala e operações atualizados, envie o link abaixo no WhatsApp ou salve o <code>dados.json</code> no GitHub:</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyShareLink()" class="px-3.5 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-slate-950 text-xs font-extrabold transition">
+              📲 Copiar Link Atualizado (WhatsApp)
+            </button>
+            <button type="button" onclick="downloadDadosJson()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-bold transition">
+              ⬇ Baixar dados.json (GitHub)
+            </button>
+          </div>
+          <p id="shareStatus" class="hidden text-[11px] text-indigo-200 font-semibold"></p>
+        </div>
+
         <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap justify-between items-center gap-3">
           <button type="button" onclick="resetDefaultData()" class="text-xs text-rose-400 hover:underline font-semibold">Restaurar dados originais</button>
           <button type="button" onclick="selectTab('ECHO')" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold">Voltar para TM ECHO</button>
@@ -116,7 +131,7 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    const STORAGE_KEY = "cia285_painel_dados_v11";
+    const STORAGE_KEY = "cia285_painel_dados_v12";
     const TEAMS_LIST = ["ECHO", "BRAVO", "DELTA", "GEPMOR BRAVO"];
 
     const HORARIOS_LEGENDA = {
@@ -243,19 +258,96 @@
       egressos: null
     };
 
+    function mergeWithDefaults(parsed) {
+      if (!parsed || typeof parsed !== "object") return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      return {
+        ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+        ...parsed,
+        escala: {
+          ...JSON.parse(JSON.stringify(DEFAULT_DATA.escala)),
+          ...(parsed.escala || {})
+        },
+        operacoes: Array.isArray(parsed.operacoes) ? parsed.operacoes : JSON.parse(JSON.stringify(DEFAULT_DATA.operacoes)),
+        egressos: Array.isArray(parsed.egressos) ? parsed.egressos : JSON.parse(JSON.stringify(DEFAULT_DATA.egressos))
+      };
+    }
+
+    function utf8ToBase64Url(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function base64UrlToUtf8(b64url) {
+      let b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function encodeSharedPayload(dataObj) {
+      // Compact payload to keep URL short and fast
+      const compact = {
+        escalaStatus: dataObj.escalaStatus,
+        operacoesStatus: dataObj.operacoesStatus,
+        egressosStatus: dataObj.egressosStatus,
+        pph: dataObj.pph,
+        escala: dataObj.escala,
+        operacoes: dataObj.operacoes,
+        egressos: dataObj.egressos
+      };
+      const jsonStr = JSON.stringify(compact);
+      if (typeof CompressionStream !== "undefined") {
+        try {
+          const cs = new CompressionStream("gzip");
+          const writer = cs.writable.getWriter();
+          writer.write(new TextEncoder().encode(jsonStr));
+          writer.close();
+          const buf = await new Response(cs.readable).arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          let bin = "";
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return "gz." + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        } catch (e) {}
+      }
+      return "raw." + utf8ToBase64Url(jsonStr);
+    }
+
+    async function decodeSharedPayload(token) {
+      if (!token) return null;
+      try {
+        if (token.startsWith("gz.") && typeof DecompressionStream !== "undefined") {
+          let b64 = token.slice(3).replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const ds = new DecompressionStream("gzip");
+          const writer = ds.writable.getWriter();
+          writer.write(bytes);
+          writer.close();
+          const text = await new Response(ds.readable).text();
+          return JSON.parse(text);
+        }
+        if (token.startsWith("raw.")) {
+          return JSON.parse(base64UrlToUtf8(token.slice(4)));
+        }
+        return JSON.parse(base64UrlToUtf8(token));
+      } catch (e) {
+        return null;
+      }
+    }
+
     function loadData() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("cia285_painel_dados_v10");
+        const saved = localStorage.getItem(STORAGE_KEY) ||
+                      localStorage.getItem("cia285_painel_dados_v11") ||
+                      localStorage.getItem("cia285_painel_dados_v10");
         if (saved) {
-          const parsed = JSON.parse(saved);
-          return {
-            ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
-            ...parsed,
-            escala: {
-              ...JSON.parse(JSON.stringify(DEFAULT_DATA.escala)),
-              ...(parsed.escala || {})
-            }
-          };
+          return mergeWithDefaults(JSON.parse(saved));
         }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -265,6 +357,86 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       } catch (e) {}
+    }
+
+    async function copyShareLink() {
+      const statusEl = document.getElementById("shareStatus");
+      try {
+        const token = await encodeSharedPayload(appData);
+        const baseUrl = window.location.href.split("#")[0];
+        const shareUrl = `${baseUrl}#d=${token}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = shareUrl;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (statusEl) {
+          statusEl.textContent = "Link atualizado copiado! Cole no grupo do WhatsApp para todos receberem os egressos, escala e operações.";
+          statusEl.classList.remove("hidden");
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "Não foi possível copiar automaticamente. Use o botão Baixar dados.json.";
+          statusEl.classList.remove("hidden");
+        }
+      }
+    }
+
+    function downloadDadosJson() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dados.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      const statusEl = document.getElementById("shareStatus");
+      if (statusEl) {
+        statusEl.textContent = "Arquivo dados.json baixado! Suba ele na mesma pasta do index.html no GitHub para atualizar todos automaticamente.";
+        statusEl.classList.remove("hidden");
+      }
+    }
+
+    async function syncExternalSources() {
+      let updated = false;
+      // 1. Verifica se o link veio com dados compartilhados (#d=...)
+      const hash = window.location.hash || "";
+      const match = hash.match(/[#&]d=([^&]+)/);
+      if (match && match[1]) {
+        const shared = await decodeSharedPayload(decodeURIComponent(match[1]));
+        if (shared) {
+          appData = mergeWithDefaults(shared);
+          saveData();
+          updated = true;
+        }
+      } else {
+        // 2. Se não veio hash no link, tenta carregar dados.json hospedado no GitHub (se existir)
+        try {
+          const resp = await fetch(`./dados.json?v=${Date.now()}`, { cache: "no-store" });
+          if (resp.ok) {
+            const remoteJson = await resp.json();
+            if (remoteJson && (remoteJson.egressos || remoteJson.escala || remoteJson.operacoes)) {
+              appData = mergeWithDefaults(remoteJson);
+              saveData();
+              updated = true;
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (updated) {
+        document.getElementById("status-escala").textContent = "Base atual: " + (appData.escalaStatus || DEFAULT_DATA.escalaStatus);
+        document.getElementById("status-operacoes").textContent = "Base atual: " + (appData.operacoesStatus || DEFAULT_DATA.operacoesStatus);
+        document.getElementById("status-egressos").textContent = "Base atual: " + (appData.egressosStatus || DEFAULT_DATA.egressosStatus);
+        renderAll();
+      }
     }
 
     function getTodayISO() {
@@ -479,6 +651,7 @@
       const dayEgressos = allTeamEgressos.filter(e => e.data === dateISO);
       const monthEgressos = allTeamEgressos.filter(e => e.data.startsWith(monthPrefix));
       const listToShow = monthEgressos.length > 0 ? monthEgressos : allTeamEgressos;
+      const isShowingOtherMonth = monthEgressos.length === 0 && allTeamEgressos.length > 0;
 
       const egressoEl = document.getElementById("egressoContent");
       document.getElementById("egressoBadge").textContent = dayEgressos.length > 0
@@ -500,7 +673,7 @@
       if (listToShow.length > 0) {
         htmlEgressos += `
           <div class="pt-2 border-t border-slate-800">
-            <p class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">Alvos do Mês (${currentTab})</p>
+            <p class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">${isShowingOtherMonth ? `Alvos Cadastrados (${currentTab})` : `Alvos do Mês (${currentTab})`}</p>
             <div class="space-y-1">
               ${listToShow.map(eg => `
                 <div class="flex items-center justify-between gap-2 text-xs py-1.5 px-2 rounded bg-slate-800/40">
@@ -716,6 +889,14 @@
     function inferDocumentMonthYear(fullText) {
       const referenceDate = document.getElementById("datePicker").value || getTodayISO();
       const [refYear, refMonth] = referenceDate.split("-");
+
+      const periodMatch = fullText.match(/(?:PER[ÍI]ODO|VIG[ÊE]NCIA|DATA)\s*(?:DE|:)?\s*(\d{1,2})\/(\d{1,2})\/(20\d{2})/i);
+      if (periodMatch) {
+        return {
+          month: String(parseInt(periodMatch[2], 10)).padStart(2, "0"),
+          year: periodMatch[3]
+        };
+      }
 
       const fullDateMatch = fullText.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d{2})\b/);
       if (fullDateMatch) {
@@ -1405,15 +1586,15 @@
 
       // 1. Detecta cabeçalhos normalizando acentos e caracteres homóglifos
       for (const items of pages) {
-        const hdrName = items.find(it => /\b(?:EGRESSOS?|NOME|ALVOS?)\b/.test(normalizeHomoglyphsAndAccents(it.str)));
-        const hdrAddr = items.find(it => /\b(?:ENDERECO|BAIRRO|LOCAL)\b/.test(normalizeHomoglyphsAndAccents(it.str)));
-        const hdrDate = items.find(it => /^DATA\b/.test(normalizeHomoglyphsAndAccents(it.str)));
+        const hdrName = items.find(it => /\b(?:EGRESSOS?|NOME|ALVOS?|SENTENCIADOS?|REEDUCANDOS?)\b/.test(normalizeHomoglyphsAndAccents(it.str)));
+        const hdrAddr = items.find(it => /\b(?:ENDERECO|BAIRRO|LOCAL|LOGRADOURO)\b/.test(normalizeHomoglyphsAndAccents(it.str)));
+        const hdrDate = items.find(it => /\bDATA\b/.test(normalizeHomoglyphsAndAccents(it.str)) && it.x > 180);
 
-        if (hdrName && hdrDate && hdrDate.x > hdrName.x + 30) {
-          colNameStart = hdrName.x - 16;
-          colDateStart = hdrDate.x - 16;
-          if (hdrAddr && hdrAddr.x > hdrName.x + 30 && hdrAddr.x < hdrDate.x - 15) {
-            colAddrStart = hdrAddr.x - 12;
+        if (hdrName && hdrDate && hdrDate.x > hdrName.x + 25) {
+          colNameStart = hdrName.x - 18;
+          colDateStart = hdrDate.x - 18;
+          if (hdrAddr && hdrAddr.x > hdrName.x + 25 && hdrAddr.x < hdrDate.x - 12) {
+            colAddrStart = hdrAddr.x - 14;
           }
           break;
         }
@@ -1536,7 +1717,8 @@
         if (pageRows.length === 0) continue;
 
         const assignLineToNearestRow = (lineObj, targetField) => {
-          if (allRows.length > 0 && lineObj.y > pageRows[0].yRef + 16) {
+          // Só anexa à última linha da página anterior se estiver muito próximo do topo da página (quebra real de célula entre páginas)
+          if (pIdx > 0 && allRows.length > 0 && lineObj.y > pageRows[0].yRef + 22 && lineObj.y < pageRows[0].yRef + 65) {
             allRows[allRows.length - 1][targetField].push(lineObj.text);
             return;
           }
@@ -1544,8 +1726,8 @@
           let bestScore = Infinity;
           for (const row of pageRows) {
             const dy = row.yRef - lineObj.y;
-            if (Math.abs(dy) > 55) continue;
-            const weightedDist = dy >= 0 ? dy * 0.8 : Math.abs(dy) * 1.25;
+            if (Math.abs(dy) > 65) continue;
+            const weightedDist = dy >= 0 ? dy * 0.75 : Math.abs(dy) * 1.2;
             if (weightedDist < bestScore) {
               bestScore = weightedDist;
               bestRow = row;
@@ -1670,9 +1852,10 @@
 
           if (!cleanedCell || isNonNameTableText(cleanedCell)) continue;
 
+          const normClean = normalizeHomoglyphsAndAccents(cleanedCell).replace(/[^A-Z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
           if (looksLikeAddressText(cleanedCell)) {
             endereco = endereco ? `${endereco} - ${cleanedCell}` : cleanedCell;
-          } else if (/[A-ZÀ-Ú]{2,}\s+[A-ZÀ-Ú]{2,}/i.test(normalizeHomoglyphsAndAccents(cleanedCell))) {
+          } else if (/[A-Z]{2,}\s+[A-Z]{2,}/.test(normClean) || (normClean.length >= 5 && /[A-Z]{3,}/.test(normClean) && !/^\d+$/.test(normClean))) {
             nome = nome ? `${nome} ${cleanedCell}` : cleanedCell;
           }
         }
@@ -1984,6 +2167,8 @@
     document.getElementById("status-operacoes").textContent = "Base atual: " + (appData.operacoesStatus || DEFAULT_DATA.operacoesStatus);
     document.getElementById("status-egressos").textContent = "Base atual: " + (appData.egressosStatus || DEFAULT_DATA.egressosStatus);
     renderAll();
+    syncExternalSources();
+    window.addEventListener("hashchange", syncExternalSources);
   </script>
 </body>
 </html>
