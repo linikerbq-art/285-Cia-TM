@@ -116,7 +116,7 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    const STORAGE_KEY = "cia285_painel_dados_v9";
+    const STORAGE_KEY = "cia285_painel_dados_v10";
     const TEAMS_LIST = ["ECHO", "BRAVO", "DELTA", "GEPMOR BRAVO"];
 
     const HORARIOS_LEGENDA = {
@@ -467,6 +467,7 @@
             </div>
             <p class="text-xs text-white font-semibold">Local: <span class="text-slate-300 font-normal">${escapeHtml(op.local)}</span></p>
             <p class="text-[11px] text-slate-400">Empenho / Apoio: ${escapeHtml(op.apoio)}</p>
+            ${op.responsavel ? `<p class="text-[11px] text-slate-400">Responsável: ${escapeHtml(op.responsavel)}</p>` : ""}
           </div>
         `).join("");
       }
@@ -546,14 +547,12 @@
       const upper = normalizeHomoglyphsAndAccents(raw);
       if (!upper) return null;
 
-      // Equipes/Setores que NÃO são abas do painel
       if (/\bADMINISTRACAO\b/.test(upper) || /\bADM\s*\/\s*SUPERVISAO\b/.test(upper)) return { type: "OTHER", team: "ADMINISTRAÇÃO" };
       if (/\bGEPMOR\s*[-/]?\s*ALFA\b/.test(upper) || /\bGEPMOR\s*[-/]?\s*ALPHA\b/.test(upper)) return { type: "OTHER", team: "GEPMOR ALPHA" };
       if (/\bROCCA\b/.test(upper)) return { type: "OTHER", team: "ROCCA" };
       if (/\b(?:TM|TATICO|EQUIPE|GUARNICAO|GU|PATRULHA)?\s*(?:ALFA|ALPHA)\b/.test(upper)) return { type: "OTHER", team: "TM ALPHA" };
       if (/\b(?:TM|TATICO|EQUIPE|GUARNICAO|GU|PATRULHA)?\s*CHARLIE\b/.test(upper)) return { type: "OTHER", team: "TM CHARLIE" };
 
-      // As 4 equipes do painel
       if (/\bGEPMOR(?:\s*[-/]?\s*BRAVO)?\b/.test(upper)) return { type: "APP", team: "GEPMOR BRAVO" };
       if (/\b(?:TM|TATICO|EQUIPE|GUARNICAO|GU|PATRULHA)?\s*ECHO\b/.test(upper)) return { type: "APP", team: "ECHO" };
       if (/\b(?:TM|TATICO|EQUIPE|GUARNICAO|GU|PATRULHA)?\s*BRAVO\b/.test(upper)) return { type: "APP", team: "BRAVO" };
@@ -659,6 +658,11 @@
       }
 
       return found;
+    }
+
+    function hasAnyUnitReference(raw) {
+      const upper = normalizeHomoglyphsAndAccents(raw);
+      return /\b(?:GEPMOR|ROCCA|ECHO|BRAVO|DELTA|ALPHA|ALFA|CHARLIE|TM|TATICO)\b/.test(upper);
     }
 
     function isTeamSectionHeader(line) {
@@ -832,14 +836,12 @@
         "GEPMOR BRAVO": []
       };
       const parsedPph = {};
-      const parsedNotas = {};
 
       for (const items of pages) {
         if (!items || items.length === 0) continue;
         const maxPageX = Math.max(...items.map(it => it.x + it.w)) + 30;
         const minPageY = Math.min(...items.map(it => it.y)) - 30;
 
-        // 1. Localiza todos os cabeçalhos "DIA/ MÊS" na página
         const diaHeaders = items
           .filter(it => /^DIA\s*\/\s*M[ÊE]S$/i.test(normalizeHomoglyphsAndAccents(it.str)))
           .sort((a, b) => (Math.abs(b.y - a.y) > 8 ? b.y - a.y : a.x - b.x));
@@ -847,16 +849,13 @@
         for (let hIdx = 0; hIdx < diaHeaders.length; hIdx++) {
           const hdr = diaHeaders[hIdx];
 
-          // Limites horizontais desta tabela (suporta tabelas lado a lado ou largura total)
           const sameRowRight = diaHeaders.filter(o => o !== hdr && Math.abs(o.y - hdr.y) <= 10 && o.x > hdr.x);
           const xMin = hdr.x - 15;
           const xMax = sameRowRight.length > 0 ? Math.min(...sameRowRight.map(o => o.x)) - 10 : maxPageX;
 
-          // Limites verticais desta tabela (até o próximo DIA/ MÊS na mesma faixa horizontal)
           const belowHeaders = diaHeaders.filter(o => o.y < hdr.y - 12 && o.x >= xMin - 20 && o.x < xMax);
           const yBottom = belowHeaders.length > 0 ? Math.max(...belowHeaders.map(o => o.y)) + 16 : minPageY;
 
-          // 2. Descobre o título da equipe imediatamente acima de DIA/ MÊS
           const titleItems = items.filter(it =>
             it.y > hdr.y + 4 &&
             it.y <= hdr.y + 42 &&
@@ -873,7 +872,6 @@
           const teamClass = isPphBlock ? { type: "PPH", team: "PPH" } : classifyTeam(titleText);
           if (!teamClass) continue;
 
-          // 3. Mapeia cada dia (1..31) à sua coordenada X exata nesta tabela
           const headerRowItems = items
             .filter(it =>
               Math.abs(it.y - hdr.y) <= 8 &&
@@ -895,7 +893,6 @@
                 centerX: cell.x + (cell.w || 12) / 2
               });
             } else {
-              // Quando 2 dias estreitos (ex: "12 13" ou "13 12") vêm no mesmo bloco de texto
               const sortedNums = [...nums].sort((a, b) => a - b);
               const totalW = Math.max(cell.w || 22, sortedNums.length * 11);
               const step = totalW / sortedNums.length;
@@ -911,7 +908,6 @@
           if (dayColumns.length < 15) continue;
           dayColumns.sort((a, b) => a.day - b.day);
 
-          // Deduplica mantendo a primeira ocorrência de cada dia 1..31
           const uniqueDayCols = [];
           const seenDays = new Set();
           for (const dc of dayColumns) {
@@ -923,7 +919,6 @@
 
           const firstDayX = uniqueDayCols[0].centerX - 12;
 
-          // 4. Lê as linhas da grade desta tabela
           const bodyItems = items.filter(it =>
             it.y < hdr.y - 6 &&
             it.y > yBottom &&
@@ -936,7 +931,6 @@
             const normRow = normalizeHomoglyphsAndAccents(row.text);
             if (normRow.startsWith("DIA/SEMANA") || normRow.startsWith("DIA/ SEMANA")) continue;
 
-            // Linha da escala PPH ("EQUIPES TM | TC | TA | TB ...")
             if (teamClass.type === "PPH") {
               if (!normRow.includes("EQUIPES")) continue;
               const gridCells = row.cells.filter(c => c.x >= firstDayX);
@@ -957,7 +951,6 @@
 
             if (teamClass.type !== "APP") continue;
 
-            // Separa nome do militar (à esquerda) das células de dias (à direita)
             const nameCells = row.cells.filter(c => c.x < firstDayX);
             const gridCells = row.cells.filter(c => c.x >= firstDayX);
             if (nameCells.length === 0 || gridCells.length === 0) continue;
@@ -965,7 +958,6 @@
             const rawMilitar = nameCells.map(c => c.str).join(" ").replace(/\s+/g, " ").trim();
             const normMilitar = normalizeHomoglyphsAndAccents(rawMilitar);
 
-            // Verifica se é uma linha de militar válida
             if (!/^(?:1[º°]?\s*|2[º°]?\s*|3[º°]?\s*)?(?:CEL|TEN|CAP|SUB\s*TEN|ST|SGT|CB|SD)\b/.test(normMilitar)) {
               continue;
             }
@@ -985,7 +977,6 @@
               const tokens = normCell.split(/\s+/).filter(Boolean);
               if (tokens.length === 0) continue;
 
-              // Caso A: Todos os tokens da célula são códigos válidos de escala (ex: "1", "FE", "F 1", "FE FE", "1*")
               if (tokens.every(t => validCodeRegex.test(t))) {
                 const mappedCols = mapCellToDayColumns(gc, tokens.length, uniqueDayCols);
                 tokens.forEach((tok, idx) => {
@@ -995,7 +986,6 @@
                   }
                 });
               } else {
-                // Caso B: Célula mesclada indicando movimentação de equipe (ex: "GEPMOR", "TM DELTA", "TM ECHO")
                 const transferLabel = gc.str.replace(/\s+/g, " ").trim().toUpperCase();
                 if (transferLabel.length >= 3 && !/^DIA/.test(transferLabel)) {
                   const spanCols = getColumnsInHorizontalSpan(gc, uniqueDayCols);
@@ -1006,7 +996,6 @@
               }
             }
 
-            // Aplica remanejamentos do cabeçalho, se houver para este militar
             const remKey = Object.keys(remanejamentosMap).find(k =>
               normMilitar.startsWith(k) || k.startsWith(normMilitar)
             );
@@ -1017,7 +1006,6 @@
               if (Object.keys(notas).length > 0) entry.notas = notas;
               if (remanejamentos) entry.remanejamentos = remanejamentos;
               parsedByTeam[teamClass.team].push(entry);
-              parsedNotas[militarClean] = notas;
             }
           }
         }
@@ -1047,7 +1035,6 @@
         return best && bestDist <= 22 ? [best] : [];
       }
 
-      // Quando vários tokens vêm unidos numa mesma célula, distribui proporcionalmente pela largura
       const totalW = Math.max(cell.w || 18, tokenCount * 10);
       const step = totalW / tokenCount;
       const result = [];
@@ -1075,84 +1062,297 @@
       return mapCellToDayColumns(cell, 1, dayColumns);
     }
 
-    // ================= PARSER 2: CARTA DE OPERAÇÕES =================
+    // ================= PARSER 2: CARTA DE OPERAÇÕES (SEPARAÇÃO POR LINHA E DATA MESCLADA) =================
 
-    function parseOperacoesText(lines, fullText) {
+    function isOperacoesTableHeader(line) {
+      const upper = normalizeHomoglyphsAndAccents(line);
+      if (!upper) return true;
+      if (isDocumentHeaderLine(line)) return true;
+
+      let headerTokens = 0;
+      if (/\bDATA\b/.test(upper)) headerTokens++;
+      if (/\bHORA\b/.test(upper)) headerTokens++;
+      if (/\bRECURSO\b/.test(upper)) headerTokens++;
+      if (/\bLOCAL\b/.test(upper)) headerTokens++;
+      if (/\bENDERECO\s*COMPLETO\b/.test(upper)) headerTokens++;
+      if (/\bINICIO\b/.test(upper)) headerTokens++;
+      if (/\bTERMINO\b/.test(upper)) headerTokens++;
+      if (/\bRESPONSAVEL\b/.test(upper)) headerTokens++;
+      if (/\bNATUREZA\b/.test(upper)) headerTokens++;
+      if (/\bEMPENHO\b/.test(upper)) headerTokens++;
+
+      if (headerTokens >= 2) return true;
+      if (/^(?:HORA|RECURSO|LOCAL|INICIO|TERMINO|RESPONSAVEL|DATA|NATUREZA|ENDERECO\s*COMPLETO)$/.test(upper)) return true;
+      return false;
+    }
+
+    function isStandaloneWeekday(str) {
+      const upper = normalizeHomoglyphsAndAccents(str).replace(/[-–|/]/g, " ").trim();
+      return /^(?:SEGUNDA|TERCA|QUARTA|QUINTA|SEXTA|SABADO|DOMINGO)(?:\s+FEIRA)?$|^(?:SEG|TER|QUA|QUI|SEX|SAB|DOM)$/.test(upper);
+    }
+
+    function extractAllTimesFromText(str) {
+      const matches = str.match(/\b\d{1,2}[:H]\d{2}\b/gi) || [];
+      return matches.map(t => t.replace(/H/i, ":").trim());
+    }
+
+    function buildOperationFromCells(cells, dates, fallbackTeams, docMeta, colRespMinX = null) {
+      let natureza = "";
+      const times = [];
+      const apoioParts = [];
+      const localParts = [];
+      const respParts = [];
+
+      for (const cellObj of cells) {
+        const cellText = typeof cellObj === "string" ? cellObj : cellObj.str;
+        const cellX = typeof cellObj === "string" ? null : cellObj.x;
+        const trimmed = cellText.replace(/\s+/g, " ").trim();
+        if (!trimmed) continue;
+
+        const upper = normalizeHomoglyphsAndAccents(trimmed);
+
+        // Ignora cabeçalhos de tabela ou dias da semana isolados
+        if (isOperacoesTableHeader(trimmed) || isStandaloneWeekday(trimmed)) continue;
+
+        // Ignora células que são apenas datas
+        const withoutDates = trimmed
+          .replace(/\b(?:\d{1,2}\s*(?:,|E)\s*)*\d{1,2}\/\d{1,2}(?:\/(?:20\d{2}|\d{2}))?\b/gi, "")
+          .replace(/^[-–|•\s]+|[-–|•\s]+$/g, "")
+          .trim();
+        if (!withoutDates) continue;
+
+        // Extrai horários (Início / Término / Hora)
+        const cellTimes = extractAllTimesFromText(withoutDates);
+        if (cellTimes.length > 0) {
+          cellTimes.forEach(t => {
+            if (!times.includes(t)) times.push(t);
+          });
+          const withoutTimes = withoutDates
+            .replace(/\b\d{1,2}[:H]\d{2}\s*(?:ÀS|AS|A|-|–)?\s*(?:\d{1,2}[:H]\d{2})?\b/gi, "")
+            .replace(/^[-–|•\s]+|[-–|•\s]+$/g, "")
+            .trim();
+          if (!withoutTimes) continue;
+        }
+
+        // Identifica Natureza (ex: Y07001 - BATIDA POLICIAL)
+        const natCodeMatch = withoutDates.match(/(Y\d{4,5}\s*[-–]?\s*[^|]+)/i);
+        if (natCodeMatch) {
+          natureza = natCodeMatch[1].replace(/\b\d{1,2}[:H]\d{2}.*$/i, "").trim().toUpperCase();
+          continue;
+        }
+        if (!natureza && /^(?:BATIDA\s+POLICIAL|INCURS[ÃA]O\s+EM\s+ZQC|OP\.?\s*[ÁA]REA\s+DE\s+RISCO|OPERA[ÇC][ÃA]O\b|BLITZ\b|CERCO\b|PATRULHAMENTO\b|FISCALIZA[ÇC][ÃA]O\b)/i.test(withoutDates)) {
+          natureza = withoutDates.toUpperCase();
+          continue;
+        }
+
+        // Identifica Recurso / Equipe (ex: GEPMOR, ROCCA / TM BRAVO, TM ECHO / TM ALPHA)
+        if (hasAnyUnitReference(withoutDates) && withoutDates.length <= 55 && !/\b(?:RUA|AV\.|AVENIDA|BAIRRO|BECO|PRACA|PRAÇA|RODOVIA|COLONIA|COLÔNIA|FAZENDINHA|PIRES|DOMINGOS|CASAL|INDUSTRIAL|SOLAR|PALMEIRAS)\b/.test(upper)) {
+          apoioParts.push(withoutDates.toUpperCase());
+          continue;
+        }
+
+        // Se existir coluna Responsável conhecida à direita
+        if (colRespMinX !== null && cellX !== null && cellX >= colRespMinX) {
+          respParts.push(withoutDates);
+          continue;
+        }
+
+        // Caso contrário, é o Local / Endereço Completo
+        localParts.push(withoutDates);
+      }
+
+      const apoioStr = apoioParts.join(" / ");
+      const detectedTeams = detectTeamsInText(apoioStr);
+      const targetTeams = detectedTeams.length > 0 ? detectedTeams : fallbackTeams;
+
+      if (!targetTeams || targetTeams.length === 0) return [];
+      if (!natureza && localParts.length === 0 && times.length === 0) return [];
+
+      let horario = "Conforme Carta";
+      if (times.length >= 2) {
+        horario = `${times[0]} às ${times[1]}`;
+      } else if (times.length === 1) {
+        horario = times[0];
+      }
+
+      const finalNatureza = natureza || "OPERAÇÃO PROGRAMADA";
+      const finalLocal = localParts.join(" - ") || "Conforme Carta de Operações";
+      const finalApoio = apoioStr || targetTeams.join(" / ");
+      const finalResp = respParts.join(" ").trim();
+
+      const built = [];
+      for (const dateISO of dates) {
+        for (const team of targetTeams) {
+          built.push({
+            data: dateISO,
+            equipe: team,
+            natureza: finalNatureza,
+            local: finalLocal,
+            horario,
+            apoio: finalApoio,
+            responsavel: finalResp
+          });
+        }
+      }
+      return built;
+    }
+
+    function parseOperacoesStructured(pages, lines, fullText) {
       const docMeta = inferDocumentMonthYear(fullText);
-      const logicalLines = mergeWrappedLines(lines, docMeta);
       const results = [];
       const seen = new Set();
-      let currentSectionTeams = [];
+      let activeSectionTeams = [];
 
+      // Tenta extrair via coordenadas espaciais das páginas (suporta célula de DATA mesclada verticalmente)
+      if (pages && pages.length > 0) {
+        for (const items of pages) {
+          if (!items || items.length === 0) continue;
+
+          // Detecta se existe cabeçalho "RESPONSÁVEL" para não misturar no Local
+          const respHeader = items.find(it => /^RESPONS[ÁA]VEL$/i.test(normalizeHomoglyphsAndAccents(it.str)));
+          const colRespMinX = respHeader ? respHeader.x - 12 : null;
+
+          // Detecta todos os itens que contêm datas na página (normalmente na coluna esquerda)
+          const dateItems = [];
+          for (const it of items) {
+            const dList = extractDatesFromLine(it.str, docMeta);
+            if (dList.length > 0 && !isDocumentHeaderLine(it.str)) {
+              dateItems.push({ dates: dList, x: it.x, y: it.y });
+            }
+          }
+
+          // Filtra âncoras de data na coluna de DATA (lado esquerdo)
+          let dateAnchors = [];
+          if (dateItems.length > 0) {
+            const minDateX = Math.min(...dateItems.map(d => d.x));
+            dateAnchors = dateItems
+              .filter(d => d.x <= minDateX + 45)
+              .sort((a, b) => b.y - a.y);
+          }
+
+          // Agrupa todos os itens da página em linhas horizontais
+          const pageRows = groupItemsIntoHorizontalLines(items, 5, 14);
+
+          // Filtra apenas linhas de conteúdo válidas (ignorando cabeçalhos da tabela)
+          const contentRows = [];
+          for (const r of pageRows) {
+            if (isOperacoesTableHeader(r.text)) continue;
+            if (isTeamSectionHeader(r.text)) {
+              activeSectionTeams = detectTeamsInText(r.text);
+              continue;
+            }
+            contentRows.push({
+              ...r,
+              sectionTeams: [...activeSectionTeams]
+            });
+          }
+
+          if (dateAnchors.length > 0 && contentRows.length > 0) {
+            // Verifica se a coluna DATA está alinhada pelo topo ou centralizada verticalmente
+            const topContentY = contentRows[0].y;
+            const isTopAligned = Math.abs(dateAnchors[0].y - topContentY) <= 14;
+
+            const getDatesForRowY = (rowY) => {
+              if (dateAnchors.length === 1) return dateAnchors[0].dates;
+
+              if (isTopAligned) {
+                let chosen = dateAnchors[0];
+                for (let i = 0; i < dateAnchors.length; i++) {
+                  if (rowY <= dateAnchors[i].y + 12) {
+                    chosen = dateAnchors[i];
+                  } else {
+                    break;
+                  }
+                }
+                return chosen.dates;
+              } else {
+                // Centralizada verticalmente: usa os pontos médios entre datas consecutivas
+                let best = dateAnchors[0];
+                let bestDist = Math.abs(rowY - best.y);
+                for (let i = 1; i < dateAnchors.length; i++) {
+                  const dist = Math.abs(rowY - dateAnchors[i].y);
+                  if (dist < bestDist) {
+                    bestDist = dist;
+                    best = dateAnchors[i];
+                  }
+                }
+                return best.dates;
+              }
+            };
+
+            // Agrupa linhas da mesma data em operações individuais (cada operação tem seu horário/natureza/recurso)
+            const opRecords = [];
+            for (const row of contentRows) {
+              const rowDates = getDatesForRowY(row.y);
+              const nonDateCells = row.cells.filter(c => {
+                const isDateCell = extractDatesFromLine(c.str, docMeta).length > 0 && c.x <= (dateAnchors[0].x + 45);
+                return !isDateCell && !isStandaloneWeekday(c.str) && !isOperacoesTableHeader(c.str);
+              });
+
+              if (nonDateCells.length === 0) continue;
+
+              const rowTextWithoutDate = nonDateCells.map(c => c.str).join(" ");
+              const hasTime = extractAllTimesFromText(rowTextWithoutDate).length > 0;
+              const hasNature = /Y\d{4,5}\b/i.test(rowTextWithoutDate) ||
+                /\b(?:BATIDA|INCURS[ÃA]O|OP\.?\s*[ÁA]REA|OPERA[ÇC][ÃA]O|BLITZ|CERCO|PATRULHAMENTO)\b/i.test(rowTextWithoutDate);
+              const hasUnit = hasAnyUnitReference(rowTextWithoutDate);
+
+              const isNewOperation = hasTime || hasNature || hasUnit || opRecords.length === 0;
+
+              if (!isNewOperation && opRecords.length > 0) {
+                const prevOp = opRecords[opRecords.length - 1];
+                const sameDate = prevOp.dates.join(",") === rowDates.join(",");
+                if (sameDate && Math.abs(prevOp.lastY - row.y) <= 28) {
+                  prevOp.cells.push(...nonDateCells);
+                  prevOp.lastY = row.y;
+                  continue;
+                }
+              }
+
+              opRecords.push({
+                dates: rowDates,
+                cells: [...nonDateCells],
+                fallbackTeams: row.sectionTeams,
+                lastY: row.y
+              });
+            }
+
+            for (const rec of opRecords) {
+              const ops = buildOperationFromCells(rec.cells, rec.dates, rec.fallbackTeams, docMeta, colRespMinX);
+              for (const op of ops) {
+                const key = `${op.data}|${op.equipe}|${op.natureza}|${op.horario}|${op.local}`;
+                if (!seen.has(key)) {
+                  seen.add(key);
+                  results.push(op);
+                }
+              }
+            }
+          }
+        }
+      }
+
+      if (results.length > 0) {
+        return results;
+      }
+
+      // Fallback textual caso o PDF não possua âncoras espaciais padrão
+      const logicalLines = mergeWrappedLines(lines, docMeta);
       for (const line of logicalLines) {
-        if (isDocumentHeaderLine(line)) {
-          const headerTeams = detectTeamsInText(line);
-          if (headerTeams.length > 0) currentSectionTeams = headerTeams;
-          continue;
-        }
-
+        if (isOperacoesTableHeader(line)) continue;
         if (isTeamSectionHeader(line)) {
-          currentSectionTeams = detectTeamsInText(line);
+          activeSectionTeams = detectTeamsInText(line);
           continue;
         }
-
         const dates = extractDatesFromLine(line, docMeta);
         if (dates.length === 0) continue;
 
         const cells = line.split("|").map(c => c.trim()).filter(Boolean);
-        const lineTeams = detectTeamsInText(line);
-        const targetTeams = lineTeams.length > 0 ? lineTeams : currentSectionTeams;
-        if (targetTeams.length === 0) continue;
-
-        const upperLine = line.toUpperCase();
-        const timeMatch = upperLine.match(/(\d{1,2}[:H]\d{2}\s*(?:ÀS|AS|A|-|–)\s*\d{1,2}[:H]\d{2}|\d{1,2}[:H]\d{2})/);
-        const horario = timeMatch ? timeMatch[1].replace(/\s+/g, " ").trim() : "Conforme Carta";
-
-        let natureza = "";
-        const natCodeMatch = upperLine.match(/(Y\d{4,5}\s*[-–]\s*[^|]+)/);
-        if (natCodeMatch) {
-          natureza = natCodeMatch[1].replace(/\d{1,2}[:H]\d{2}.*$/, "").trim();
-        } else {
-          const natCell = cells.find(c =>
-            /(?:BATIDA|INCURS[ÃA]O|OPERA[ÇC][ÃA]O|OP\.|BLITZ|CERCO|PATRULHAMENTO|ABORDAGEM|FISCALIZA[ÇC][ÃA]O)/i.test(c)
-          );
-          if (natCell) natureza = natCell.trim();
-        }
-        if (!natureza) natureza = "OPERAÇÃO PROGRAMADA";
-
-        let apoioCell = "";
-        let localCell = "";
-
-        for (const cell of cells) {
-          const cUpper = cell.toUpperCase();
-          if (extractDatesFromLine(cell, docMeta).length > 0 && cell.length < 30) continue;
-          if (/^\d{1,2}[:H]\d{2}/.test(cUpper) && cell.length < 22) continue;
-          if (natureza && cUpper.includes(natureza.slice(0, 12))) continue;
-
-          if (detectTeamsInText(cell).length > 0) {
-            apoioCell = apoioCell ? `${apoioCell} / ${cell}` : cell;
-          } else if (cell.length >= 3 && !/^(DATA|HOR[ÁA]RIO|NATUREZA|LOCAL|EQUIPE|APOIO|EMPENHO)$/i.test(cell)) {
-            localCell = localCell ? `${localCell} - ${cell}` : cell;
-          }
-        }
-
-        const local = localCell || "Conforme Carta de Operações";
-
-        for (const dateISO of dates) {
-          for (const team of targetTeams) {
-            const item = {
-              data: dateISO,
-              equipe: team,
-              natureza,
-              local,
-              horario,
-              apoio: apoioCell || team
-            };
-            const key = `${item.data}|${item.equipe}|${item.natureza}|${item.horario}|${item.local}`;
-            if (!seen.has(key)) {
-              seen.add(key);
-              results.push(item);
-            }
+        const ops = buildOperationFromCells(cells, dates, activeSectionTeams, docMeta, null);
+        for (const op of ops) {
+          const key = `${op.data}|${op.equipe}|${op.natureza}|${op.horario}|${op.local}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            results.push(op);
           }
         }
       }
@@ -1498,9 +1698,17 @@
         const count = pending.items.length;
         const uniqueDates = Array.from(new Set(pending.items.map(i => i.data))).sort();
         canApply = count > 0;
+        const sampleOpsHtml = pending.items.slice(0, 4).map(op =>
+          `<div class="text-[10px] text-slate-300 flex justify-between gap-2 bg-slate-950/60 px-2 py-1 rounded">
+             <span class="truncate"><strong class="text-amber-400">${escapeHtml(op.equipe)}:</strong> ${escapeHtml(op.natureza)} — ${escapeHtml(op.local)}</span>
+             <span class="text-slate-400 whitespace-nowrap">${formatDateBR(op.data)} (${escapeHtml(op.horario)})</span>
+           </div>`
+        ).join("");
+
         summaryHtml = count > 0
-          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-amber-300">${count} operação(ões)</span> em <span class="text-amber-300">${uniqueDates.length} data(s)</span> (${uniqueDates.map(formatDateBR).join(", ")}).</p>
-             ${renderTeamBreakdownHtml(pending.items)}`
+          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-amber-300">${count} operação(ões)</span> em <span class="text-amber-300">${uniqueDates.length} data(s)</span>.</p>
+             ${renderTeamBreakdownHtml(pending.items)}
+             <div class="space-y-1 pt-1.5">${sampleOpsHtml}</div>`
           : `<p class="text-xs font-semibold text-amber-300">Nenhuma operação com data e equipe foi reconhecida automaticamente neste PDF.</p>
              <p class="text-[11px] text-slate-400">Trecho lido (${pending.rawText.length} caracteres): ${escapeHtml(pending.rawText.slice(0, 180) || "Sem texto selecionável")}</p>`;
       } else if (tipo === "egressos") {
@@ -1578,7 +1786,7 @@
       try {
         const { pages, lines, fullText } = await extractPdfStructured(file);
         if (tipo === "operacoes") {
-          const items = parseOperacoesText(lines, fullText);
+          const items = parseOperacoesStructured(pages, lines, fullText);
           pendingImports.operacoes = { fileName: file.name, items, rawText: fullText };
         } else if (tipo === "egressos") {
           const parsedEgressos = parseEgressosText(pages, lines, fullText);
