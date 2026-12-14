@@ -1,6 +1,6 @@
 {
   "egressosLink": "https://lookerstudio.google.com/u/0/reporting/14aa6b86-a831-4533-9371-16f828fa64f1/page/XJ8dC",
-  "escalaStatus": "Atualizado via \"12 - ESCALA DE DEZEMBRO.xlsx - ESCALA.pdf\" em 10/12/2026. (12 militares atualizados)",
+  "escalaStatus": "Atualizado via \"12 - ESCALA DE DEZEMBRO.pdf\" em 14/12/2026. (12 militares atualizados)",
   "operacoesStatus": "Atualizado via \"CARTA DE OPERAÇÕES 285 CIA TM 21 A 31 DE DEZEMBRO (2).xlsx - 2110-3110.pdf\" em 10/12/2026. (41 op. aplicadas para GEPMOR BRAVO, BRAVO, ECHO, DELTA)",
   "egressosStatus": "Atualizado via \"Ordem de Serviço 57-26 VISITA DE EGRESSO DEZEMBRO.pdf\" em 11/12/2026. (56 alvos aplicados para GEPMOR BRAVO, BRAVO, DELTA, ECHO)",
   "pph": {
@@ -302,7 +302,7 @@
         "militar": "SGT VARGAS",
         "dias": {
           "1": "F",
-          "2": "1",
+          "2": "DI",
           "3": "F",
           "4": "F",
           "5": "1",
@@ -392,7 +392,7 @@
           "17": "F",
           "18": "F",
           "19": "1",
-          "20": "1",
+          "20": "DI",
           "21": "F",
           "22": "1",
           "23": "F",
