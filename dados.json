@@ -1,7 +1,7 @@
 {
   "egressosLink": "https://lookerstudio.google.com/u/0/reporting/14aa6b86-a831-4533-9371-16f828fa64f1/page/XJ8dC",
   "escalaStatus": "Escala Dezembro 2026 carregada.",
-  "operacoesStatus": "Carta 11 a 20/12/2026 carregada.",
+  "operacoesStatus": "Atualizado via \"CARTA DE OPERAÇÕES 285 CIA TM 21 A 31 DE DEZEMBRO (2).xlsx - 2110-3110 (1).pdf\" em 20/12/2026. (41 op. aplicadas para GEPMOR BRAVO, BRAVO, ECHO, DELTA)",
   "egressosStatus": "Atualizado via \"Ordem de Serviço 57-26 VISITA DE EGRESSO DEZEMBRO (1).pdf\" em 20/12/2026. (56 alvos aplicados para GEPMOR BRAVO, BRAVO, DELTA, ECHO)",
   "pph": {
     "1": "TM CHARLIE",
@@ -642,78 +642,6 @@
       "apoio": "TM ECHO / TM ALPHA"
     },
     {
-      "data": "2026-12-12",
-      "equipe": "ECHO",
-      "natureza": "Y07003 - INCURSÃO EM ZQC",
-      "local": "SÃO DOMINGOS - UBÁ",
-      "horario": "20:00 às 20:30",
-      "apoio": "TM ECHO / TM ALPHA"
-    },
-    {
-      "data": "2026-12-13",
-      "equipe": "ECHO",
-      "natureza": "Y07003 - INCURSÃO EM ZQC",
-      "local": "PIRES DA LUZ - UBÁ",
-      "horario": "20:00 às 20:30",
-      "apoio": "TM ECHO / TM ALPHA"
-    },
-    {
-      "data": "2026-12-14",
-      "equipe": "ECHO",
-      "natureza": "Y07003 - INCURSÃO EM ZQC",
-      "local": "SOLAR - UBÁ",
-      "horario": "20:00 às 20:30",
-      "apoio": "TM ECHO / TM ALPHA"
-    },
-    {
-      "data": "2026-12-15",
-      "equipe": "ECHO",
-      "natureza": "Y07003 - INCURSÃO EM ZQC",
-      "local": "SÃO DOMINGOS - UBÁ",
-      "horario": "20:00 às 20:30",
-      "apoio": "TM ECHO / TM ALPHA"
-    },
-    {
-      "data": "2026-12-16",
-      "equipe": "ECHO",
-      "natureza": "Y07003 - INCURSÃO EM ZQC",
-      "local": "PIRES DA LUZ - UBÁ",
-      "horario": "20:00 às 20:30",
-      "apoio": "TM ECHO / TM ALPHA"
-    },
-    {
-      "data": "2026-12-17",
-      "equipe": "ECHO",
-      "natureza": "Y07003 - INCURSÃO EM ZQC",
-      "local": "PIRES DA LUZ - UBÁ",
-      "horario": "20:00 às 20:30",
-      "apoio": "TM ECHO / TM ALPHA"
-    },
-    {
-      "data": "2026-12-18",
-      "equipe": "ECHO",
-      "natureza": "Y07003 - INCURSÃO EM ZQC",
-      "local": "SOLAR - UBÁ",
-      "horario": "20:00 às 20:30",
-      "apoio": "TM ECHO / TM ALPHA"
-    },
-    {
-      "data": "2026-12-19",
-      "equipe": "ECHO",
-      "natureza": "Y07003 - INCURSÃO EM ZQC",
-      "local": "VILA CASAL (QUEROSENE) - UBÁ",
-      "horario": "20:00 às 20:30",
-      "apoio": "TM ECHO / TM ALPHA"
-    },
-    {
-      "data": "2026-12-20",
-      "equipe": "ECHO",
-      "natureza": "Y07003 - INCURSÃO EM ZQC",
-      "local": "PIRES DA LUZ - UBÁ",
-      "horario": "20:00 às 20:30",
-      "apoio": "TM ECHO / TM ALPHA"
-    },
-    {
       "data": "2026-12-11",
       "equipe": "BRAVO",
       "natureza": "Y07001 - BATIDA POLICIAL",
@@ -730,12 +658,52 @@
       "apoio": "BRAVO / TM CHARLIE"
     },
     {
+      "data": "2026-12-11",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-12",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO / TM ALPHA"
+    },
+    {
       "data": "2026-12-12",
       "equipe": "BRAVO",
       "natureza": "Y15020 - OP. ÁREA DE RISCO",
       "local": "COLÔNIA PADRE DAMIÃO",
       "horario": "18:00 às 18:30",
       "apoio": "BRAVO / TM CHARLIE"
+    },
+    {
+      "data": "2026-12-12",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA"
+    },
+    {
+      "data": "2026-12-12",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-13",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO / TM ALPHA"
     },
     {
       "data": "2026-12-13",
@@ -754,12 +722,52 @@
       "apoio": "BRAVO / TM CHARLIE"
     },
     {
+      "data": "2026-12-13",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO / TM ALPHA"
+    },
+    {
       "data": "2026-12-14",
       "equipe": "BRAVO",
       "natureza": "Y15020 - OP. ÁREA DE RISCO",
       "local": "COLÔNIA PADRE DAMIÃO",
       "horario": "18:00 às 18:30",
       "apoio": "BRAVO / TM CHARLIE"
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA"
+    },
+    {
+      "data": "2026-12-14",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-15",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO / TM ALPHA"
     },
     {
       "data": "2026-12-15",
@@ -778,12 +786,52 @@
       "apoio": "BRAVO / TM CHARLIE"
     },
     {
+      "data": "2026-12-15",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO / TM ALPHA"
+    },
+    {
       "data": "2026-12-16",
       "equipe": "BRAVO",
       "natureza": "Y15020 - OP. ÁREA DE RISCO",
       "local": "COLÔNIA PADRE DAMIÃO",
       "horario": "18:00 às 18:30",
       "apoio": "BRAVO / TM CHARLIE"
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA"
+    },
+    {
+      "data": "2026-12-16",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-17",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO / TM ALPHA"
     },
     {
       "data": "2026-12-17",
@@ -800,6 +848,22 @@
       "local": "COLÔNIA PADRE DAMIÃO",
       "horario": "18:00 às 18:30",
       "apoio": "BRAVO / TM CHARLIE"
+    },
+    {
+      "data": "2026-12-17",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-18",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO / TM ALPHA"
     },
     {
       "data": "2026-12-18",
@@ -810,6 +874,30 @@
       "apoio": "BRAVO / TM CHARLIE"
     },
     {
+      "data": "2026-12-18",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA"
+    },
+    {
+      "data": "2026-12-18",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-19",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "VILA CASAL (QUEROSENE) - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO / TM ALPHA"
+    },
+    {
       "data": "2026-12-19",
       "equipe": "BRAVO",
       "natureza": "Y07001 - BATIDA POLICIAL",
@@ -826,118 +914,6 @@
       "apoio": "BRAVO / TM CHARLIE"
     },
     {
-      "data": "2026-12-20",
-      "equipe": "BRAVO",
-      "natureza": "Y15020 - OP. ÁREA DE RISCO",
-      "local": "COLÔNIA PADRE DAMIÃO",
-      "horario": "18:00 às 18:30",
-      "apoio": "BRAVO / TM CHARLIE"
-    },
-    {
-      "data": "2026-12-12",
-      "equipe": "DELTA",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "VILA CASAL - UBÁ",
-      "horario": "16:00 às 16:30",
-      "apoio": "ROCCA / TM DELTA"
-    },
-    {
-      "data": "2026-12-14",
-      "equipe": "DELTA",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "SÃO DOMINGOS - UBÁ",
-      "horario": "16:00 às 16:30",
-      "apoio": "ROCCA / TM DELTA"
-    },
-    {
-      "data": "2026-12-16",
-      "equipe": "DELTA",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "VILA CASAL (QUEROSENE) - UBÁ",
-      "horario": "16:00 às 16:30",
-      "apoio": "ROCCA / TM DELTA"
-    },
-    {
-      "data": "2026-12-18",
-      "equipe": "DELTA",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "SÃO DOMINGOS - UBÁ",
-      "horario": "16:00 às 16:30",
-      "apoio": "ROCCA / TM DELTA"
-    },
-    {
-      "data": "2026-12-20",
-      "equipe": "DELTA",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "VILA CASAL (QUEROSENE) - UBÁ",
-      "horario": "16:00 às 16:30",
-      "apoio": "ROCCA / TM DELTA"
-    },
-    {
-      "data": "2026-12-11",
-      "equipe": "GEPMOR BRAVO",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "INDUSTRIAL (BECO DO ZANGA)",
-      "horario": "14:00 às 14:30",
-      "apoio": "GEPMOR"
-    },
-    {
-      "data": "2026-12-12",
-      "equipe": "GEPMOR BRAVO",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "PIRES DA LUZ - UBÁ",
-      "horario": "14:00 às 14:30",
-      "apoio": "GEPMOR"
-    },
-    {
-      "data": "2026-12-13",
-      "equipe": "GEPMOR BRAVO",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "VILA CASAL (QUEROSENE) - UBÁ",
-      "horario": "14:00 às 14:30",
-      "apoio": "GEPMOR"
-    },
-    {
-      "data": "2026-12-14",
-      "equipe": "GEPMOR BRAVO",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "VILA CASAL - UBÁ",
-      "horario": "14:00 às 14:30",
-      "apoio": "GEPMOR"
-    },
-    {
-      "data": "2026-12-15",
-      "equipe": "GEPMOR BRAVO",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "PIRES DA LUZ - UBÁ",
-      "horario": "14:00 às 14:30",
-      "apoio": "GEPMOR"
-    },
-    {
-      "data": "2026-12-16",
-      "equipe": "GEPMOR BRAVO",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "INDUSTRIAL (BECO DO ZANGA)",
-      "horario": "14:00 às 14:30",
-      "apoio": "GEPMOR"
-    },
-    {
-      "data": "2026-12-17",
-      "equipe": "GEPMOR BRAVO",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "VILA CASAL - UBÁ",
-      "horario": "14:00 às 14:30",
-      "apoio": "GEPMOR"
-    },
-    {
-      "data": "2026-12-18",
-      "equipe": "GEPMOR BRAVO",
-      "natureza": "Y07001 - BATIDA POLICIAL",
-      "local": "VILA CASAL (QUEROSENE) - UBÁ",
-      "horario": "14:00 às 14:30",
-      "apoio": "GEPMOR"
-    },
-    {
       "data": "2026-12-19",
       "equipe": "GEPMOR BRAVO",
       "natureza": "Y07001 - BATIDA POLICIAL",
@@ -947,11 +923,404 @@
     },
     {
       "data": "2026-12-20",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO / TM ALPHA"
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO / TM CHARLIE"
+    },
+    {
+      "data": "2026-12-20",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA"
+    },
+    {
+      "data": "2026-12-20",
       "equipe": "GEPMOR BRAVO",
       "natureza": "Y07001 - BATIDA POLICIAL",
       "local": "INDUSTRIAL (BECO DO ZANGA)",
       "horario": "14:00 às 14:30",
       "apoio": "GEPMOR"
+    },
+    {
+      "data": "2026-12-21",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-21",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-21",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-21",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL- UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-22",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-23",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-23",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-23",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-23",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-24",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-24",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-24",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-24",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-26",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-26",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-26",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PALMEIRAS/ CÓRREGO DOS BRAGUINHAS- UBA",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-26",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-26",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-27",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-28",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-28",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-28",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-28",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-29",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-29",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-29",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-29",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "BRAVO",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-30",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-31",
+      "equipe": "DELTA",
+      "natureza": "Y15020 - OP. ÁREA DE RISCO",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-31",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "COLÔNIA PADRE DAMIÃO",
+      "horario": "18:00 às 18:30",
+      "apoio": "BRAVO/ TM CHARLIE",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-31",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2026-12-31",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
     }
   ],
   "egressos": [
