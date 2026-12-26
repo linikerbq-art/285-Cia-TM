@@ -2,530 +2,2227 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cia Tático Móvel — Painel Operacional</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="285ª CIA TM" />
+  <title>285ª CIA TM — Painel Operacional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding: 14px;
-    }
-    .app { max-width: 1080px; margin: 0 auto; display: grid; gap: 14px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    h1, h2, h3 { margin: 0 0 8px; }
-    h1 { font-size: 1.15rem; }
-    h2 { font-size: 1rem; color: var(--accent); }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    label { font-size: 0.85rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
-    select, input[type="number"], input[type="date"], input[type="file"], button {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.9rem;
-    }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: #0284c7; border-color: #0ea5e9; }
-    button.ok { background: #15803d; border-color: #22c55e; }
-    button.warn { background: #a16207; border-color: #eab308; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .badge.warn { color: #fde68a; border-color: var(--warn); }
-    .badge.ok { color: #86efac; border-color: var(--ok); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
-    .item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 8px;
-    }
-    .muted { color: var(--muted); font-size: 0.85rem; }
-    pre.log {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      max-height: 180px;
-      overflow: auto;
-      font-size: 0.8rem;
-      white-space: pre-wrap;
-      margin: 0;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #0f172a; color: #f8fafc; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
   </style>
 </head>
-<body>
-  <div class="app">
-    <div class="card">
-      <div class="row" style="justify-content: space-between;">
-        <div>
-          <h1>Cia Tático Móvel — Painel do Dia &amp; Importador Multi-Mês</h1>
-          <div class="muted">Escala • Carta de Operações • Fiscalização de Egressos (isolamento por YYYY-MM)</div>
-        </div>
-        <div class="row">
-          <button id="btn-export-json" class="ok">Exportar JSON</button>
-          <label style="margin:0;">
-            <span class="badge">Importar JSON</span>
-            <input type="file" id="input-import-json" accept=".json,application/json" style="display:none;" />
-          </label>
-          <button id="btn-clear-month" class="warn">Limpar mês ativo</button>
+<body class="min-h-screen pb-10">
+  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20 px-4 py-3 shadow-md">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">285ª CIA TM • UBÁ</span>
+        <h1 id="headerTitle" class="text-lg font-extrabold text-white leading-tight">TM ECHO — Painel do Dia</h1>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="goToday()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-amber-400">Hoje</button>
+        <div class="flex items-center bg-slate-800 rounded-lg border border-slate-700 p-1">
+          <button type="button" onclick="changeDay(-1)" class="px-2 py-0.5 text-slate-300 hover:text-white font-bold">‹</button>
+          <input type="date" id="datePicker" onchange="renderAll()" class="bg-transparent text-xs font-semibold text-white px-1 focus:outline-none" />
+          <button type="button" onclick="changeDay(1)" class="px-2 py-0.5 text-slate-300 hover:text-white font-bold">›</button>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <h2>1. Referência de Mês/Ano (Autoridade sobre o PDF)</h2>
-      <div class="row">
-        <label>
-          Tipo de documento
-          <select id="doc-type">
-            <option value="escala">Escala de Serviço</option>
-            <option value="operacoes">Carta de Operações</option>
-            <option value="egressos">Fiscalização de Egressos</option>
-          </select>
-        </label>
-        <label>
-          Mês de referência
-          <select id="month-override">
-            <option value="auto">Auto (ler do PDF)</option>
-            <option value="01">Janeiro (01)</option>
-            <option value="02">Fevereiro (02)</option>
-            <option value="03">Março (03)</option>
-            <option value="04">Abril (04)</option>
-            <option value="05">Maio (05)</option>
-            <option value="06">Junho (06)</option>
-            <option value="07">Julho (07)</option>
-            <option value="08">Agosto (08)</option>
-            <option value="09">Setembro (09)</option>
-            <option value="10">Outubro (10)</option>
-            <option value="11">Novembro (11)</option>
-            <option value="12">Dezembro (12)</option>
-          </select>
-        </label>
-        <label>
-          Ano de referência
-          <input type="number" id="year-override" min="2024" max="2035" value="2027" style="width:105px;" />
-        </label>
-        <label>
-          Arquivo PDF
-          <input type="file" id="pdf-file" accept=".pdf,application/pdf" />
-        </label>
-        <button id="btn-process-pdf" class="primary" style="align-self:flex-end;">Processar e Mesclar</button>
-      </div>
-      <div id="divergence-banner" class="row" style="margin-top:10px;"></div>
+    <nav class="max-w-3xl mx-auto mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" onclick="selectTab('ECHO')" id="tab-ECHO" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-amber-500 text-slate-950">TM ECHO</button>
+      <button type="button" onclick="selectTab('BRAVO')" id="tab-BRAVO" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">TM BRAVO</button>
+      <button type="button" onclick="selectTab('DELTA')" id="tab-DELTA" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">TM DELTA</button>
+      <button type="button" onclick="selectTab('GEPMOR BRAVO')" id="tab-GEPMOR BRAVO" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">GEPMOR BRAVO</button>
+      <button type="button" onclick="selectTab('UPLOAD')" id="tab-UPLOAD" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition bg-slate-800 text-emerald-400 border border-emerald-500/30 hover:bg-slate-700">+ Atualizar PDFs</button>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+    <div id="teamDashboard" class="space-y-4">
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold uppercase tracking-wide text-sky-400">1. Escala de Serviço</h2>
+          <span id="escalaBadge" class="text-[11px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full font-semibold">Dezembro/2026</span>
+        </div>
+        <div id="escalaContent" class="space-y-2 text-sm"></div>
+      </section>
+
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold uppercase tracking-wide text-amber-400">2. Carta de Operações</h2>
+          <span id="opBadge" class="text-[11px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full font-semibold">Empenho do Dia</span>
+        </div>
+        <div id="operacaoContent" class="space-y-2 text-sm"></div>
+      </section>
+
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold uppercase tracking-wide text-emerald-400">3. Fiscalização de Egressos</h2>
+          <span id="egressoBadge" class="text-[11px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full font-semibold">O.S. 57/2026</span>
+        </div>
+        <div id="egressoContent" class="space-y-3 text-sm"></div>
+      </section>
     </div>
 
-    <div class="card">
-      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
-        <div class="tabs" id="team-tabs"></div>
-        <div class="row">
-          <label style="flex-direction:row; align-items:center; gap:6px;">
-            Mês exibido:
-            <select id="view-month"></select>
-          </label>
-          <label style="flex-direction:row; align-items:center; gap:6px;">
-            Data:
-            <input type="date" id="view-date" />
-          </label>
-        </div>
-      </div>
+    <div id="uploadDashboard" class="hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <h2 class="text-base font-extrabold text-white mb-1">Atualizar Documentos (PDF)</h2>
+        <p class="text-xs text-slate-400 mb-4">Selecione o PDF para conferir os dados lidos por equipe (ECHO, BRAVO, DELTA e GEPMOR BRAVO) e clique em <strong>Concluir e Aplicar nas Datas</strong>.</p>
 
-      <div class="grid-2">
-        <div class="card" style="background: var(--card-2);">
-          <h2>1. Escala de Serviço</h2>
-          <div id="panel-escala"></div>
+        <div id="globalFeedback" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
+
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2.5">
+            <label for="input-escala" class="block text-xs font-bold uppercase text-sky-400">1. Escala de Serviço (PDF)</label>
+            <div class="flex flex-wrap items-center gap-2 bg-slate-900/70 border border-slate-700/80 rounded-lg p-2">
+              <span class="text-[11px] font-semibold text-slate-300">Mês da escala:</span>
+              <select id="escalaMonthOverride" class="bg-slate-800 text-xs text-white border border-slate-600 rounded px-2 py-1 focus:outline-none">
+                <option value="auto">Auto (ler do PDF)</option>
+                <option value="01">Janeiro (01)</option>
+                <option value="02">Fevereiro (02)</option>
+                <option value="03">Março (03)</option>
+                <option value="04">Abril (04)</option>
+                <option value="05">Maio (05)</option>
+                <option value="06">Junho (06)</option>
+                <option value="07">Julho (07)</option>
+                <option value="08">Agosto (08)</option>
+                <option value="09">Setembro (09)</option>
+                <option value="10">Outubro (10)</option>
+                <option value="11">Novembro (11)</option>
+                <option value="12">Dezembro (12)</option>
+              </select>
+              <input id="escalaYearOverride" type="number" min="2024" max="2035" value="2027" class="w-20 bg-slate-800 text-xs text-white border border-slate-600 rounded px-2 py-1 focus:outline-none" />
+              <span class="text-[10px] text-amber-300">Se escolher um mês, ignora o mês escrito dentro do PDF.</span>
+            </div>
+            <input id="input-escala" type="file" accept="application/pdf,.pdf" onchange="handlePdfUpload(event, 'escala')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-slate-950" />
+            <p id="status-escala" class="text-[11px] text-slate-400">Base atual: Escala Dezembro 2026 carregada.</p>
+            <div id="preview-escala" class="hidden p-3 rounded-xl bg-slate-900/90 border border-sky-500/30 space-y-2.5"></div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2.5">
+            <label for="input-operacoes" class="block text-xs font-bold uppercase text-amber-400">2. Carta de Operações (PDF)</label>
+            <input id="input-operacoes" type="file" accept="application/pdf,.pdf" onchange="handlePdfUpload(event, 'operacoes')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950" />
+            <p id="status-operacoes" class="text-[11px] text-slate-400">Base atual: Carta 11 a 20/12/2026 carregada.</p>
+            <div id="preview-operacoes" class="hidden p-3 rounded-xl bg-slate-900/90 border border-amber-500/30 space-y-2.5"></div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2.5">
+            <label for="input-egressos" class="block text-xs font-bold uppercase text-emerald-400">3. Fiscalização de Egressos (PDF)</label>
+            <input id="input-egressos" type="file" accept="application/pdf,.pdf" onchange="handlePdfUpload(event, 'egressos')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-slate-950" />
+            <p id="status-egressos" class="text-[11px] text-slate-400">Base atual: O.S. 57/2026 Dezembro carregada.</p>
+            <div id="preview-egressos" class="hidden p-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 space-y-2.5"></div>
+          </div>
         </div>
-        <div class="card" style="background: var(--card-2);">
-          <h2>2. Carta de Operações</h2>
-          <div id="panel-operacoes"></div>
+
+        <div class="mt-5 p-3.5 rounded-xl bg-indigo-950/30 border border-indigo-500/30 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase text-indigo-300">Compartilhar Atualização com Outros Celulares</h3>
+          <p class="text-[11px] text-slate-300">Ao baixar o <code>dados.json</code>, o app tenta mesclar automaticamente com o <code>dados.json</code> atual do GitHub para não apagar escala, operações ou egressos de outros PDFs.</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyShareLink()" class="px-3.5 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-slate-950 text-xs font-extrabold transition">
+              📲 Copiar Link Atualizado (WhatsApp)
+            </button>
+            <button type="button" onclick="downloadDadosJson()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-bold transition">
+              ⬇ Baixar dados.json Mesclado (GitHub)
+            </button>
+          </div>
+          <p id="shareStatus" class="hidden text-[11px] text-indigo-200 font-semibold"></p>
         </div>
-      </div>
-      <div class="card" style="background: var(--card-2); margin-top: 12px;">
-        <h2>3. Fiscalização de Egressos</h2>
-        <div id="panel-egressos"></div>
+
+        <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap justify-between items-center gap-3">
+          <button type="button" onclick="resetDefaultData()" class="text-xs text-rose-400 hover:underline font-semibold">Restaurar dados originais</button>
+          <button type="button" onclick="selectTab('ECHO')" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold">Voltar para TM ECHO</button>
+        </div>
       </div>
     </div>
-
-    <div class="card">
-      <h2>Log de Diagnóstico &amp; Mesclagem</h2>
-      <pre id="diag-log" class="log"></pre>
-    </div>
-  </div>
+  </main>
 
   <script>
-    const STORAGE_KEY = "cia_tm_painel_v2";
-    const TEAMS = ["BRAVO", "DELTA", "ECHO", "GPMOR BRAVO"];
-    const MONTHS_PT = {
-      "01": "Janeiro", "02": "Fevereiro", "03": "Março", "04": "Abril",
-      "05": "Maio", "06": "Junho", "07": "Julho", "08": "Agosto",
-      "09": "Setembro", "10": "Outubro", "11": "Novembro", "12": "Dezembro"
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const STORAGE_KEY = "cia285_painel_dados_v13";
+    const TEAMS_LIST = ["ECHO", "BRAVO", "DELTA", "GEPMOR BRAVO"];
+
+    const HORARIOS_LEGENDA = {
+      "1": "14:00H ÀS 00:00H",
+      "6": "08:00H ÀS 12:00H E 13:30H ÀS 17:00H",
+      "7": "08:30H ÀS 13:00H",
+      "8": "17:00H ÀS 03:00H",
+      "9": "16:00H ÀS 00:00H",
+      "F": "Folga",
+      "FE": "Férias",
+      "DI": "Dispensa",
+      "TPB": "Treinamento Policial Básico",
+      "S": "Supervisão"
     };
 
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const DEFAULT_DATA = {
+      egressosLink: "https://lookerstudio.google.com/u/0/reporting/14aa6b86-a831-4533-9371-16f828fa64f1/page/XJ8dC",
+      escalaStatus: "Escala Dezembro 2026 carregada.",
+      operacoesStatus: "Carta 11 a 20/12/2026 carregada.",
+      egressosStatus: "O.S. 57/2026 Dezembro carregada.",
+      meta: {
+        escala: { updatedAt: 0, fileName: "padrao", months: ["2026-12"] },
+        operacoes: { updatedAt: 0, fileName: "padrao", months: ["2026-12"], ranges: ["2026-12:11..20"] },
+        egressos: { updatedAt: 0, fileName: "padrao", months: ["2026-12"] }
+      },
+      pph: {
+        1: "TM CHARLIE", 2: "TM ALPHA", 3: "BRAVO", 4: "TM ALPHA", 5: "ECHO", 6: "TM CHARLIE", 7: "TM ALPHA",
+        8: "DELTA", 9: "ECHO", 10: "TM ALPHA", 11: "BRAVO", 12: "TM CHARLIE", 13: "DELTA", 14: "ECHO",
+        15: "TM ALPHA", 16: "BRAVO", 17: "TM CHARLIE", 18: "TM ALPHA", 19: "ECHO", 20: "TM CHARLIE", 21: "TM ALPHA",
+        22: "DELTA", 23: "BRAVO", 24: "TM ALPHA", 25: "ECHO", 26: "TM CHARLIE", 27: "BRAVO", 28: "DELTA",
+        29: "TM ALPHA", 30: "ECHO", 31: "TM CHARLIE"
+      },
+      escala: {
+        "ECHO": [
+          { militar: "SGT MARCO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "CB BEN HUR", dias: { 1:"FE",2:"FE",3:"FE",4:"FE",5:"FE",6:"FE",7:"FE",8:"FE",9:"FE",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SD LINIKER", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F",10:"1",11:"8",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"8",20:"9",21:"F",22:"1",23:"F",24:"1",25:"8",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SD BALZO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"8",6:"9",7:"F",8:"1",9:"F" }, notas: { 10:"GEPMOR",11:"GEPMOR",12:"GEPMOR",13:"GEPMOR",14:"GEPMOR",15:"GEPMOR",16:"GEPMOR",17:"GEPMOR",18:"GEPMOR",19:"GEPMOR",20:"GEPMOR",21:"GEPMOR",22:"GEPMOR",23:"GEPMOR",24:"GEPMOR",25:"GEPMOR",26:"GEPMOR",27:"GEPMOR",28:"GEPMOR",29:"GEPMOR",30:"GEPMOR",31:"GEPMOR" } }
+        ],
+        "BRAVO": [
+          { militar: "SGT MEDEIROS", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SD FONSECA", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "SD NATÁLIA", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"F",7:"TPB",8:"FE",9:"FE",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } },
+          { militar: "SD TAVARES", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" }, notas: { 1:"GEPMOR",2:"GEPMOR",3:"GEPMOR",4:"GEPMOR",5:"GEPMOR",6:"GEPMOR",7:"GEPMOR",8:"GEPMOR",9:"GEPMOR" } }
+        ],
+        "DELTA": [
+          { militar: "SGT VARGAS", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "CB FAGNER", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "CB BATALHA", dias: { 1:"FE",2:"FE",3:"FE",4:"FE",5:"FE",6:"FE",7:"FE",8:"FE",9:"FE",10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" } },
+          { militar: "CB GOMES", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"1",7:"F",8:"1",9:"F" }, notas: { 10:"GEPMOR",11:"GEPMOR",12:"GEPMOR",13:"GEPMOR",14:"GEPMOR",15:"GEPMOR",16:"GEPMOR",17:"GEPMOR",18:"GEPMOR",19:"GEPMOR",20:"GEPMOR",21:"GEPMOR",22:"GEPMOR",23:"GEPMOR",24:"GEPMOR",25:"GEPMOR",26:"GEPMOR",27:"GEPMOR",28:"GEPMOR",29:"GEPMOR",30:"GEPMOR",31:"GEPMOR" } }
+        ],
+        "GEPMOR BRAVO": [
+          { militar: "SGT CORDEIRO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"DI",7:"F",8:"DI",9:"F",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } },
+          { militar: "CB BRUNO", dias: { 1:"F",2:"1",3:"F",4:"F",5:"1",6:"F",7:"TPB",8:"FE",9:"FE",10:"FE",11:"FE",12:"FE",13:"FE",14:"FE",15:"FE",16:"FE",17:"FE",18:"FE",19:"FE",20:"FE",21:"FE",22:"FE",23:"FE",24:"FE",25:"FE",26:"FE",27:"FE",28:"FE",29:"FE",30:"FE",31:"FE" } },
+          { militar: "CB GOMES", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" }, notas: { 1:"TM DELTA",2:"TM DELTA",3:"TM DELTA",4:"TM DELTA",5:"TM DELTA",6:"TM DELTA",7:"TM DELTA",8:"TM DELTA",9:"TM DELTA" } },
+          { militar: "SD BALZO", dias: { 10:"1",11:"1",12:"F",13:"F",14:"1",15:"F",16:"1",17:"F",18:"F",19:"1",20:"1",21:"F",22:"1",23:"F",24:"1",25:"1",26:"F",27:"F",28:"1",29:"F",30:"1",31:"F" }, notas: { 1:"TM ECHO",2:"TM ECHO",3:"TM ECHO",4:"TM ECHO",5:"TM ECHO",6:"TM ECHO",7:"TM ECHO",8:"TM ECHO",9:"TM ECHO" } }
+        ]
+      },
+      operacoes: [
+        { data: "2026-12-11", equipe: "ECHO", natureza: "Y07003 - INCURSÃO EM ZQC", local: "PIRES DA LUZ - UBÁ", horario: "20:00 às 20:30", apoio: "TM ECHO / TM ALPHA" },
+        { data: "2026-12-12", equipe: "ECHO", natureza: "Y07003 - INCURSÃO EM ZQC", local: "SÃO DOMINGOS - UBÁ", horario: "20:00 às 20:30", apoio: "TM ECHO / TM ALPHA" },
+        { data: "2026-12-13", equipe: "ECHO", natureza: "Y07003 - INCURSÃO EM ZQC", local: "PIRES DA LUZ - UBÁ", horario: "20:00 às 20:30", apoio: "TM ECHO / TM ALPHA" },
+        { data: "2026-12-14", equipe: "ECHO", natureza: "Y07003 - INCURSÃO EM ZQC", local: "SOLAR - UBÁ", horario: "20:00 às 20:30", apoio: "TM ECHO / TM ALPHA" },
+        { data: "2026-12-15", equipe: "ECHO", natureza: "Y07003 - INCURSÃO EM ZQC", local: "SÃO DOMINGOS - UBÁ", horario: "20:00 às 20:30", apoio: "TM ECHO / TM ALPHA" },
+        { data: "2026-12-16", equipe: "ECHO", natureza: "Y07003 - INCURSÃO EM ZQC", local: "PIRES DA LUZ - UBÁ", horario: "20:00 às 20:30", apoio: "TM ECHO / TM ALPHA" },
+        { data: "2026-12-17", equipe: "ECHO", natureza: "Y07003 - INCURSÃO EM ZQC", local: "PIRES DA LUZ - UBÁ", horario: "20:00 às 20:30", apoio: "TM ECHO / TM ALPHA" },
+        { data: "2026-12-18", equipe: "ECHO", natureza: "Y07003 - INCURSÃO EM ZQC", local: "SOLAR - UBÁ", horario: "20:00 às 20:30", apoio: "TM ECHO / TM ALPHA" },
+        { data: "2026-12-19", equipe: "ECHO", natureza: "Y07003 - INCURSÃO EM ZQC", local: "VILA CASAL (QUEROSENE) - UBÁ", horario: "20:00 às 20:30", apoio: "TM ECHO / TM ALPHA" },
+        { data: "2026-12-20", equipe: "ECHO", natureza: "Y07003 - INCURSÃO EM ZQC", local: "PIRES DA LUZ - UBÁ", horario: "20:00 às 20:30", apoio: "TM ECHO / TM ALPHA" },
+        { data: "2026-12-11", equipe: "BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "VILA CASAL - UBÁ", horario: "16:00 às 16:30", apoio: "ROCCA / TM BRAVO" },
+        { data: "2026-12-11", equipe: "BRAVO", natureza: "Y15020 - OP. ÁREA DE RISCO", local: "COLÔNIA PADRE DAMIÃO", horario: "18:00 às 18:30", apoio: "BRAVO / TM CHARLIE" },
+        { data: "2026-12-12", equipe: "BRAVO", natureza: "Y15020 - OP. ÁREA DE RISCO", local: "COLÔNIA PADRE DAMIÃO", horario: "18:00 às 18:30", apoio: "BRAVO / TM CHARLIE" },
+        { data: "2026-12-13", equipe: "BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "SÃO DOMINGOS - UBÁ", horario: "16:00 às 16:30", apoio: "ROCCA / TM BRAVO" },
+        { data: "2026-12-13", equipe: "BRAVO", natureza: "Y15020 - OP. ÁREA DE RISCO", local: "COLÔNIA PADRE DAMIÃO", horario: "18:00 às 18:30", apoio: "BRAVO / TM CHARLIE" },
+        { data: "2026-12-14", equipe: "BRAVO", natureza: "Y15020 - OP. ÁREA DE RISCO", local: "COLÔNIA PADRE DAMIÃO", horario: "18:00 às 18:30", apoio: "BRAVO / TM CHARLIE" },
+        { data: "2026-12-15", equipe: "BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "FAZENDINHA - UBÁ", horario: "16:00 às 16:30", apoio: "ROCCA / TM BRAVO" },
+        { data: "2026-12-15", equipe: "BRAVO", natureza: "Y15020 - OP. ÁREA DE RISCO", local: "COLÔNIA PADRE DAMIÃO", horario: "18:00 às 18:30", apoio: "BRAVO / TM CHARLIE" },
+        { data: "2026-12-16", equipe: "BRAVO", natureza: "Y15020 - OP. ÁREA DE RISCO", local: "COLÔNIA PADRE DAMIÃO", horario: "18:00 às 18:30", apoio: "BRAVO / TM CHARLIE" },
+        { data: "2026-12-17", equipe: "BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "SÃO DOMINGOS - UBÁ", horario: "16:00 às 16:30", apoio: "ROCCA / TM BRAVO" },
+        { data: "2026-12-17", equipe: "BRAVO", natureza: "Y15020 - OP. ÁREA DE RISCO", local: "COLÔNIA PADRE DAMIÃO", horario: "18:00 às 18:30", apoio: "BRAVO / TM CHARLIE" },
+        { data: "2026-12-18", equipe: "BRAVO", natureza: "Y15020 - OP. ÁREA DE RISCO", local: "PALMEIRAS / CÓRREGO DOS BRAGUINHAS - UBÁ", horario: "18:00 às 18:30", apoio: "BRAVO / TM CHARLIE" },
+        { data: "2026-12-19", equipe: "BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "FAZENDINHA - UBÁ", horario: "16:00 às 16:30", apoio: "ROCCA / TM BRAVO" },
+        { data: "2026-12-19", equipe: "BRAVO", natureza: "Y15020 - OP. ÁREA DE RISCO", local: "COLÔNIA PADRE DAMIÃO", horario: "18:00 às 18:30", apoio: "BRAVO / TM CHARLIE" },
+        { data: "2026-12-20", equipe: "BRAVO", natureza: "Y15020 - OP. ÁREA DE RISCO", local: "COLÔNIA PADRE DAMIÃO", horario: "18:00 às 18:30", apoio: "BRAVO / TM CHARLIE" },
+        { data: "2026-12-12", equipe: "DELTA", natureza: "Y07001 - BATIDA POLICIAL", local: "VILA CASAL - UBÁ", horario: "16:00 às 16:30", apoio: "ROCCA / TM DELTA" },
+        { data: "2026-12-14", equipe: "DELTA", natureza: "Y07001 - BATIDA POLICIAL", local: "SÃO DOMINGOS - UBÁ", horario: "16:00 às 16:30", apoio: "ROCCA / TM DELTA" },
+        { data: "2026-12-16", equipe: "DELTA", natureza: "Y07001 - BATIDA POLICIAL", local: "VILA CASAL (QUEROSENE) - UBÁ", horario: "16:00 às 16:30", apoio: "ROCCA / TM DELTA" },
+        { data: "2026-12-18", equipe: "DELTA", natureza: "Y07001 - BATIDA POLICIAL", local: "SÃO DOMINGOS - UBÁ", horario: "16:00 às 16:30", apoio: "ROCCA / TM DELTA" },
+        { data: "2026-12-20", equipe: "DELTA", natureza: "Y07001 - BATIDA POLICIAL", local: "VILA CASAL (QUEROSENE) - UBÁ", horario: "16:00 às 16:30", apoio: "ROCCA / TM DELTA" },
+        { data: "2026-12-11", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "INDUSTRIAL (BECO DO ZANGA)", horario: "14:00 às 14:30", apoio: "GEPMOR" },
+        { data: "2026-12-12", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "PIRES DA LUZ - UBÁ", horario: "14:00 às 14:30", apoio: "GEPMOR" },
+        { data: "2026-12-13", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "VILA CASAL (QUEROSENE) - UBÁ", horario: "14:00 às 14:30", apoio: "GEPMOR" },
+        { data: "2026-12-14", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "VILA CASAL - UBÁ", horario: "14:00 às 14:30", apoio: "GEPMOR" },
+        { data: "2026-12-15", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "PIRES DA LUZ - UBÁ", horario: "14:00 às 14:30", apoio: "GEPMOR" },
+        { data: "2026-12-16", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "INDUSTRIAL (BECO DO ZANGA)", horario: "14:00 às 14:30", apoio: "GEPMOR" },
+        { data: "2026-12-17", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "VILA CASAL - UBÁ", horario: "14:00 às 14:30", apoio: "GEPMOR" },
+        { data: "2026-12-18", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "VILA CASAL (QUEROSENE) - UBÁ", horario: "14:00 às 14:30", apoio: "GEPMOR" },
+        { data: "2026-12-19", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "PIRES DA LUZ - UBÁ", horario: "14:00 às 14:30", apoio: "GEPMOR" },
+        { data: "2026-12-20", equipe: "GEPMOR BRAVO", natureza: "Y07001 - BATIDA POLICIAL", local: "INDUSTRIAL (BECO DO ZANGA)", horario: "14:00 às 14:30", apoio: "GEPMOR" }
+      ],
+      egressos: [
+        { data: "2026-12-02", equipe: "GEPMOR BRAVO", nome: "EVERTON DE LOURDES CARVALHO", endereco: "Ubá/MG" },
+        { data: "2026-12-02", equipe: "BRAVO", nome: "FREDERICO CÂNDIDO DE ARAÚJO", endereco: "Ubá/MG" },
+        { data: "2026-12-02", equipe: "DELTA", nome: "GABRIEL DE SOUZA FELISBERTO", endereco: "Ubá/MG" },
+        { data: "2026-12-02", equipe: "ECHO", nome: "JOÃO PEDRO PEREIRA DA SILVA", endereco: "Ubá/MG" },
+        { data: "2026-12-05", equipe: "GEPMOR BRAVO", nome: "SIMONE DA SILVA COSTA", endereco: "Ubá/MG" },
+        { data: "2026-12-05", equipe: "BRAVO", nome: "TEOFILO DE MELO SILVA", endereco: "Ubá/MG" },
+        { data: "2026-12-05", equipe: "DELTA", nome: "WELLINGTON LOPES PEREIRA", endereco: "Ubá/MG" },
+        { data: "2026-12-05", equipe: "ECHO", nome: "WILLIAN MARTINS JÚNIOR", endereco: "Ubá/MG" },
+        { data: "2026-12-06", equipe: "GEPMOR BRAVO", nome: "ALEXANDRE DA SILVA", endereco: "Ubá/MG" },
+        { data: "2026-12-06", equipe: "BRAVO", nome: "MATHEUS COSTA PIEROPAN***", endereco: "Ubá/MG" },
+        { data: "2026-12-06", equipe: "DELTA", nome: "CARLOS HENRIQUE DE ASSIS DELFINO***", endereco: "Ubá/MG" },
+        { data: "2026-12-06", equipe: "ECHO", nome: "OTAVIO SIQUEIRA ALMEIDA***", endereco: "Ubá/MG" },
+        { data: "2026-12-08", equipe: "GEPMOR BRAVO", nome: "KASSIO GUIMARAES DOS SANTOS***", endereco: "Ubá/MG" },
+        { data: "2026-12-08", equipe: "BRAVO", nome: "AFONSO CARLOS BESSA DA SILVA***", endereco: "Ubá/MG" },
+        { data: "2026-12-08", equipe: "DELTA", nome: "ANDERSON SILVA DE ALMEIDA***", endereco: "Ubá/MG" },
+        { data: "2026-12-08", equipe: "ECHO", nome: "MATEUS OLIMPIO MARCELINO DA SILVA***", endereco: "Ubá/MG" }
+      ]
+    };
+
+    let appData = loadData();
+    let currentTab = "ECHO";
+    const pendingImports = { escala: null, operacoes: null, egressos: null };
+
+    function normalizeMeta(rawMeta) {
+      const def = DEFAULT_DATA.meta;
+      const m = rawMeta && typeof rawMeta === "object" ? rawMeta : {};
+      return {
+        escala: { ...def.escala, ...(m.escala || {}) },
+        operacoes: { ...def.operacoes, ...(m.operacoes || {}) },
+        egressos: { ...def.egressos, ...(m.egressos || {}) }
+      };
     }
 
-    function emptyMonthBucket() {
-      return { escala: [], operacoes: [], egressos: [] };
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { meses: {} };
-        const parsed = JSON.parse(raw);
-        return { meses: parsed.meses || {} };
-      } catch {
-        return { meses: {} };
+    function mergeWithDefaults(parsed) {
+      if (!parsed || typeof parsed !== "object") {
+        const base = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        base.escalaByMonth = { "2026-12": JSON.parse(JSON.stringify(DEFAULT_DATA.escala)) };
+        base.pphByMonth = { "2026-12": JSON.parse(JSON.stringify(DEFAULT_DATA.pph)) };
+        return base;
       }
+      const mergedEscala = {
+        ...JSON.parse(JSON.stringify(DEFAULT_DATA.escala)),
+        ...(parsed.escala || {})
+      };
+      const mergedEscalaByMonth = {
+        "2026-12": JSON.parse(JSON.stringify(DEFAULT_DATA.escala)),
+        ...(parsed.escalaByMonth || {})
+      };
+      const mergedPphByMonth = {
+        "2026-12": JSON.parse(JSON.stringify(DEFAULT_DATA.pph)),
+        ...(parsed.pphByMonth || {})
+      };
+      return {
+        ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+        ...parsed,
+        meta: normalizeMeta(parsed.meta),
+        escala: mergedEscala,
+        escalaByMonth: mergedEscalaByMonth,
+        pphByMonth: mergedPphByMonth,
+        operacoes: Array.isArray(parsed.operacoes) ? parsed.operacoes : JSON.parse(JSON.stringify(DEFAULT_DATA.operacoes)),
+        egressos: Array.isArray(parsed.egressos) ? parsed.egressos : JSON.parse(JSON.stringify(DEFAULT_DATA.egressos))
+      };
     }
 
-    let state = loadState();
-    let activeTeam = "ECHO";
-    let activeMonth = suggestNextMonthKey();
-
-    function suggestNextMonthKey() {
-      const now = new Date();
-      const m = now.getMonth() + 1;
-      const y = now.getFullYear();
-      if (m === 12) return "2027-01";
-      return `${y}-${String(m + 1).padStart(2, "0")}`;
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function logMsg(msg) {
-      const el = document.getElementById("diag-log");
-      const ts = new Date().toLocaleTimeString("pt-BR");
-      el.textContent = `[${ts}] ${msg}\n` + el.textContent;
-    }
-
-    function normalizeTeam(text) {
-      const t = (text || "").toUpperCase().replace(/\s+/g, " ");
-      if (t.includes("GPMOR") || t.includes("GEPMOR")) return "GPMOR BRAVO";
-      if (t.includes("BRAVO")) return "BRAVO";
-      if (t.includes("DELTA")) return "DELTA";
-      if (t.includes("ECHO")) return "ECHO";
-      return "ECHO";
-    }
-
-    function detectMonthKeyFromText(text) {
-      const norm = (text || "").toLowerCase();
-      const map = [
-        ["janeiro", "01"], ["fevereiro", "02"], ["março", "03"], ["marco", "03"],
-        ["abril", "04"], ["maio", "05"], ["junho", "06"], ["julho", "07"],
-        ["agosto", "08"], ["setembro", "09"], ["outubro", "10"], ["novembro", "11"],
-        ["dezembro", "12"]
-      ];
-      let foundMonth = null;
-      for (const [name, mm] of map) {
-        if (new RegExp(`\\b${name}\\b`).test(norm)) {
-          foundMonth = mm;
-          break;
-        }
-      }
-      const yearMatch = norm.match(/\b(202[4-9]|203[0-5])\b/);
-      const year = yearMatch ? yearMatch[1] : String(new Date().getFullYear());
-      return foundMonth ? `${year}-${foundMonth}` : null;
-    }
-
-    function resolveTargetMonthKey(detectedKey) {
-      const sel = document.getElementById("month-override").value;
-      const yr = String(document.getElementById("year-override").value || new Date().getFullYear()).padStart(4, "0");
-      if (sel === "auto") {
-        return detectedKey || `${yr}-${String(new Date().getMonth() + 1).padStart(2, "0")}`;
-      }
-      return `${yr}-${sel}`;
-    }
-
-    function extractDatesWithMonth(text, targetMonthKey) {
-      const [y, m] = targetMonthKey.split("-");
-      const dates = [];
-      const regex = /\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/g;
-      let match;
-      while ((match = regex.exec(text)) !== null) {
-        const day = String(match[1]).padStart(2, "0");
-        const mm = String(match[2]).padStart(2, "0");
-        const yyyy = match[3] ? (match[3].length === 2 ? "20" + match[3] : match[3]) : y;
-        if (Number(day) >= 1 && Number(day) <= 31 && Number(mm) >= 1 && Number(mm) <= 12) {
-          dates.push({ iso: `${yyyy}-${mm}-${day}`, mm, yyyy });
-        }
-      }
-      return { dates, expectedMonth: m, expectedYear: y };
-    }
-
-    async function readPdfText(file) {
-      const buf = await file.arrayBuffer();
-      if (!window.pdfjsLib) {
-        return new TextDecoder("utf-8", { fatal: false }).decode(buf);
-      }
-      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-      const parts = [];
-      for (let p = 1; p <= pdf.numPages; p++) {
-        const page = await pdf.getPage(p);
-        const content = await page.getTextContent();
-        const line = content.items.map((it) => it.str).join(" ");
-        parts.push(line);
-      }
-      return parts.join("\n");
-    }
-
-    function parseRecords(docType, rawText, targetMonthKey) {
-      const lines = rawText
-        .split(/\r?\n/)
-        .map((l) => l.replace(/\s+/g, " ").trim())
-        .filter(Boolean);
-
-      const [y, m] = targetMonthKey.split("-");
-      const records = [];
-      let currentDate = `${y}-${m}-01`;
-      let currentTeam = "ECHO";
-
-      for (const line of lines) {
-        const tDetect = normalizeTeam(line);
-        if (/\b(BRAVO|DELTA|ECHO|GPMOR|GEPMOR)\b/i.test(line)) {
-          currentTeam = tDetect;
-        }
-        const dMatch = line.match(/\b(\d{1,2})[\/\-](\d{1,2})\b/);
-        if (dMatch) {
-          const dd = String(dMatch[1]).padStart(2, "0");
-          // Força o mês/ano de referência escolhido pelo usuário para não vazar para outro bucket
-          currentDate = `${y}-${m}-${dd}`;
-        }
-
-        if (docType === "escala") {
-          records.push({
-            key: `${currentDate}|${currentTeam}`,
-            date: currentDate,
-            team: currentTeam,
-            text: line
-          });
-        } else if (docType === "operacoes") {
-          records.push({
-            key: `${currentDate}|${currentTeam}|${line.slice(0, 40)}`,
-            date: currentDate,
-            team: currentTeam,
-            title: line.slice(0, 90),
-            text: line
-          });
-        } else {
-          records.push({
-            key: `${currentDate}|${currentTeam}|${line.slice(0, 40)}`,
-            date: currentDate,
-            team: currentTeam,
-            target: line
-          });
-        }
-      }
-
-      // Deduplica por chave dentro do mesmo lote
-      const dedup = new Map();
-      for (const r of records) dedup.set(r.key, r);
-      return Array.from(dedup.values());
-    }
-
-    function mergeBucket(existingArr, incomingArr) {
+    function dedupeOps(list) {
       const map = new Map();
-      for (const item of existingArr || []) {
-        map.set(item.key, item);
+      for (const op of (list || [])) {
+        const key = `${op.data}|${op.equipe}|${op.natureza}|${op.horario}|${op.local}`;
+        map.set(key, op);
       }
-      for (const item of incomingArr || []) {
-        map.set(item.key, item);
-      }
-      return Array.from(map.values());
+      return Array.from(map.values()).sort((a, b) => a.data.localeCompare(b.data));
     }
 
-    function updateDivergenceBanner(detectedKey, targetKey) {
-      const el = document.getElementById("divergence-banner");
-      const override = document.getElementById("month-override").value;
-      if (override === "auto") {
-        el.innerHTML = `<span class="badge">Modo Auto: usando mês detectado no PDF (${detectedKey || "não identificado"})</span>`;
-        return;
+    function dedupeEgressos(list) {
+      const map = new Map();
+      for (const eg of (list || [])) {
+        const key = `${eg.data}|${eg.equipe}|${eg.nome}`;
+        map.set(key, eg);
       }
-      if (detectedKey && detectedKey !== targetKey) {
-        el.innerHTML = `<span class="badge warn">Divergência corrigida: PDF indica ${detectedKey}, mas será salvo em ${targetKey}</span>`;
-      } else {
-        el.innerHTML = `<span class="badge ok">Forçado em ${targetKey} (ignora divergência interna do PDF)</span>`;
-      }
+      return Array.from(map.values()).sort((a, b) => a.data.localeCompare(b.data));
     }
 
-    function renderAll() {
-      // Tabs de equipes
-      const tabsEl = document.getElementById("team-tabs");
-      tabsEl.innerHTML = "";
-      for (const team of TEAMS) {
-        const btn = document.createElement("button");
-        btn.className = "tab" + (team === activeTeam ? " active" : "");
-        btn.textContent = `TM ${team}`;
-        btn.onclick = () => { activeTeam = team; renderAll(); };
-        tabsEl.appendChild(btn);
+    function mergeSectionedData(baseObj, incomingObj) {
+      const base = mergeWithDefaults(baseObj);
+      const inc = mergeWithDefaults(incomingObj);
+      const merged = JSON.parse(JSON.stringify(base));
+
+      const sections = ["escala", "operacoes", "egressos"];
+      for (const sec of sections) {
+        const baseTs = Number(base.meta[sec]?.updatedAt || 0);
+        const incTs = Number(inc.meta[sec]?.updatedAt || 0);
+
+        if (sec === "escala") {
+          merged.escalaByMonth = { ...(base.escalaByMonth || {}), ...(inc.escalaByMonth || {}) };
+          merged.pphByMonth = { ...(base.pphByMonth || {}), ...(inc.pphByMonth || {}) };
+          if (incTs >= baseTs) {
+            for (const team of TEAMS_LIST) {
+              if (Array.isArray(inc.escala[team]) && inc.escala[team].length > 0) {
+                merged.escala[team] = inc.escala[team];
+              }
+            }
+            if (inc.pph && Object.keys(inc.pph).length > 0) merged.pph = inc.pph;
+            merged.escalaStatus = inc.escalaStatus || merged.escalaStatus;
+            merged.meta.escala = {
+              ...inc.meta.escala,
+              months: Array.from(new Set([...(base.meta.escala.months || []), ...(inc.meta.escala.months || [])]))
+            };
+          }
+        } else if (sec === "operacoes") {
+          if (incTs >= baseTs && inc.operacoes.length > 0) {
+            const incMonths = new Set(inc.operacoes.map(o => o.data.slice(0, 7)));
+            const keptOtherMonths = base.operacoes.filter(o => !incMonths.has(o.data.slice(0, 7)));
+            const incKeys = new Set(inc.operacoes.map(o => `${o.data}|${o.equipe}`));
+            const sameMonthNonOverlapping = base.operacoes.filter(
+              o => incMonths.has(o.data.slice(0, 7)) && !incKeys.has(`${o.data}|${o.equipe}`)
+            );
+            merged.operacoes = dedupeOps([...keptOtherMonths, ...sameMonthNonOverlapping, ...inc.operacoes]);
+            merged.operacoesStatus = inc.operacoesStatus || merged.operacoesStatus;
+            merged.meta.operacoes = {
+              ...inc.meta.operacoes,
+              months: Array.from(new Set([...(base.meta.operacoes.months || []), ...(inc.meta.operacoes.months || [])]))
+            };
+          } else if (base.operacoes.length === 0 && inc.operacoes.length > 0) {
+            merged.operacoes = dedupeOps(inc.operacoes);
+            merged.operacoesStatus = inc.operacoesStatus || merged.operacoesStatus;
+            merged.meta.operacoes = inc.meta.operacoes;
+          }
+        } else if (sec === "egressos") {
+          if (incTs >= baseTs && inc.egressos.length > 0) {
+            const incMonths = new Set(inc.egressos.map(e => e.data.slice(0, 7)));
+            const keptOtherMonths = base.egressos.filter(e => !incMonths.has(e.data.slice(0, 7)));
+            merged.egressos = dedupeEgressos([...keptOtherMonths, ...inc.egressos]);
+            merged.egressosStatus = inc.egressosStatus || merged.egressosStatus;
+            merged.meta.egressos = {
+              ...inc.meta.egressos,
+              months: Array.from(new Set([...(base.meta.egressos.months || []), ...(inc.meta.egressos.months || [])]))
+            };
+          } else if (base.egressos.length === 0 && inc.egressos.length > 0) {
+            merged.egressos = dedupeEgressos(inc.egressos);
+            merged.egressosStatus = inc.egressosStatus || merged.egressosStatus;
+            merged.meta.egressos = inc.meta.egressos;
+          }
+        }
       }
 
-      // Seletor de meses salvos
-      const monthKeys = Array.from(new Set([...Object.keys(state.meses), activeMonth])).sort();
-      const selMonth = document.getElementById("view-month");
-      selMonth.innerHTML = "";
-      for (const mk of monthKeys) {
-        const [yy, mm] = mk.split("-");
-        const opt = document.createElement("option");
-        opt.value = mk;
-        opt.textContent = `${MONTHS_PT[mm] || mm}/${yy} (${mk})`;
-        if (mk === activeMonth) opt.selected = true;
-        selMonth.appendChild(opt);
-      }
-
-      const bucket = state.meses[activeMonth] || emptyMonthBucket();
-      const viewDate = document.getElementById("view-date").value;
-
-      const filterFn = (item) => item.team === activeTeam && (!viewDate || item.date === viewDate);
-
-      renderList("panel-escala", bucket.escala.filter(filterFn), (it) =>
-        `<div class="item"><strong>${it.date}</strong> • <span class="badge">${it.team}</span><div>${escapeHtml(it.text)}</div></div>`
-      );
-      renderList("panel-operacoes", bucket.operacoes.filter(filterFn), (it) =>
-        `<div class="item"><strong>${it.date}</strong> • <span class="badge">${it.team}</span><div>${escapeHtml(it.text)}</div></div>`
-      );
-      renderList("panel-egressos", bucket.egressos.filter(filterFn), (it) =>
-        `<div class="item"><strong>${it.date}</strong> • <span class="badge">${it.team}</span><div>${escapeHtml(it.target)}</div></div>`
-      );
+      return merged;
     }
 
-    function renderList(elId, items, tpl) {
-      const el = document.getElementById(elId);
-      if (!items.length) {
-        el.innerHTML = `<div class="muted">Sem registros para este filtro.</div>`;
-        return;
-      }
-      el.innerHTML = items.slice(0, 40).map(tpl).join("");
+    function utf8ToBase64Url(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
 
-    function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, (c) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
+    function base64UrlToUtf8(b64url) {
+      let b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
     }
 
-    // Eventos
-    document.getElementById("month-override").addEventListener("change", (e) => {
-      const val = e.target.value;
-      const now = new Date();
-      if (val === "01" && now.getMonth() + 1 === 12) {
-        document.getElementById("year-override").value = String(now.getFullYear() + 1);
+    async function encodeSharedPayload(dataObj) {
+      const compact = {
+        meta: dataObj.meta,
+        escalaStatus: dataObj.escalaStatus,
+        operacoesStatus: dataObj.operacoesStatus,
+        egressosStatus: dataObj.egressosStatus,
+        pph: dataObj.pph,
+        pphByMonth: dataObj.pphByMonth,
+        escala: dataObj.escala,
+        escalaByMonth: dataObj.escalaByMonth,
+        operacoes: dataObj.operacoes,
+        egressos: dataObj.egressos
+      };
+      const jsonStr = JSON.stringify(compact);
+      if (typeof CompressionStream !== "undefined") {
+        try {
+          const cs = new CompressionStream("gzip");
+          const writer = cs.writable.getWriter();
+          writer.write(new TextEncoder().encode(jsonStr));
+          writer.close();
+          const buf = await new Response(cs.readable).arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          let bin = "";
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return "gz." + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        } catch (e) {}
       }
-      updateDivergenceBanner(null, resolveTargetMonthKey(null));
-    });
+      return "raw." + utf8ToBase64Url(jsonStr);
+    }
 
-    document.getElementById("view-month").addEventListener("change", (e) => {
-      activeMonth = e.target.value;
-      renderAll();
-    });
-
-    document.getElementById("view-date").addEventListener("change", renderAll);
-
-    document.getElementById("btn-process-pdf").addEventListener("click", async () => {
-      const file = document.getElementById("pdf-file").files[0];
-      if (!file) {
-        alert("Selecione um arquivo PDF primeiro.");
-        return;
-      }
-      const docType = document.getElementById("doc-type").value;
+    async function decodeSharedPayload(token) {
+      if (!token) return null;
       try {
-        logMsg(`Lendo PDF: ${file.name} (${docType})...`);
-        const text = await readPdfText(file);
-        const detectedKey = detectMonthKeyFromText(text);
-        const targetKey = resolveTargetMonthKey(detectedKey);
-        updateDivergenceBanner(detectedKey, targetKey);
-
-        const incoming = parseRecords(docType, text, targetKey);
-        state.meses[targetKey] = state.meses[targetKey] || emptyMonthBucket();
-        state.meses[targetKey][docType] = mergeBucket(state.meses[targetKey][docType], incoming);
-        saveState();
-
-        activeMonth = targetKey;
-        renderAll();
-        logMsg(`Mesclado em ${targetKey} [${docType}]: +${incoming.length} itens (detectado no PDF: ${detectedKey || "nenhum"}).`);
-      } catch (err) {
-        logMsg(`ERRO ao processar PDF: ${err.message || err}`);
+        if (token.startsWith("gz.") && typeof DecompressionStream !== "undefined") {
+          let b64 = token.slice(3).replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const ds = new DecompressionStream("gzip");
+          const writer = ds.writable.getWriter();
+          writer.write(bytes);
+          writer.close();
+          const text = await new Response(ds.readable).text();
+          return JSON.parse(text);
+        }
+        if (token.startsWith("raw.")) return JSON.parse(base64UrlToUtf8(token.slice(4)));
+        return JSON.parse(base64UrlToUtf8(token));
+      } catch (e) {
+        return null;
       }
-    });
+    }
 
-    document.getElementById("btn-export-json").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY) ||
+                      localStorage.getItem("cia285_painel_dados_v12") ||
+                      localStorage.getItem("cia285_painel_dados_v11") ||
+                      localStorage.getItem("cia285_painel_dados_v10");
+        if (saved) return mergeWithDefaults(JSON.parse(saved));
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+    }
+
+    async function fetchRemoteDadosJson() {
+      try {
+        const resp = await fetch(`./dados.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) return null;
+        const json = await resp.json();
+        if (json && (json.egressos || json.escala || json.operacoes)) return json;
+      } catch (e) {}
+      return null;
+    }
+
+    async function copyShareLink() {
+      const statusEl = document.getElementById("shareStatus");
+      try {
+        const token = await encodeSharedPayload(appData);
+        const baseUrl = window.location.href.split("#")[0];
+        const shareUrl = `${baseUrl}#d=${token}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = shareUrl;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (statusEl) {
+          statusEl.textContent = "Link atualizado copiado! Cole no grupo do WhatsApp para todos receberem os egressos, escala e operações.";
+          statusEl.classList.remove("hidden");
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "Não foi possível copiar automaticamente. Use o botão Baixar dados.json Mesclado.";
+          statusEl.classList.remove("hidden");
+        }
+      }
+    }
+
+    async function downloadDadosJson() {
+      const statusEl = document.getElementById("shareStatus");
+      const remoteJson = await fetchRemoteDadosJson();
+      const finalJson = remoteJson ? mergeSectionedData(remoteJson, appData) : appData;
+
+      const blob = new Blob([JSON.stringify(finalJson, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "dados-cia-tatico-movel.json";
+      a.download = "dados.json";
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      logMsg("JSON exportado preservando todos os meses.");
-    });
-
-    document.getElementById("input-import-json").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const incoming = JSON.parse(await file.text());
-      const meses = incoming.meses || {};
-      for (const [mk, bucket] of Object.entries(meses)) {
-        state.meses[mk] = state.meses[mk] || emptyMonthBucket();
-        state.meses[mk].escala = mergeBucket(state.meses[mk].escala, bucket.escala);
-        state.meses[mk].operacoes = mergeBucket(state.meses[mk].operacoes, bucket.operacoes);
-        state.meses[mk].egressos = mergeBucket(state.meses[mk].egressos, bucket.egressos);
+      if (statusEl) {
+        statusEl.textContent = remoteJson
+          ? "dados.json baixado mesclado com o GitHub (escala, operações e egressos preservados)!"
+          : "Arquivo dados.json baixado! Suba ele na mesma pasta do index.html no GitHub para atualizar todos automaticamente.";
+        statusEl.classList.remove("hidden");
       }
-      saveState();
-      renderAll();
-      logMsg(`JSON importado e mesclado (${Object.keys(meses).length} meses).`);
-    });
+    }
 
-    document.getElementById("btn-clear-month").addEventListener("click", () => {
-      if (!confirm(`Limpar apenas o mês ${activeMonth}? Outros meses não serão tocados.`)) return;
-      delete state.meses[activeMonth];
-      saveState();
-      activeMonth = suggestNextMonthKey();
-      renderAll();
-      logMsg(`Mês ${activeMonth} removido do armazenamento local.`);
-    });
+    async function syncExternalSources() {
+      let updated = false;
+      const hash = window.location.hash || "";
+      const match = hash.match(/[#&]d=([^&]+)/);
+      if (match && match[1]) {
+        const shared = await decodeSharedPayload(decodeURIComponent(match[1]));
+        if (shared) {
+          appData = mergeSectionedData(appData, shared);
+          saveData();
+          updated = true;
+        }
+      } else {
+        const remoteJson = await fetchRemoteDadosJson();
+        if (remoteJson) {
+          appData = mergeSectionedData(appData, remoteJson);
+          saveData();
+          updated = true;
+        }
+      }
 
-    // Inicialização
-    document.getElementById("month-override").value = "01";
-    document.getElementById("year-override").value = "2027";
-    updateDivergenceBanner(null, "2027-01");
+      if (updated) {
+        document.getElementById("status-escala").textContent = "Base atual: " + (appData.escalaStatus || DEFAULT_DATA.escalaStatus);
+        document.getElementById("status-operacoes").textContent = "Base atual: " + (appData.operacoesStatus || DEFAULT_DATA.operacoesStatus);
+        document.getElementById("status-egressos").textContent = "Base atual: " + (appData.egressosStatus || DEFAULT_DATA.egressosStatus);
+        renderAll();
+      }
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split("T")[0];
+    }
+
+    function goToday() {
+      document.getElementById("datePicker").value = getTodayISO();
+      renderAll();
+    }
+
+    function changeDay(delta) {
+      const picker = document.getElementById("datePicker");
+      const current = picker.value || getTodayISO();
+      const [y, m, d] = current.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      const nextISO = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      picker.value = nextISO;
+      renderAll();
+    }
+
+    function selectTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        if (btn.id === "tab-UPLOAD") {
+          btn.className = "tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition " +
+            (tab === "UPLOAD" ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-emerald-400 border border-emerald-500/30 hover:bg-slate-700");
+        } else {
+          btn.className = "tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition " +
+            (btn.id === `tab-${tab}` ? "bg-amber-500 text-slate-950" : "bg-slate-800 text-slate-300 hover:bg-slate-700");
+        }
+      });
+
+      const teamDash = document.getElementById("teamDashboard");
+      const uploadDash = document.getElementById("uploadDashboard");
+      const title = document.getElementById("headerTitle");
+
+      if (tab === "UPLOAD") {
+        teamDash.classList.add("hidden");
+        uploadDash.classList.remove("hidden");
+        title.textContent = "Atualização de PDFs";
+      } else {
+        teamDash.classList.remove("hidden");
+        uploadDash.classList.add("hidden");
+        const prefix = tab.startsWith("GEPMOR") ? tab : `TM ${tab}`;
+        title.textContent = `${prefix} — Painel do Dia`;
+        renderAll();
+      }
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showGlobalFeedback(msg, isError = false) {
+      const box = document.getElementById("globalFeedback");
+      if (!box) return;
+      box.textContent = msg;
+      box.className = "mb-4 p-3 rounded-xl text-xs font-semibold " +
+        (isError
+          ? "bg-rose-500/15 border border-rose-500/40 text-rose-200"
+          : "bg-emerald-500/15 border border-emerald-500/40 text-emerald-200");
+      box.classList.remove("hidden");
+    }
+
+    function getStatusStyle(code) {
+      const raw = String(code).toUpperCase().trim();
+      const isTroca = raw.includes("*");
+      const c = raw.replace(/\*/g, "").trim();
+      const baseHorario = HORARIOS_LEGENDA[c] || c;
+      const horario = isTroca ? `${baseHorario} • Troca de Serviço (*)` : baseHorario;
+
+      if (["1", "6", "7", "8", "9"].includes(c)) {
+        return {
+          label: `Cód. ${c}${isTroca ? "*" : ""}`,
+          badge: "bg-sky-500/20 text-sky-300 border border-sky-500/30",
+          horario
+        };
+      }
+      if (c === "F") {
+        return {
+          label: isTroca ? "Folga*" : "Folga",
+          badge: "bg-slate-800 text-slate-400",
+          horario
+        };
+      }
+      if (c === "FE") {
+        return {
+          label: "Férias",
+          badge: "bg-amber-500/20 text-amber-300 border border-amber-500/30",
+          horario: "Férias"
+        };
+      }
+      return {
+        label: raw,
+        badge: "bg-purple-500/20 text-purple-300 border border-purple-500/30",
+        horario
+      };
+    }
+
+    function renderAll() {
+      if (currentTab === "UPLOAD") return;
+      const dateISO = document.getElementById("datePicker").value || getTodayISO();
+      const [yearStr, monthStr, dayStr] = dateISO.split("-");
+      const dayNum = parseInt(dayStr, 10);
+      const monthPrefix = `${yearStr}-${monthStr}`;
+
+      // 1. ESCALA DE SERVIÇO
+      const escalaMonthObj = (appData.escalaByMonth && appData.escalaByMonth[monthPrefix])
+        ? appData.escalaByMonth[monthPrefix]
+        : (monthPrefix === "2026-12" ? appData.escala : {});
+      const escalaList = escalaMonthObj[currentTab] || [];
+      const activeDayMilitares = escalaList
+        .map(item => ({
+          militar: item.militar,
+          code: item.dias ? item.dias[dayNum] : undefined,
+          remanejado: item.remanejamentos ? item.remanejamentos[dayNum] : undefined
+        }))
+        .filter(entry => entry.code !== undefined && entry.code !== null && String(entry.code).trim() !== "");
+
+      const transferredOutMilitares = escalaList
+        .map(item => ({
+          militar: item.militar,
+          destino: item.notas ? item.notas[dayNum] : undefined,
+          code: item.dias ? item.dias[dayNum] : undefined
+        }))
+        .filter(entry => !entry.code && entry.destino);
+
+      const pphMonthObj = (appData.pphByMonth && appData.pphByMonth[monthPrefix])
+        ? appData.pphByMonth[monthPrefix]
+        : (monthPrefix === "2026-12" ? appData.pph : null);
+      const pphTeamToday = pphMonthObj ? pphMonthObj[dayNum] : null;
+      const isPphToday = pphTeamToday === currentTab;
+
+      const escalaEl = document.getElementById("escalaContent");
+      document.getElementById("escalaBadge").textContent = formatDateBR(dateISO);
+
+      let escalaHtml = "";
+      if (isPphToday) {
+        escalaHtml += `
+          <div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-amber-300">PPH — Acúmulo de Função</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500 text-slate-950">Equipe Escalada Hoje</span>
+          </div>
+        `;
+      }
+
+      if (activeDayMilitares.length === 0) {
+        escalaHtml += `<p class="text-slate-400 text-xs">Nenhum militar escalado na equipe ${currentTab} em ${formatDateBR(dateISO)}.</p>`;
+      } else {
+        escalaHtml += activeDayMilitares.map(entry => {
+          const st = getStatusStyle(entry.code);
+          const remBadge = entry.remanejado
+            ? `<p class="text-[11px] font-bold text-amber-300 mt-0.5">Remanejado: ${escapeHtml(entry.remanejado)}</p>`
+            : "";
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-800/60 border border-slate-800">
+              <div class="min-w-0">
+                <p class="font-bold text-white text-xs truncate">${escapeHtml(entry.militar)}</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">${escapeHtml(st.horario)}</p>
+                ${remBadge}
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap ${st.badge}">${escapeHtml(st.label)}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (transferredOutMilitares.length > 0) {
+        escalaHtml += `
+          <div class="pt-1.5 border-t border-slate-800/80 space-y-1">
+            ${transferredOutMilitares.map(t => `
+              <p class="text-[11px] text-slate-400">• <strong>${escapeHtml(t.militar)}</strong> escalado em <span class="text-sky-300 font-semibold">${escapeHtml(t.destino)}</span> nesta data.</p>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      escalaEl.innerHTML = escalaHtml;
+
+      // 2. CARTA DE OPERAÇÕES
+      const ops = (appData.operacoes || []).filter(o => o.data === dateISO && o.equipe === currentTab);
+      const opEl = document.getElementById("operacaoContent");
+      document.getElementById("opBadge").textContent = `${ops.length} ${ops.length === 1 ? "operação" : "operações"}`;
+
+      if (ops.length === 0) {
+        opEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-800/40 text-xs text-slate-400">Nenhuma operação lançada na Carta para ${currentTab} em ${formatDateBR(dateISO)}.</div>`;
+      } else {
+        opEl.innerHTML = ops.map(op => `
+          <div class="p-3 rounded-xl bg-slate-800/70 border border-amber-500/20 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-amber-300">${escapeHtml(op.natureza)}</span>
+              <span class="text-[11px] font-bold bg-amber-500/15 text-amber-300 px-2 py-0.5 rounded">${escapeHtml(op.horario)}</span>
+            </div>
+            <p class="text-xs text-white font-semibold">Local: <span class="text-slate-300 font-normal">${escapeHtml(op.local)}</span></p>
+            <p class="text-[11px] text-slate-400">Empenho / Apoio: ${escapeHtml(op.apoio)}</p>
+            ${op.responsavel ? `<p class="text-[11px] text-slate-400">Responsável: ${escapeHtml(op.responsavel)}</p>` : ""}
+          </div>
+        `).join("");
+      }
+
+      // 3. FISCALIZAÇÃO DE EGRESSOS
+      const allTeamEgressos = (appData.egressos || [])
+        .filter(e => e.equipe === currentTab)
+        .sort((a, b) => a.data.localeCompare(b.data));
+      const dayEgressos = allTeamEgressos.filter(e => e.data === dateISO);
+      const monthEgressos = allTeamEgressos.filter(e => e.data.startsWith(monthPrefix));
+      const listToShow = monthEgressos.length > 0 ? monthEgressos : allTeamEgressos;
+      const isShowingOtherMonth = monthEgressos.length === 0 && allTeamEgressos.length > 0;
+
+      const egressoEl = document.getElementById("egressoContent");
+      document.getElementById("egressoBadge").textContent = dayEgressos.length > 0
+        ? `${dayEgressos.length} hoje`
+        : `${listToShow.length} no mês`;
+
+      let htmlEgressos = "";
+      if (dayEgressos.length > 0) {
+        htmlEgressos += dayEgressos.map(eg => `
+          <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
+            <p class="text-xs font-extrabold text-emerald-300">${escapeHtml(eg.nome)}</p>
+            <p class="text-[11px] text-slate-300 mt-0.5">${escapeHtml(eg.endereco || "Verificar endereço no relatório/O.S.")}</p>
+          </div>
+        `).join("");
+      } else {
+        htmlEgressos += `<div class="p-3 rounded-xl bg-slate-800/40 text-xs text-slate-400">Nenhum egresso agendado especificamente para ${formatDateBR(dateISO)}.</div>`;
+      }
+
+      if (listToShow.length > 0) {
+        htmlEgressos += `
+          <div class="pt-2 border-t border-slate-800">
+            <p class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">${isShowingOtherMonth ? `Alvos Cadastrados (${currentTab})` : `Alvos do Mês (${currentTab})`}</p>
+            <div class="space-y-1">
+              ${listToShow.map(eg => `
+                <div class="flex items-center justify-between gap-2 text-xs py-1.5 px-2 rounded bg-slate-800/40">
+                  <div class="min-w-0">
+                    <p class="text-slate-200 truncate font-medium">${escapeHtml(eg.nome)}</p>
+                    ${eg.endereco && eg.endereco !== "Ubá/MG" ? `<p class="text-[10px] text-slate-400 truncate">${escapeHtml(eg.endereco)}</p>` : ""}
+                  </div>
+                  <span class="text-emerald-400 font-semibold whitespace-nowrap">${formatDateBR(eg.data)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if (appData.egressosLink) {
+        htmlEgressos += `
+          <a href="${escapeHtml(appData.egressosLink)}" target="_blank" rel="noopener noreferrer"
+             class="block text-center w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition">
+            Abrir Painel Looker Studio (Egressos) ↗
+          </a>
+        `;
+      }
+
+      egressoEl.innerHTML = htmlEgressos;
+    }
+
+    function normalizeHomoglyphsAndAccents(str) {
+      const greekMap = {
+        "Α": "A", "Β": "B", "Ε": "E", "Ζ": "Z", "Η": "H", "Ι": "I",
+        "Κ": "K", "Μ": "M", "Ν": "N", "Ο": "O", "Ρ": "P", "С": "C",
+        "Τ": "T", "Υ": "Y", "Χ": "X"
+      };
+      const replaced = String(str || "")
+        .replace(/\u00A0/g, " ")
+        .replace(/[\u200B-\u200D\uFEFF]/g, "")
+        .replace(/[ΑΒΕΖΗΙΚΜΝΟΡСТΥΧ]/g, ch => greekMap[ch] || ch);
+      return replaced
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase()
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function classifyTeam(raw) {
+      const upper = normalizeHomoglyphsAndAccents(raw);
+      if (!upper) return null;
+
+      if (/\bADMINISTRACAO\b/.test(upper) || /\bADM\s*\/\s*SUPERVISAO\b/.test(upper)) return { type: "OTHER", team: "ADMINISTRAÇÃO" };
+      if (/\bGEPMOR\s*[-/]?\s*ALFA\b/.test(upper) || /\bGEPMOR\s*[-/]?\s*ALPHA\b/.test(upper)) return { type: "OTHER", team: "GEPMOR ALPHA" };
+      if (/\bROCCA\b/.test(upper)) return { type: "OTHER", team: "ROCCA" };
+      if (/\b(?:TM|TATICO|EQUIPE|GUARNICAO|GU|PATRULHA)?\s*(?:ALFA|ALPHA)\b/.test(upper)) return { type: "OTHER", team: "TM ALPHA" };
+      if (/\b(?:TM|TATICO|EQUIPE|GUARNICAO|GU|PATRULHA)?\s*CHARLIE\b/.test(upper)) return { type: "OTHER", team: "TM CHARLIE" };
+
+      if (/\bGEPMOR(?:\s*[-/]?\s*BRAVO)?\b/.test(upper)) return { type: "APP", team: "GEPMOR BRAVO" };
+      if (/\b(?:TM|TATICO|EQUIPE|GUARNICAO|GU|PATRULHA)?\s*ECHO\b/.test(upper)) return { type: "APP", team: "ECHO" };
+      if (/\b(?:TM|TATICO|EQUIPE|GUARNICAO|GU|PATRULHA)?\s*BRAVO\b/.test(upper)) return { type: "APP", team: "BRAVO" };
+      if (/\b(?:TM|TATICO|EQUIPE|GUARNICAO|GU|PATRULHA)?\s*DELTA\b/.test(upper)) return { type: "APP", team: "DELTA" };
+
+      return null;
+    }
+
+    function groupItemsIntoHorizontalLines(items, yTolerance = 4.5, columnSeparatorGap = 14) {
+      if (!items || items.length === 0) return [];
+      const sorted = [...items].sort((a, b) => {
+        if (Math.abs(b.y - a.y) > yTolerance) return b.y - a.y;
+        return a.x - b.x;
+      });
+
+      const rows = [];
+      for (const item of sorted) {
+        let row = rows.find(r => Math.abs(r.y - item.y) <= yTolerance);
+        if (!row) {
+          row = { y: item.y, cells: [] };
+          rows.push(row);
+        }
+        row.cells.push(item);
+      }
+
+      rows.sort((a, b) => b.y - a.y);
+
+      return rows.map(row => {
+        row.cells.sort((a, b) => a.x - b.x);
+        let text = "";
+        let prevEnd = null;
+        for (const cell of row.cells) {
+          if (prevEnd !== null) {
+            const gap = cell.x - prevEnd;
+            text += gap > columnSeparatorGap ? " | " : " ";
+          }
+          text += cell.str;
+          prevEnd = cell.x + cell.w;
+        }
+        return {
+          y: row.y,
+          minX: row.cells[0].x,
+          cells: row.cells,
+          text: text.replace(/\s+/g, " ").trim()
+        };
+      }).filter(r => r.text.length > 0);
+    }
+
+    function readFileAsUint8Array(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(new Uint8Array(reader.result));
+        reader.onerror = () => reject(new Error("Falha ao ler arquivo no dispositivo."));
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    async function extractPdfStructured(file) {
+      if (!window.pdfjsLib) {
+        throw new Error("Biblioteca PDF.js indisponível.");
+      }
+
+      const uint8Data = await readFileAsUint8Array(file);
+      let pdf;
+
+      try {
+        pdf = await pdfjsLib.getDocument({
+          data: uint8Data.slice(),
+          isEvalSupported: false
+        }).promise;
+      } catch (workerErr) {
+        pdf = await pdfjsLib.getDocument({
+          data: uint8Data.slice(),
+          disableWorker: true,
+          isEvalSupported: false
+        }).promise;
+      }
+
+      const pages = [];
+      const allLines = [];
+
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        const items = content.items
+          .filter(it => it.str && it.str.trim() !== "")
+          .map(it => ({
+            str: it.str.replace(/\u00A0/g, " ").trim(),
+            x: it.transform ? it.transform[4] : 0,
+            y: it.transform ? it.transform[5] : 0,
+            w: it.width || 0
+          }));
+
+        pages.push(items);
+        const pageLines = groupItemsIntoHorizontalLines(items, 5, 14);
+        pageLines.forEach(l => allLines.push(l.text));
+      }
+
+      return {
+        pages,
+        lines: allLines,
+        fullText: allLines.join("\n")
+      };
+    }
+
+    function detectTeamsInText(raw) {
+      const upper = normalizeHomoglyphsAndAccents(raw);
+      const found = [];
+
+      const gepmorRegex = /\b(?:TM\s+|TATICO\s+|EQUIPE\s+|GUARNICAO\s+|GU\s+|PATRULHA\s+)?GEPMOR(?:\s*[-/]?\s*BRAVO)?\b/g;
+      let withoutGepmor = upper;
+      if (gepmorRegex.test(upper)) {
+        found.push("GEPMOR BRAVO");
+        withoutGepmor = upper.replace(gepmorRegex, " ");
+      }
+
+      const teamPatterns = [
+        { name: "ECHO", regex: /\b(?:TM\s+|TATICO\s+|EQUIPE\s+|GUARNICAO\s+|GU\s+|PATRULHA\s+)?ECHO\b/ },
+        { name: "BRAVO", regex: /\b(?:TM\s+|TATICO\s+|EQUIPE\s+|GUARNICAO\s+|GU\s+|PATRULHA\s+)?BRAVO\b/ },
+        { name: "DELTA", regex: /\b(?:TM\s+|TATICO\s+|EQUIPE\s+|GUARNICAO\s+|GU\s+|PATRULHA\s+)?DELTA\b/ }
+      ];
+
+      for (const tp of teamPatterns) {
+        if (tp.regex.test(withoutGepmor)) {
+          found.push(tp.name);
+        }
+      }
+
+      return found;
+    }
+
+    function hasAnyUnitReference(raw) {
+      const upper = normalizeHomoglyphsAndAccents(raw);
+      return /\b(?:GEPMOR|ROCCA|ECHO|BRAVO|DELTA|ALPHA|ALFA|CHARLIE|TM|TATICO)\b/.test(upper);
+    }
+
+    function isTeamSectionHeader(line) {
+      const clean = line.replace(/\|/g, " ").replace(/\s+/g, " ").trim().toUpperCase();
+      if (/\b\d{1,2}\/\d{1,2}\b/.test(clean)) return false;
+      if (/\b\d{1,2}[:H]\d{2}\b/.test(clean)) return false;
+      if (/\bY\d{4,5}\b/.test(clean)) return false;
+      const teams = detectTeamsInText(clean);
+      return teams.length > 0 && clean.length <= 65;
+    }
+
+    function isDocumentHeaderLine(line) {
+      const upper = normalizeHomoglyphsAndAccents(line);
+      return (
+        /PERIODO\s*(?:DE|:)?\s*\d{1,2}\/\d{1,2}/.test(upper) ||
+        /VIGENCIA\s*(?:DE|:)?\s*\d{1,2}\/\d{1,2}/.test(upper) ||
+        /CARTA\s+DE\s+OPERACOES/.test(upper) ||
+        /ORDEM\s+DE\s+SERVICO/.test(upper)
+      );
+    }
+
+    function inferDocumentMonthYear(fullText) {
+      const referenceDate = document.getElementById("datePicker").value || getTodayISO();
+      const [refYear, refMonth] = referenceDate.split("-");
+
+      const periodMatch = fullText.match(/(?:PER[ÍI]ODO|VIG[ÊE]NCIA|DATA)\s*(?:DE|:)?\s*(\d{1,2})\/(\d{1,2})\/(20\d{2})/i);
+      if (periodMatch) {
+        return {
+          month: String(parseInt(periodMatch[2], 10)).padStart(2, "0"),
+          year: periodMatch[3]
+        };
+      }
+
+      const fullDateMatch = fullText.match(/\b(\d{1,2})\/(\d{1,2})\/(20\d{2})\b/);
+      if (fullDateMatch) {
+        return {
+          month: String(parseInt(fullDateMatch[2], 10)).padStart(2, "0"),
+          year: fullDateMatch[3]
+        };
+      }
+
+      const monthNames = {
+        "JANEIRO": "01", "JAN": "01",
+        "FEVEREIRO": "02", "FEV": "02",
+        "MARCO": "03", "MAR": "03",
+        "ABRIL": "04", "ABR": "04",
+        "MAIO": "05", "MAI": "05",
+        "JUNHO": "06", "JUN": "06",
+        "JULHO": "07", "JUL": "07",
+        "AGOSTO": "08", "AGO": "08",
+        "SETEMBRO": "09", "SET": "09",
+        "OUTUBRO": "10", "OUT": "10",
+        "NOVEMBRO": "11", "NOV": "11",
+        "DEZEMBRO": "12", "DEZ": "12"
+      };
+
+      const upper = normalizeHomoglyphsAndAccents(fullText);
+      const monthYearRegex = /\b(JANEIRO|FEVEREIRO|MARCO|ABRIL|MAIO|JUNHO|JULHO|AGOSTO|SETEMBRO|OUTUBRO|NOVEMBRO|DEZEMBRO|JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ)\s*(?:DE|\/|-)?\s*(20\d{2})\b/;
+      const myMatch = upper.match(monthYearRegex);
+      if (myMatch) {
+        return {
+          month: monthNames[myMatch[1]] || refMonth || "12",
+          year: myMatch[2]
+        };
+      }
+
+      const onlyMonthMatch = upper.match(/\b285[Aª]?\s*CIA\s*TM\s*[-–]\s*(JANEIRO|FEVEREIRO|MARCO|ABRIL|MAIO|JUNHO|JULHO|AGOSTO|SETEMBRO|OUTUBRO|NOVEMBRO|DEZEMBRO)\b/);
+      if (onlyMonthMatch) {
+        return {
+          month: monthNames[onlyMonthMatch[1]] || refMonth || "12",
+          year: refYear || "2026"
+        };
+      }
+
+      return { month: refMonth || "12", year: refYear || "2026" };
+    }
+
+    function extractDatesFromLine(line, docMeta) {
+      const dates = [];
+      const seen = new Set();
+
+      const addDate = (y, m, d) => {
+        const day = parseInt(d, 10);
+        const month = parseInt(m, 10);
+        const year = parseInt(y, 10);
+        if (month >= 1 && month <= 12 && day >= 1 && day <= 31 && year >= 2020 && year <= 2099) {
+          const iso = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          if (!seen.has(iso)) {
+            seen.add(iso);
+            dates.push(iso);
+          }
+        }
+      };
+
+      const groupedRegex = /\b((?:\d{1,2}\s*(?:,|E)\s*)+\d{1,2})\/(\d{1,2})(?:\/(20\d{2}|\d{2}))?\b/gi;
+      let gm;
+      while ((gm = groupedRegex.exec(line)) !== null) {
+        const daysList = gm[1].match(/\d{1,2}/g) || [];
+        const month = gm[2];
+        const rawYear = gm[3];
+        const year = rawYear ? (rawYear.length === 2 ? `20${rawYear}` : rawYear) : docMeta.year;
+        daysList.forEach(d => addDate(year, month, d));
+      }
+
+      const fullRegex = /\b(\d{1,2})\/(\d{1,2})\/(20\d{2}|\d{2})\b/g;
+      let fm;
+      while ((fm = fullRegex.exec(line)) !== null) {
+        const year = fm[3].length === 2 ? `20${fm[3]}` : fm[3];
+        addDate(year, fm[2], fm[1]);
+      }
+
+      const shortRegex = /\b(\d{1,2})\/(\d{1,2})\b(?!\/\d)/g;
+      let sm;
+      while ((sm = shortRegex.exec(line)) !== null) {
+        addDate(docMeta.year, sm[2], sm[1]);
+      }
+
+      return dates;
+    }
+
+    function mergeWrappedLines(lines, docMeta) {
+      const merged = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const hasDate = extractDatesFromLine(line, docMeta).length > 0;
+
+        if (!hasDate && !isTeamSectionHeader(line) && !isDocumentHeaderLine(line) && merged.length > 0) {
+          const prev = merged[merged.length - 1];
+          const prevHasDate = extractDatesFromLine(prev, docMeta).length > 0;
+          if (prevHasDate && !isDocumentHeaderLine(prev)) {
+            merged[merged.length - 1] = `${prev} | ${line}`;
+            continue;
+          }
+        }
+        merged.push(line);
+      }
+      return merged;
+    }
+
+    function parseRemanejamentos(lines) {
+      const remMap = {};
+      let inRemBlock = false;
+
+      for (const line of lines) {
+        const norm = normalizeHomoglyphsAndAccents(line);
+        if (norm.includes("REMANEJAMENTOS")) {
+          inRemBlock = true;
+          continue;
+        }
+        if (inRemBlock) {
+          if (norm.includes("DIA/ MES") || norm.includes("DIA/MES") || norm.includes("ADMINISTRACAO")) {
+            break;
+          }
+          const m = norm.match(/\b((?:CEL|TEN|CAP|ST|SGT|CB|SD)\s+[A-Z.\s]{2,22}?)\s+((?:\d{1,2}\s*(?:,|E)\s*)*\d{1,2})\s+((?:TM|TATICO|GEPMOR|ROCCA)\s*[A-Z]+)/);
+          if (m) {
+            const milKey = m[1].replace(/\s+/g, " ").trim();
+            const days = (m[2].match(/\d{1,2}/g) || []).map(Number);
+            const dest = m[3].replace(/\s+/g, " ").trim();
+            if (!remMap[milKey]) remMap[milKey] = {};
+            days.forEach(d => {
+              if (d >= 1 && d <= 31) remMap[milKey][d] = dest;
+            });
+          }
+        }
+      }
+      return remMap;
+    }
+
+    function getEscalaOverrideMonthYear() {
+      const mSel = document.getElementById("escalaMonthOverride")?.value || "auto";
+      const yVal = String(document.getElementById("escalaYearOverride")?.value || new Date().getFullYear()).padStart(4, "0");
+      if (mSel === "auto") return null;
+      return { month: mSel, year: yVal };
+    }
+
+    function parseEscalaStructured(pages, lines, fullText) {
+      const detectedMeta = inferDocumentMonthYear(fullText);
+      const overrideMeta = getEscalaOverrideMonthYear();
+      const docMeta = overrideMeta || detectedMeta;
+      const remanejamentosMap = parseRemanejamentos(lines);
+
+      const parsedByTeam = {
+        "ECHO": [],
+        "BRAVO": [],
+        "DELTA": [],
+        "GEPMOR BRAVO": []
+      };
+      const parsedPph = {};
+
+      for (const items of pages) {
+        if (!items || items.length === 0) continue;
+        const maxPageX = Math.max(...items.map(it => it.x + it.w)) + 30;
+        const minPageY = Math.min(...items.map(it => it.y)) - 30;
+
+        const diaHeaders = items
+          .filter(it => /^DIA\s*\/\s*M[ÊE]S$/i.test(normalizeHomoglyphsAndAccents(it.str)))
+          .sort((a, b) => (Math.abs(b.y - a.y) > 8 ? b.y - a.y : a.x - b.x));
+
+        for (let hIdx = 0; hIdx < diaHeaders.length; hIdx++) {
+          const hdr = diaHeaders[hIdx];
+
+          const sameRowRight = diaHeaders.filter(o => o !== hdr && Math.abs(o.y - hdr.y) <= 10 && o.x > hdr.x);
+          const xMin = hdr.x - 15;
+          const xMax = sameRowRight.length > 0 ? Math.min(...sameRowRight.map(o => o.x)) - 10 : maxPageX;
+
+          const belowHeaders = diaHeaders.filter(o => o.y < hdr.y - 12 && o.x >= xMin - 20 && o.x < xMax);
+          const yBottom = belowHeaders.length > 0 ? Math.max(...belowHeaders.map(o => o.y)) + 16 : minPageY;
+
+          const titleItems = items.filter(it =>
+            it.y > hdr.y + 4 &&
+            it.y <= hdr.y + 42 &&
+            it.x >= xMin &&
+            it.x < xMax
+          );
+          const titleText = titleItems
+            .sort((a, b) => (Math.abs(b.y - a.y) > 4 ? b.y - a.y : a.x - b.x))
+            .map(it => it.str)
+            .join(" ");
+          const normTitle = normalizeHomoglyphsAndAccents(titleText);
+
+          const isPphBlock = normTitle.includes("PPH") || normTitle.includes("PATRULHA DE PREVENCAO");
+          const teamClass = isPphBlock ? { type: "PPH", team: "PPH" } : classifyTeam(titleText);
+          if (!teamClass) continue;
+
+          const headerRowItems = items
+            .filter(it =>
+              Math.abs(it.y - hdr.y) <= 8 &&
+              it.x > hdr.x + 15 &&
+              it.x < xMax
+            )
+            .sort((a, b) => a.x - b.x);
+
+          const dayColumns = [];
+          for (const cell of headerRowItems) {
+            const nums = (cell.str.match(/\d{1,2}/g) || [])
+              .map(Number)
+              .filter(n => n >= 1 && n <= 31);
+            if (nums.length === 0) continue;
+
+            if (nums.length === 1) {
+              dayColumns.push({
+                day: nums[0],
+                centerX: cell.x + (cell.w || 12) / 2
+              });
+            } else {
+              const sortedNums = [...nums].sort((a, b) => a - b);
+              const totalW = Math.max(cell.w || 22, sortedNums.length * 11);
+              const step = totalW / sortedNums.length;
+              sortedNums.forEach((dNum, idx) => {
+                dayColumns.push({
+                  day: dNum,
+                  centerX: cell.x + step * (idx + 0.5)
+                });
+              });
+            }
+          }
+
+          if (dayColumns.length < 15) continue;
+          dayColumns.sort((a, b) => a.day - b.day);
+
+          const uniqueDayCols = [];
+          const seenDays = new Set();
+          for (const dc of dayColumns) {
+            if (!seenDays.has(dc.day)) {
+              seenDays.add(dc.day);
+              uniqueDayCols.push(dc);
+            }
+          }
+
+          const firstDayX = uniqueDayCols[0].centerX - 12;
+
+          const bodyItems = items.filter(it =>
+            it.y < hdr.y - 6 &&
+            it.y > yBottom &&
+            it.x >= xMin &&
+            it.x < xMax
+          );
+          const bodyRows = groupItemsIntoHorizontalLines(bodyItems, 4.5, 14);
+
+          for (const row of bodyRows) {
+            const normRow = normalizeHomoglyphsAndAccents(row.text);
+            if (normRow.startsWith("DIA/SEMANA") || normRow.startsWith("DIA/ SEMANA")) continue;
+
+            if (teamClass.type === "PPH") {
+              if (!normRow.includes("EQUIPES")) continue;
+              const gridCells = row.cells.filter(c => c.x >= firstDayX);
+              for (const gc of gridCells) {
+                const tokens = normalizeHomoglyphsAndAccents(gc.str).split(/\s+/).filter(Boolean);
+                const mappedCols = mapCellToDayColumns(gc, tokens.length, uniqueDayCols);
+                tokens.forEach((tok, idx) => {
+                  const col = mappedCols[idx];
+                  if (!col) return;
+                  if (tok === "TB") parsedPph[col.day] = "BRAVO";
+                  else if (tok === "TD") parsedPph[col.day] = "DELTA";
+                  else if (tok === "TE") parsedPph[col.day] = "ECHO";
+                  else if (tok === "GB") parsedPph[col.day] = "GEPMOR BRAVO";
+                });
+              }
+              continue;
+            }
+
+            if (teamClass.type !== "APP") continue;
+
+            const nameCells = row.cells.filter(c => c.x < firstDayX);
+            const gridCells = row.cells.filter(c => c.x >= firstDayX);
+            if (nameCells.length === 0 || gridCells.length === 0) continue;
+
+            const rawMilitar = nameCells.map(c => c.str).join(" ").replace(/\s+/g, " ").trim();
+            const normMilitar = normalizeHomoglyphsAndAccents(rawMilitar);
+
+            if (!/^(?:1[º°]?\s*|2[º°]?\s*|3[º°]?\s*)?(?:CEL|TEN|CAP|SUB\s*TEN|ST|SGT|CB|SD)\b/.test(normMilitar)) {
+              continue;
+            }
+
+            const militarClean = rawMilitar
+              .replace(/С\./g, "C.")
+              .replace(/\s+/g, " ")
+              .trim()
+              .toUpperCase();
+
+            const dias = {};
+            const notas = {};
+            const validCodeRegex = /^(?:FE|TPB|DI|[16789FS])\*?$/;
+
+            for (const gc of gridCells) {
+              const normCell = normalizeHomoglyphsAndAccents(gc.str);
+              const tokens = normCell.split(/\s+/).filter(Boolean);
+              if (tokens.length === 0) continue;
+
+              if (tokens.every(t => validCodeRegex.test(t))) {
+                const mappedCols = mapCellToDayColumns(gc, tokens.length, uniqueDayCols);
+                tokens.forEach((tok, idx) => {
+                  const col = mappedCols[idx];
+                  if (col) dias[col.day] = tok;
+                });
+              } else {
+                const transferLabel = gc.str.replace(/\s+/g, " ").trim().toUpperCase();
+                if (transferLabel.length >= 3 && !/^DIA/.test(transferLabel)) {
+                  const spanCols = getColumnsInHorizontalSpan(gc, uniqueDayCols);
+                  spanCols.forEach(col => { notas[col.day] = transferLabel; });
+                }
+              }
+            }
+
+            const remKey = Object.keys(remanejamentosMap).find(k =>
+              normMilitar.startsWith(k) || k.startsWith(normMilitar)
+            );
+            const remanejamentos = remKey ? remanejamentosMap[remKey] : undefined;
+
+            if (Object.keys(dias).length > 0 || Object.keys(notas).length > 0) {
+              const entry = { militar: militarClean, dias };
+              if (Object.keys(notas).length > 0) entry.notas = notas;
+              if (remanejamentos) entry.remanejamentos = remanejamentos;
+              parsedByTeam[teamClass.team].push(entry);
+            }
+          }
+        }
+      }
+
+      const totalMilitares = Object.values(parsedByTeam).reduce((acc, arr) => acc + arr.length, 0);
+      return {
+        parsedByTeam,
+        parsedPph,
+        totalMilitares,
+        monthYear: `${docMeta.month}/${docMeta.year}`,
+        monthKey: `${docMeta.year}-${docMeta.month}`,
+        detectedMonthYear: `${detectedMeta.month}/${detectedMeta.year}`,
+        isOverridden: Boolean(overrideMeta && `${overrideMeta.month}/${overrideMeta.year}` !== `${detectedMeta.month}/${detectedMeta.year}`)
+      };
+    }
+
+    function mapCellToDayColumns(cell, tokenCount, dayColumns) {
+      if (tokenCount <= 1) {
+        const center = cell.x + (cell.w || 10) / 2;
+        let best = null;
+        let bestDist = Infinity;
+        for (const col of dayColumns) {
+          const d = Math.abs(col.centerX - center);
+          if (d < bestDist) {
+            bestDist = d;
+            best = col;
+          }
+        }
+        return best && bestDist <= 22 ? [best] : [];
+      }
+
+      const totalW = Math.max(cell.w || 18, tokenCount * 10);
+      const step = totalW / tokenCount;
+      const result = [];
+      for (let i = 0; i < tokenCount; i++) {
+        const subCenter = cell.x + step * (i + 0.5);
+        let best = null;
+        let bestDist = Infinity;
+        for (const col of dayColumns) {
+          const d = Math.abs(col.centerX - subCenter);
+          if (d < bestDist) {
+            bestDist = d;
+            best = col;
+          }
+        }
+        result.push(best && bestDist <= 22 ? best : null);
+      }
+      return result;
+    }
+
+    function getColumnsInHorizontalSpan(cell, dayColumns) {
+      const startX = cell.x - 6;
+      const endX = cell.x + (cell.w || 14) + 6;
+      const inside = dayColumns.filter(col => col.centerX >= startX && col.centerX <= endX);
+      if (inside.length > 0) return inside;
+      return mapCellToDayColumns(cell, 1, dayColumns);
+    }
+
+    function isOperacoesTableHeader(line) {
+      const upper = normalizeHomoglyphsAndAccents(line);
+      if (!upper) return true;
+      if (isDocumentHeaderLine(line)) return true;
+
+      let headerTokens = 0;
+      if (/\bDATA\b/.test(upper)) headerTokens++;
+      if (/\bHORA\b/.test(upper)) headerTokens++;
+      if (/\bRECURSO\b/.test(upper)) headerTokens++;
+      if (/\bLOCAL\b/.test(upper)) headerTokens++;
+      if (/\bENDERECO\s*COMPLETO\b/.test(upper)) headerTokens++;
+      if (/\bINICIO\b/.test(upper)) headerTokens++;
+      if (/\bTERMINO\b/.test(upper)) headerTokens++;
+      if (/\bRESPONSAVEL\b/.test(upper)) headerTokens++;
+      if (/\bNATUREZA\b/.test(upper)) headerTokens++;
+      if (/\bEMPENHO\b/.test(upper)) headerTokens++;
+
+      if (headerTokens >= 2) return true;
+      if (/^(?:HORA|RECURSO|LOCAL|INICIO|TERMINO|RESPONSAVEL|DATA|NATUREZA|ENDERECO\s*COMPLETO)$/.test(upper)) return true;
+      return false;
+    }
+
+    function isStandaloneWeekday(str) {
+      const upper = normalizeHomoglyphsAndAccents(str).replace(/[-–|/]/g, " ").trim();
+      return /^(?:SEGUNDA|TERCA|QUARTA|QUINTA|SEXTA|SABADO|DOMINGO)(?:\s+FEIRA)?$|^(?:SEG|TER|QUA|QUI|SEX|SAB|DOM)$/.test(upper);
+    }
+
+    function extractAllTimesFromText(str) {
+      const matches = str.match(/\b\d{1,2}[:H]\d{2}\b/gi) || [];
+      return matches.map(t => t.replace(/H/i, ":").trim());
+    }
+
+    function buildOperationFromCells(cells, dates, fallbackTeams, docMeta, colRespMinX = null) {
+      let natureza = "";
+      const times = [];
+      const apoioParts = [];
+      const localParts = [];
+      const respParts = [];
+
+      for (const cellObj of cells) {
+        const cellText = typeof cellObj === "string" ? cellObj : cellObj.str;
+        const cellX = typeof cellObj === "string" ? null : cellObj.x;
+        const trimmed = cellText.replace(/\s+/g, " ").trim();
+        if (!trimmed) continue;
+
+        const upper = normalizeHomoglyphsAndAccents(trimmed);
+
+        if (isOperacoesTableHeader(trimmed) || isStandaloneWeekday(trimmed)) continue;
+
+        const withoutDates = trimmed
+          .replace(/\b(?:\d{1,2}\s*(?:,|E)\s*)*\d{1,2}\/\d{1,2}(?:\/(?:20\d{2}|\d{2}))?\b/gi, "")
+          .replace(/^[-–|•\s]+|[-–|•\s]+$/g, "")
+          .trim();
+        if (!withoutDates) continue;
+
+        const cellTimes = extractAllTimesFromText(withoutDates);
+        if (cellTimes.length > 0) {
+          cellTimes.forEach(t => { if (!times.includes(t)) times.push(t); });
+          const withoutTimes = withoutDates
+            .replace(/\b\d{1,2}[:H]\d{2}\s*(?:ÀS|AS|A|-|–)?\s*(?:\d{1,2}[:H]\d{2})?\b/gi, "")
+            .replace(/^[-–|•\s]+|[-–|•\s]+$/g, "")
+            .trim();
+          if (!withoutTimes) continue;
+        }
+
+        const natCodeMatch = withoutDates.match(/(Y\d{4,5}\s*[-–]?\s*[^|]+)/i);
+        if (natCodeMatch) {
+          natureza = natCodeMatch[1].replace(/\b\d{1,2}[:H]\d{2}.*$/i, "").trim().toUpperCase();
+          continue;
+        }
+        if (!natureza && /^(?:BATIDA\s+POLICIAL|INCURS[ÃA]O\s+EM\s+ZQC|OP\.?\s*[ÁA]REA\s+DE\s+RISCO|OPERA[ÇC][ÃA]O\b|BLITZ\b|CERCO\b|PATRULHAMENTO\b|FISCALIZA[ÇC][ÃA]O\b)/i.test(withoutDates)) {
+          natureza = withoutDates.toUpperCase();
+          continue;
+        }
+
+        if (hasAnyUnitReference(withoutDates) && withoutDates.length <= 55 && !/\b(?:RUA|AV\.|AVENIDA|BAIRRO|BECO|PRACA|PRAÇA|RODOVIA|COLONIA|COLÔNIA|FAZENDINHA|PIRES|DOMINGOS|CASAL|INDUSTRIAL|SOLAR|PALMEIRAS)\b/.test(upper)) {
+          apoioParts.push(withoutDates.toUpperCase());
+          continue;
+        }
+
+        if (colRespMinX !== null && cellX !== null && cellX >= colRespMinX) {
+          respParts.push(withoutDates);
+          continue;
+        }
+
+        localParts.push(withoutDates);
+      }
+
+      const apoioStr = apoioParts.join(" / ");
+      const detectedTeams = detectTeamsInText(apoioStr);
+      const targetTeams = detectedTeams.length > 0 ? detectedTeams : fallbackTeams;
+
+      if (!targetTeams || targetTeams.length === 0) return [];
+      if (!natureza && localParts.length === 0 && times.length === 0) return [];
+
+      let horario = "Conforme Carta";
+      if (times.length >= 2) horario = `${times[0]} às ${times[1]}`;
+      else if (times.length === 1) horario = times[0];
+
+      const finalNatureza = natureza || "OPERAÇÃO PROGRAMADA";
+      const finalLocal = localParts.join(" - ") || "Conforme Carta de Operações";
+      const finalApoio = apoioStr || targetTeams.join(" / ");
+      const finalResp = respParts.join(" ").trim();
+
+      const built = [];
+      for (const dateISO of dates) {
+        for (const team of targetTeams) {
+          built.push({
+            data: dateISO,
+            equipe: team,
+            natureza: finalNatureza,
+            local: finalLocal,
+            horario,
+            apoio: finalApoio,
+            responsavel: finalResp
+          });
+        }
+      }
+      return built;
+    }
+
+    function parseOperacoesStructured(pages, lines, fullText) {
+      const docMeta = inferDocumentMonthYear(fullText);
+      const results = [];
+      const seen = new Set();
+      let activeSectionTeams = [];
+
+      if (pages && pages.length > 0) {
+        for (const items of pages) {
+          if (!items || items.length === 0) continue;
+
+          const respHeader = items.find(it => /^RESPONS[ÁA]VEL$/i.test(normalizeHomoglyphsAndAccents(it.str)));
+          const colRespMinX = respHeader ? respHeader.x - 12 : null;
+
+          const dateItems = [];
+          for (const it of items) {
+            const dList = extractDatesFromLine(it.str, docMeta);
+            if (dList.length > 0 && !isDocumentHeaderLine(it.str)) {
+              dateItems.push({ dates: dList, x: it.x, y: it.y });
+            }
+          }
+
+          let dateAnchors = [];
+          if (dateItems.length > 0) {
+            const minDateX = Math.min(...dateItems.map(d => d.x));
+            dateAnchors = dateItems
+              .filter(d => d.x <= minDateX + 45)
+              .sort((a, b) => b.y - a.y);
+          }
+
+          const pageRows = groupItemsIntoHorizontalLines(items, 5, 14);
+
+          const contentRows = [];
+          for (const r of pageRows) {
+            if (isOperacoesTableHeader(r.text)) continue;
+            if (isTeamSectionHeader(r.text)) {
+              activeSectionTeams = detectTeamsInText(r.text);
+              continue;
+            }
+            contentRows.push({ ...r, sectionTeams: [...activeSectionTeams] });
+          }
+
+          if (dateAnchors.length > 0 && contentRows.length > 0) {
+            const topContentY = contentRows[0].y;
+            const isTopAligned = Math.abs(dateAnchors[0].y - topContentY) <= 14;
+
+            const getDatesForRowY = (rowY) => {
+              if (dateAnchors.length === 1) return dateAnchors[0].dates;
+              if (isTopAligned) {
+                let chosen = dateAnchors[0];
+                for (let i = 0; i < dateAnchors.length; i++) {
+                  if (rowY <= dateAnchors[i].y + 12) chosen = dateAnchors[i];
+                  else break;
+                }
+                return chosen.dates;
+              } else {
+                let best = dateAnchors[0];
+                let bestDist = Math.abs(rowY - best.y);
+                for (let i = 1; i < dateAnchors.length; i++) {
+                  const dist = Math.abs(rowY - dateAnchors[i].y);
+                  if (dist < bestDist) { bestDist = dist; best = dateAnchors[i]; }
+                }
+                return best.dates;
+              }
+            };
+
+            const opRecords = [];
+            for (const row of contentRows) {
+              const rowDates = getDatesForRowY(row.y);
+              const nonDateCells = row.cells.filter(c => {
+                const isDateCell = extractDatesFromLine(c.str, docMeta).length > 0 && c.x <= (dateAnchors[0].x + 45);
+                return !isDateCell && !isStandaloneWeekday(c.str) && !isOperacoesTableHeader(c.str);
+              });
+
+              if (nonDateCells.length === 0) continue;
+
+              const rowTextWithoutDate = nonDateCells.map(c => c.str).join(" ");
+              const hasTime = extractAllTimesFromText(rowTextWithoutDate).length > 0;
+              const hasNature = /Y\d{4,5}\b/i.test(rowTextWithoutDate) ||
+                /\b(?:BATIDA|INCURS[ÃA]O|OP\.?\s*[ÁA]REA|OPERA[ÇC][ÃA]O|BLITZ|CERCO|PATRULHAMENTO)\b/i.test(rowTextWithoutDate);
+              const hasUnit = hasAnyUnitReference(rowTextWithoutDate);
+
+              const isNewOperation = hasTime || hasNature || hasUnit || opRecords.length === 0;
+
+              if (!isNewOperation && opRecords.length > 0) {
+                const prevOp = opRecords[opRecords.length - 1];
+                const sameDate = prevOp.dates.join(",") === rowDates.join(",");
+                if (sameDate && Math.abs(prevOp.lastY - row.y) <= 28) {
+                  prevOp.cells.push(...nonDateCells);
+                  prevOp.lastY = row.y;
+                  continue;
+                }
+              }
+
+              opRecords.push({ dates: rowDates, cells: [...nonDateCells], fallbackTeams: row.sectionTeams, lastY: row.y });
+            }
+
+            for (const rec of opRecords) {
+              const ops = buildOperationFromCells(rec.cells, rec.dates, rec.fallbackTeams, docMeta, colRespMinX);
+              for (const op of ops) {
+                const key = `${op.data}|${op.equipe}|${op.natureza}|${op.horario}|${op.local}`;
+                if (!seen.has(key)) { seen.add(key); results.push(op); }
+              }
+            }
+          }
+        }
+      }
+
+      if (results.length > 0) return results;
+
+      const logicalLines = mergeWrappedLines(lines, docMeta);
+      for (const line of logicalLines) {
+        if (isOperacoesTableHeader(line)) continue;
+        if (isTeamSectionHeader(line)) { activeSectionTeams = detectTeamsInText(line); continue; }
+        const dates = extractDatesFromLine(line, docMeta);
+        if (dates.length === 0) continue;
+
+        const cells = line.split("|").map(c => c.trim()).filter(Boolean);
+        const ops = buildOperationFromCells(cells, dates, activeSectionTeams, docMeta, null);
+        for (const op of ops) {
+          const key = `${op.data}|${op.equipe}|${op.natureza}|${op.horario}|${op.local}`;
+          if (!seen.has(key)) { seen.add(key); results.push(op); }
+        }
+      }
+
+      return results;
+    }
+
+    function isNonNameTableText(str) {
+      const upper = normalizeHomoglyphsAndAccents(str);
+      if (!upper) return true;
+      return (
+        /^(?:EQUIPE|FRACAO|EGRESSOS?(?:\s+A\s+SER(?:EM)?\s+FISCALIZADOS?)?|NOME(?:\s+DO\s+EGRESSO)?|ENDERECO|BAIRRO|MUNICIPIO|CIDADE|DATA(?:\s+PREVISTA|\s+FISCALIZACAO)?|OBSERVACAO|OBS|ORDEM DE SERVICO|FISCALIZACAO|285[Aª]?\s*CIA|PMMG|ALVOS?|SITUACAO|RECOBRIMENTO|RADIO|PATRULHAMENTO|TATICO MOVEL|INFOPEN|SEAP|BENEFICIO)$/.test(upper) ||
+        /^OBS\.?:/.test(upper) ||
+        /^EGRESSOS DE PRIORIDADE/.test(upper) ||
+        /^OS MILITARES DEVERAO/.test(upper) ||
+        /^CASO NAO SEJA POSSIVEL/.test(upper) ||
+        /^LINK PARA ACESSO/.test(upper) ||
+        /^HTTPS?:\/\//.test(upper) ||
+        /^UBA,\s*\d{1,2}\s+DE/.test(upper) ||
+        /^CMT DA 285/.test(upper) ||
+        /1[º°]?\s*TEN\s+PM/.test(upper)
+      );
+    }
+
+    function looksLikeAddressText(str) {
+      const upper = normalizeHomoglyphsAndAccents(str);
+      return /\b(?:RUA|R\.|AV\.|AVENIDA|TRAVESSA|TV\.|PRACA|PCA|RODOVIA|ROD\.|ESTRADA|BECO|ALAMEDA|BAIRRO|CENTRO|COLONIA|ZONA\s+RURAL|N[º°O]?\s*\d+)\b/.test(upper);
+    }
+
+    function parseEgressosTabular(pages, fullText) {
+      const docMeta = inferDocumentMonthYear(fullText);
+
+      let colNameStart = null;
+      let colAddrStart = null;
+      let colDateStart = null;
+
+      for (const items of pages) {
+        const hdrName = items.find(it => /\b(?:EGRESSOS?|NOME|ALVOS?|SENTENCIADOS?|REEDUCANDOS?)\b/.test(normalizeHomoglyphsAndAccents(it.str)));
+        const hdrAddr = items.find(it => /\b(?:ENDERECO|BAIRRO|LOCAL|LOGRADOURO)\b/.test(normalizeHomoglyphsAndAccents(it.str)));
+        const hdrDate = items.find(it => /\bDATA\b/.test(normalizeHomoglyphsAndAccents(it.str)) && it.x > 180);
+
+        if (hdrName && hdrDate && hdrDate.x > hdrName.x + 25) {
+          colNameStart = hdrName.x - 18;
+          colDateStart = hdrDate.x - 18;
+          if (hdrAddr && hdrAddr.x > hdrName.x + 25 && hdrAddr.x < hdrDate.x - 12) {
+            colAddrStart = hdrAddr.x - 14;
+          }
+          break;
+        }
+      }
+
+      if (colNameStart === null || colDateStart === null) {
+        const teamRightXs = [];
+        const dateXs = [];
+        const middleXs = [];
+
+        for (const items of pages) {
+          for (const it of items) {
+            const norm = normalizeHomoglyphsAndAccents(it.str);
+            if (isNonNameTableText(norm)) continue;
+            if (classifyTeam(norm) && norm.length <= 28) teamRightXs.push(it.x + (it.w || 40));
+            else if (/^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?$/.test(norm)) dateXs.push(it.x);
+            else if (/[A-Z]{2,}/.test(norm)) middleXs.push(it.x);
+          }
+        }
+
+        if (teamRightXs.length > 0 && dateXs.length > 0) {
+          teamRightXs.sort((a, b) => a - b);
+          dateXs.sort((a, b) => a - b);
+          const medTeamRight = teamRightXs[Math.floor(teamRightXs.length / 2)];
+          const medDateX = dateXs[Math.floor(dateXs.length / 2)];
+
+          const candidateNameXs = middleXs.filter(x => x > medTeamRight - 5 && x < medDateX - 20).sort((a, b) => a - b);
+          if (medDateX > medTeamRight + 40) {
+            colNameStart = candidateNameXs.length > 0 ? candidateNameXs[0] - 8 : medTeamRight + 6;
+            colDateStart = medDateX - 16;
+          }
+        }
+      }
+
+      if (colNameStart === null || colDateStart === null) return null;
+
+      const allRows = [];
+
+      for (let pIdx = 0; pIdx < pages.length; pIdx++) {
+        const items = pages[pIdx];
+        const colTeamItems = items.filter(it => it.x < colNameStart);
+        const colNameItems = items.filter(it => it.x >= colNameStart && it.x < (colAddrStart !== null ? colAddrStart : colDateStart));
+        const colAddrItems = colAddrStart !== null ? items.filter(it => it.x >= colAddrStart && it.x < colDateStart) : [];
+        const colDateItems = items.filter(it => it.x >= colDateStart);
+
+        const teamLines = groupItemsIntoHorizontalLines(colTeamItems, 4.5, 50);
+        const dateLines = groupItemsIntoHorizontalLines(colDateItems, 4.5, 50);
+        const nameLines = groupItemsIntoHorizontalLines(colNameItems, 4.5, 50)
+          .filter(nl => !isNonNameTableText(nl.text) && !/^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?$/.test(nl.text.trim()));
+        const addrLines = groupItemsIntoHorizontalLines(colAddrItems, 4.5, 50)
+          .filter(al => !isNonNameTableText(al.text));
+
+        const teamAnchors = [];
+        for (const tl of teamLines) {
+          const classified = classifyTeam(tl.text);
+          if (classified) teamAnchors.push({ classified, y: tl.y });
+        }
+
+        const dateAnchors = [];
+        for (const dl of dateLines) {
+          const dates = extractDatesFromLine(dl.text, docMeta);
+          if (dates.length > 0) dateAnchors.push({ dates, y: dl.y });
+        }
+
+        if (teamAnchors.length === 0 || dateAnchors.length === 0) continue;
+
+        teamAnchors.sort((a, b) => b.y - a.y);
+        dateAnchors.sort((a, b) => b.y - a.y);
+
+        const pageRows = [];
+        if (teamAnchors.length === dateAnchors.length) {
+          for (let i = 0; i < teamAnchors.length; i++) {
+            pageRows.push({ classified: teamAnchors[i].classified, dates: dateAnchors[i].dates, yRef: (teamAnchors[i].y + dateAnchors[i].y) / 2, nameParts: [], addrParts: [] });
+          }
+        } else {
+          const anchors = teamAnchors.length >= dateAnchors.length ? teamAnchors : dateAnchors;
+          for (let i = 0; i < anchors.length; i++) {
+            const ta = teamAnchors.length >= dateAnchors.length
+              ? teamAnchors[i]
+              : teamAnchors.reduce((best, cur) => Math.abs(cur.y - anchors[i].y) < Math.abs(best.y - anchors[i].y) ? cur : best, teamAnchors[0]);
+            const da = dateAnchors.length >= teamAnchors.length
+              ? dateAnchors[i]
+              : dateAnchors.reduce((best, cur) => Math.abs(cur.y - anchors[i].y) < Math.abs(best.y - anchors[i].y) ? cur : best, dateAnchors[0]);
+
+            if (ta && da && Math.abs(ta.y - da.y) <= 65) {
+              pageRows.push({ classified: ta.classified, dates: da.dates, yRef: (ta.y + da.y) / 2, nameParts: [], addrParts: [] });
+            }
+          }
+        }
+
+        if (pageRows.length === 0) continue;
+
+        const assignLineToNearestRow = (lineObj, targetField) => {
+          if (pIdx > 0 && allRows.length > 0 && lineObj.y > pageRows[0].yRef + 22 && lineObj.y < pageRows[0].yRef + 65) {
+            allRows[allRows.length - 1][targetField].push(lineObj.text);
+            return;
+          }
+          let bestRow = null;
+          let bestScore = Infinity;
+          for (const row of pageRows) {
+            const dy = row.yRef - lineObj.y;
+            if (Math.abs(dy) > 65) continue;
+            const weightedDist = dy >= 0 ? dy * 0.75 : Math.abs(dy) * 1.2;
+            if (weightedDist < bestScore) { bestScore = weightedDist; bestRow = row; }
+          }
+          if (bestRow) bestRow[targetField].push(lineObj.text);
+        };
+
+        for (const nl of nameLines) assignLineToNearestRow(nl, "nameParts");
+        for (const al of addrLines) assignLineToNearestRow(al, "addrParts");
+
+        allRows.push(...pageRows);
+      }
+
+      if (allRows.length === 0) return null;
+
+      const results = [];
+      const seen = new Set();
+      let ignoredOtherUnitsCount = 0;
+
+      for (const row of allRows) {
+        const fullName = row.nameParts.join(" ").replace(/\s+/g, " ").replace(/^[-–|•]+\s*/, "").trim();
+        if (!fullName) continue;
+        if (row.classified.type !== "APP") { ignoredOtherUnitsCount++; continue; }
+
+        const fullAddr = row.addrParts.join(" - ").replace(/\s+/g, " ").trim() || "Ubá/MG";
+        for (const dateISO of row.dates) {
+          const item = { data: dateISO, equipe: row.classified.team, nome: fullName, endereco: fullAddr };
+          const key = `${item.data}|${item.equipe}|${item.nome}`;
+          if (!seen.has(key)) { seen.add(key); results.push(item); }
+        }
+      }
+
+      return { items: results, ignoredOtherUnitsCount };
+    }
+
+    function parseEgressosText(pages, lines, fullText) {
+      const tabular = parseEgressosTabular(pages, fullText);
+      if (tabular && tabular.items.length > 0) return tabular;
+
+      const docMeta = inferDocumentMonthYear(fullText);
+      const docDates = extractDatesFromLine(fullText, docMeta);
+      const defaultDate = docDates[0] || (document.getElementById("datePicker").value || getTodayISO());
+
+      const logicalLines = mergeWrappedLines(lines, docMeta);
+      const results = [];
+      const seen = new Set();
+      let currentSectionClassified = null;
+      let ignoredOtherUnitsCount = 0;
+
+      for (const line of logicalLines) {
+        if (isDocumentHeaderLine(line)) continue;
+
+        const cleanHeader = line.replace(/\|/g, " ").replace(/\s+/g, " ").trim();
+        if (!/\b\d{1,2}\/\d{1,2}\b/.test(cleanHeader) && cleanHeader.length <= 45) {
+          const secClass = classifyTeam(cleanHeader);
+          if (secClass) { currentSectionClassified = secClass; continue; }
+        }
+
+        const lineDates = extractDatesFromLine(line, docMeta);
+        const dates = lineDates.length > 0 ? lineDates : (currentSectionClassified ? [defaultDate] : []);
+        if (dates.length === 0) continue;
+
+        const cells = line.split("|").map(c => c.trim()).filter(Boolean);
+        let rowClassified = null;
+        for (const cell of cells) {
+          const c = classifyTeam(cell);
+          if (c) { rowClassified = c; break; }
+        }
+        if (!rowClassified) rowClassified = currentSectionClassified;
+        if (!rowClassified) continue;
+
+        if (rowClassified.type !== "APP") { ignoredOtherUnitsCount++; continue; }
+
+        let nome = "";
+        let endereco = "";
+
+        for (const cell of cells) {
+          if (isNonNameTableText(cell)) continue;
+          const cleanedCell = cell
+            .replace(/\b(?:TM\s+|TATICO\s+|EQUIPE\s+|GUARNICAO\s+|GU\s+|PATRULHA\s+)?(?:GEPMOR(?:\s*[-/]?\s*BRAVO)?|ECHO|BRAVO|DELTA)\b/gi, "")
+            .replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g, "")
+            .replace(/^[-–|•:\s]+|[-–|•:\s]+$/g, "")
+            .trim();
+
+          if (!cleanedCell || isNonNameTableText(cleanedCell)) continue;
+
+          const normClean = normalizeHomoglyphsAndAccents(cleanedCell).replace(/[^A-Z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+          if (looksLikeAddressText(cleanedCell)) {
+            endereco = endereco ? `${endereco} - ${cleanedCell}` : cleanedCell;
+          } else if (/[A-Z]{2,}\s+[A-Z]{2,}/.test(normClean) || (normClean.length >= 5 && /[A-Z]{3,}/.test(normClean) && !/^\d+$/.test(normClean))) {
+            nome = nome ? `${nome} ${cleanedCell}` : cleanedCell;
+          }
+        }
+
+        if (!nome) continue;
+
+        for (const dateISO of dates) {
+          const item = { data: dateISO, equipe: rowClassified.team, nome: nome.replace(/\s+/g, " ").trim(), endereco: endereco || "Ubá/MG" };
+          const key = `${item.data}|${item.equipe}|${item.nome}`;
+          if (!seen.has(key)) { seen.add(key); results.push(item); }
+        }
+      }
+
+      return { items: results, ignoredOtherUnitsCount };
+    }
+
+    function mergeOperacoes(existingList, newList) {
+      const current = existingList || [];
+      const newMonths = new Set(newList.map(item => item.data.slice(0, 7)));
+      const replacedKeys = new Set(newList.map(item => `${item.data}|${item.equipe}`));
+
+      const keptOtherMonths = current.filter(item => !newMonths.has(item.data.slice(0, 7)));
+      const keptSameMonthOtherDates = current.filter(
+        item => newMonths.has(item.data.slice(0, 7)) && !replacedKeys.has(`${item.data}|${item.equipe}`)
+      );
+
+      const merged = dedupeOps([...keptOtherMonths, ...keptSameMonthOtherDates, ...newList]);
+      return {
+        merged,
+        replacedDatesCount: new Set(newList.map(item => item.data)).size,
+        totalNewOps: newList.length
+      };
+    }
+
+    function mergeEgressos(existingList, newList) {
+      const current = existingList || [];
+      const replacedMonths = new Set(newList.map(item => item.data.slice(0, 7)));
+      const keptFromPrevious = current.filter(item => !replacedMonths.has(item.data.slice(0, 7)));
+      return dedupeEgressos([...keptFromPrevious, ...newList]);
+    }
+
+    function renderTeamBreakdownHtml(items) {
+      return `
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          ${TEAMS_LIST.map(team => {
+            const count = items.filter(i => i.equipe === team).length;
+            const style = count > 0
+              ? "bg-slate-800 text-white border border-slate-600"
+              : "bg-slate-900 text-slate-500 border border-slate-800";
+            return `<span class="text-[10px] px-2 py-0.5 rounded font-bold ${style}">${team}: ${count}</span>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function summarizeSoldierDays(soldier) {
+      const activeDays = Object.keys(soldier.dias || {}).map(Number).sort((a, b) => a - b);
+      if (activeDays.length === 0) return soldier.militar;
+      const minD = String(activeDays[0]).padStart(2, "0");
+      const maxD = String(activeDays[activeDays.length - 1]).padStart(2, "0");
+      const hasTransfer = soldier.notas && Object.keys(soldier.notas).length > 0;
+      return hasTransfer ? `${soldier.militar} (dias ${minD} a ${maxD})` : soldier.militar;
+    }
+
+    function toggleRawDiagnostic(tipo) {
+      const el = document.getElementById(`raw-diag-${tipo}`);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    function renderPreviewCard(tipo) {
+      const previewEl = document.getElementById(`preview-${tipo}`);
+      const pending = pendingImports[tipo];
+      if (!previewEl) return;
+
+      if (!pending) {
+        previewEl.classList.add("hidden");
+        previewEl.innerHTML = "";
+        return;
+      }
+
+      const btnColors = {
+        escala: "bg-sky-500 hover:bg-sky-400 text-slate-950",
+        operacoes: "bg-amber-500 hover:bg-amber-400 text-slate-950",
+        egressos: "bg-emerald-500 hover:bg-emerald-400 text-slate-950"
+      };
+
+      let summaryHtml = "";
+      let canApply = false;
+
+      if (tipo === "operacoes") {
+        const count = pending.items.length;
+        const uniqueDates = Array.from(new Set(pending.items.map(i => i.data))).sort();
+        canApply = count > 0;
+        const sampleOpsHtml = pending.items.slice(0, 4).map(op =>
+          `<div class="text-[10px] text-slate-300 flex justify-between gap-2 bg-slate-950/60 px-2 py-1 rounded">
+             <span class="truncate"><strong class="text-amber-400">${escapeHtml(op.equipe)}:</strong> ${escapeHtml(op.natureza)} — ${escapeHtml(op.local)}</span>
+             <span class="text-slate-400 whitespace-nowrap">${formatDateBR(op.data)} (${escapeHtml(op.horario)})</span>
+           </div>`
+        ).join("");
+
+        summaryHtml = count > 0
+          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-amber-300">${count} operação(ões)</span> em <span class="text-amber-300">${uniqueDates.length} data(s)</span>.</p>
+             ${renderTeamBreakdownHtml(pending.items)}
+             <div class="space-y-1 pt-1.5">${sampleOpsHtml}</div>`
+          : `<p class="text-xs font-semibold text-amber-300">Nenhuma operação com data e equipe foi reconhecida automaticamente neste PDF.</p>
+             <p class="text-[11px] text-slate-400">Caracteres lidos: ${pending.rawText.length}.</p>`;
+      } else if (tipo === "egressos") {
+        const count = pending.items.length;
+        canApply = count > 0;
+        const sampleRows = pending.items.slice(0, 4).map(it =>
+          `<div class="text-[10px] text-slate-300 flex justify-between gap-2 bg-slate-950/60 px-2 py-1 rounded">
+             <span class="truncate"><strong class="text-emerald-400">${escapeHtml(it.equipe)}:</strong> ${escapeHtml(it.nome)}</span>
+             <span class="text-slate-400 whitespace-nowrap">${formatDateBR(it.data)}</span>
+           </div>`
+        ).join("");
+        const ignoredNote = pending.ignoredOtherUnitsCount > 0
+          ? `<p class="text-[10px] text-slate-400 pt-0.5">(${pending.ignoredOtherUnitsCount} registros de outras equipes da Cia como TM ALFA, TM CHARLIE, ROCCA e GEPMOR ALFA foram filtrados.)</p>`
+          : "";
+
+        summaryHtml = count > 0
+          ? `<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-emerald-300">${count} registro(s)</span> de egresso das equipes do painel.</p>
+             ${renderTeamBreakdownHtml(pending.items)}
+             <div class="space-y-1 pt-1.5">${sampleRows}</div>
+             ${ignoredNote}`
+          : `<p class="text-xs font-semibold text-emerald-300">Nenhum registro de egresso foi reconhecido automaticamente neste PDF.</p>
+             <p class="text-[11px] text-slate-400">Se o arquivo for uma foto/imagem escaneada (0 caracteres), ele não possui texto selecionável.</p>`;
+      } else if (tipo === "escala") {
+        const count = pending.totalMilitares;
+        canApply = count > 0;
+        const teamDetailsHtml = TEAMS_LIST.map(team => {
+          const list = pending.parsedByTeam[team] || [];
+          const namesStr = list.map(summarizeSoldierDays).join(", ");
+          return list.length > 0
+            ? `<div class="text-[10px] text-slate-300 bg-slate-950/60 px-2 py-1 rounded"><strong class="text-sky-400">${team}:</strong> ${escapeHtml(namesStr)}</div>`
+            : "";
+        }).join("");
+
+        const overrideAlert = pending.isOverridden
+          ? `<p class="text-[11px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded px-2 py-1">Aviso: PDF indica ${escapeHtml(pending.detectedMonthYear)}, mas será salvo em <strong>${escapeHtml(pending.monthYear)}</strong> (seleção manual).</p>`
+          : "";
+        summaryHtml = count > 0
+          ? `${overrideAlert}<p class="text-xs font-bold text-white">Pronto para aplicar: <span class="text-sky-300">${count} militar(es)</span> com escala diária mapeada (${escapeHtml(pending.monthYear)}).</p>
+             <div class="flex flex-wrap gap-1.5 pt-1">
+               ${TEAMS_LIST.map(team => {
+                 const c = (pending.parsedByTeam[team] || []).length;
+                 return `<span class="text-[10px] px-2 py-0.5 rounded font-bold ${c > 0 ? "bg-slate-800 text-white border border-slate-600" : "bg-slate-900 text-slate-500 border border-slate-800"}">${team}: ${c}</span>`;
+               }).join("")}
+             </div>
+             <div class="space-y-1 pt-1.5">${teamDetailsHtml}</div>`
+          : `<p class="text-xs font-semibold text-sky-300">PDF lido (${pending.rawText.length} caracteres), mas nenhuma linha de militar + códigos diários foi reconhecida no formato padrão.</p>
+             <p class="text-[11px] text-slate-400">Você ainda pode concluir para registrar o status do arquivo ou cancelar para escolher outro PDF.</p>`;
+      }
+
+      previewEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-slate-200 truncate">Arquivo: ${escapeHtml(pending.fileName)}</span>
+          <button type="button" onclick="toggleRawDiagnostic('${tipo}')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold">
+            Ver texto lido (${pending.rawText.length})
+          </button>
+        </div>
+        <pre id="raw-diag-${tipo}" class="hidden max-h-36 overflow-auto p-2 rounded bg-slate-950 text-[10px] text-slate-300 whitespace-pre-wrap border border-slate-800">${escapeHtml(pending.rawText || "(Nenhum texto selecionável encontrado no PDF)")}</pre>
+        <div class="space-y-1">${summaryHtml}</div>
+        <div class="pt-1 flex flex-wrap items-center gap-2">
+          <button type="button" onclick="confirmPdfImport('${tipo}')"
+            class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition ${canApply || tipo === "escala" ? btnColors[tipo] : "bg-slate-700 text-slate-400 cursor-not-allowed"}"
+            ${!canApply && tipo !== "escala" ? "disabled" : ""}>
+            ✓ Concluir e Aplicar nas Datas
+          </button>
+          <button type="button" onclick="cancelPdfImport('${tipo}')"
+            class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+            Cancelar / Limpar
+          </button>
+        </div>
+      `;
+      previewEl.classList.remove("hidden");
+    }
+
+    async function handlePdfUpload(event, tipo) {
+      const file = event.target.files && event.target.files[0];
+      const statusEl = document.getElementById(`status-${tipo}`);
+      if (!file) return;
+
+      statusEl.textContent = `Lendo "${file.name}"...`;
+
+      try {
+        const { pages, lines, fullText } = await extractPdfStructured(file);
+        if (tipo === "operacoes") {
+          const items = parseOperacoesStructured(pages, lines, fullText);
+          pendingImports.operacoes = { fileName: file.name, items, rawText: fullText };
+        } else if (tipo === "egressos") {
+          const parsedEgressos = parseEgressosText(pages, lines, fullText);
+          pendingImports.egressos = {
+            fileName: file.name,
+            items: parsedEgressos.items,
+            ignoredOtherUnitsCount: parsedEgressos.ignoredOtherUnitsCount,
+            rawText: fullText
+          };
+        } else if (tipo === "escala") {
+          const parsed = parseEscalaStructured(pages, lines, fullText);
+          pendingImports.escala = {
+            fileName: file.name,
+            parsedByTeam: parsed.parsedByTeam,
+            parsedPph: parsed.parsedPph,
+            totalMilitares: parsed.totalMilitares,
+            monthYear: parsed.monthYear,
+            monthKey: parsed.monthKey,
+            detectedMonthYear: parsed.detectedMonthYear,
+            isOverridden: parsed.isOverridden,
+            rawText: fullText
+          };
+        }
+
+        statusEl.textContent = `Arquivo "${file.name}" carregado. Confira a prévia por equipe e clique em "Concluir e Aplicar nas Datas".`;
+        renderPreviewCard(tipo);
+      } catch (err) {
+        pendingImports[tipo] = null;
+        renderPreviewCard(tipo);
+        statusEl.textContent = "Erro ao ler o PDF: " + (err && err.message ? err.message : "arquivo inválido.");
+        showGlobalFeedback("Não foi possível ler o PDF selecionado. Verifique se o arquivo possui texto selecionável ou não tem senha.", true);
+      }
+    }
+
+    function confirmPdfImport(tipo) {
+      const pending = pendingImports[tipo];
+      const statusEl = document.getElementById(`status-${tipo}`);
+      const inputEl = document.getElementById(`input-${tipo}`);
+      if (!pending) return;
+
+      const nowTs = Date.now();
+      const nowLabel = `Atualizado via "${pending.fileName}" em ${new Date().toLocaleDateString("pt-BR")}.`;
+
+      if (tipo === "operacoes") {
+        if (!pending.items || pending.items.length === 0) return;
+        const { merged, replacedDatesCount, totalNewOps } = mergeOperacoes(appData.operacoes, pending.items);
+        appData.operacoes = merged;
+        const months = Array.from(new Set(pending.items.map(i => i.data.slice(0, 7))));
+        appData.meta.operacoes = { updatedAt: nowTs, fileName: pending.fileName, months };
+        const teamsUpdated = Array.from(new Set(pending.items.map(i => i.equipe))).join(", ");
+        appData.operacoesStatus = `${nowLabel} (${totalNewOps} op. aplicadas para ${teamsUpdated})`;
+        statusEl.textContent = appData.operacoesStatus;
+        showGlobalFeedback(`Concluído! ${totalNewOps} operação(ões) aplicadas em ${replacedDatesCount} data(s) para: ${teamsUpdated}.`);
+      } else if (tipo === "egressos") {
+        if (!pending.items || pending.items.length === 0) return;
+        appData.egressos = mergeEgressos(appData.egressos, pending.items);
+        const months = Array.from(new Set(pending.items.map(i => i.data.slice(0, 7))));
+        appData.meta.egressos = { updatedAt: nowTs, fileName: pending.fileName, months };
+        const teamsUpdated = Array.from(new Set(pending.items.map(i => i.equipe))).join(", ");
+        appData.egressosStatus = `${nowLabel} (${pending.items.length} alvos aplicados para ${teamsUpdated})`;
+        statusEl.textContent = appData.egressosStatus;
+        showGlobalFeedback(`Concluído! ${pending.items.length} registro(s) de egresso aplicados para: ${teamsUpdated}.`);
+      } else if (tipo === "escala") {
+        if (pending.totalMilitares > 0) {
+          const targetKey = pending.monthKey || "2026-12";
+          appData.escalaByMonth = appData.escalaByMonth || {};
+          appData.pphByMonth = appData.pphByMonth || {};
+          appData.escalaByMonth[targetKey] = appData.escalaByMonth[targetKey] || {};
+          Object.keys(pending.parsedByTeam).forEach(team => {
+            if (pending.parsedByTeam[team].length > 0) {
+              appData.escalaByMonth[targetKey][team] = pending.parsedByTeam[team];
+              if (targetKey === "2026-12") appData.escala[team] = pending.parsedByTeam[team];
+            }
+          });
+          if (pending.parsedPph && Object.keys(pending.parsedPph).length > 0) {
+            appData.pphByMonth[targetKey] = pending.parsedPph;
+            if (targetKey === "2026-12") appData.pph = pending.parsedPph;
+          }
+          const prevMonths = (appData.meta.escala && appData.meta.escala.months) || [];
+          appData.meta.escala = {
+            updatedAt: nowTs,
+            fileName: pending.fileName,
+            months: Array.from(new Set([...prevMonths, targetKey]))
+          };
+          appData.escalaStatus = `${nowLabel} (${pending.totalMilitares} militares salvos em ${pending.monthYear})`;
+          showGlobalFeedback(`Concluído! Escala de ${pending.monthYear} salva com ${pending.totalMilitares} militar(es) sem apagar os outros meses.`);
+        } else {
+          appData.meta.escala = { updatedAt: nowTs, fileName: pending.fileName, months: [] };
+          appData.escalaStatus = nowLabel;
+          showGlobalFeedback(`Arquivo "${pending.fileName}" registrado como última escala enviada.`);
+        }
+        statusEl.textContent = appData.escalaStatus;
+      }
+
+      pendingImports[tipo] = null;
+      if (inputEl) inputEl.value = "";
+      renderPreviewCard(tipo);
+      saveData();
+      renderAll();
+    }
+
+    function cancelPdfImport(tipo) {
+      const inputEl = document.getElementById(`input-${tipo}`);
+      const statusEl = document.getElementById(`status-${tipo}`);
+      pendingImports[tipo] = null;
+      if (inputEl) inputEl.value = "";
+      renderPreviewCard(tipo);
+
+      const fallbackMap = {
+        escala: appData.escalaStatus || DEFAULT_DATA.escalaStatus,
+        operacoes: appData.operacoesStatus || DEFAULT_DATA.operacoesStatus,
+        egressos: appData.egressosStatus || DEFAULT_DATA.egressosStatus
+      };
+      if (statusEl) statusEl.textContent = "Base atual: " + fallbackMap[tipo];
+    }
+
+    function resetDefaultData() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem("cia285_painel_dados_v12");
+      localStorage.removeItem("cia285_painel_dados_v11");
+      localStorage.removeItem("cia285_painel_dados_v10");
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      ["escala", "operacoes", "egressos"].forEach(t => {
+        pendingImports[t] = null;
+        const inp = document.getElementById(`input-${t}`);
+        if (inp) inp.value = "";
+        renderPreviewCard(t);
+      });
+      const fb = document.getElementById("globalFeedback");
+      if (fb) fb.classList.add("hidden");
+      document.getElementById("status-escala").textContent = "Base atual: " + appData.escalaStatus;
+      document.getElementById("status-operacoes").textContent = "Base atual: " + appData.operacoesStatus;
+      document.getElementById("status-egressos").textContent = "Base atual: " + appData.egressosStatus;
+      selectTab("ECHO");
+    }
+
+    document.getElementById("datePicker").value = getTodayISO();
+    document.getElementById("status-escala").textContent = "Base atual: " + (appData.escalaStatus || DEFAULT_DATA.escalaStatus);
+    document.getElementById("status-operacoes").textContent = "Base atual: " + (appData.operacoesStatus || DEFAULT_DATA.operacoesStatus);
+    document.getElementById("status-egressos").textContent = "Base atual: " + (appData.egressosStatus || DEFAULT_DATA.egressosStatus);
     renderAll();
-    logMsg("Painel inicializado. Selecione o PDF e confirme o mês/ano.");
+    syncExternalSources();
+    window.addEventListener("hashchange", syncExternalSources);
   </script>
 </body>
 </html>
