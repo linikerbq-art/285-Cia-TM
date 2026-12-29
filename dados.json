@@ -2,7 +2,7 @@
   "egressosLink": "https://lookerstudio.google.com/u/0/reporting/14aa6b86-a831-4533-9371-16f828fa64f1/page/XJ8dC",
   "escalaStatus": "Atualizado via \"01 - ESCALA DE JANEIRO.xlsx - ESCALA (1).pdf\" em 26/12/2026. (10 militares salvos em 01/2027)",
   "operacoesStatus": "Atualizado via \"Carta de Operações - 285 Cia Tático Móvel (01 a 10 Jan 2027).pdf\" em 29/12/2026. (22 op. aplicadas para GEPMOR BRAVO, BRAVO, ECHO, DELTA)",
-  "egressosStatus": "Atualizado via \"Ordem de Serviço 01-27 VISITA DE EGRESSO JANEIRO.docx.pdf\" em 29/12/2026. (60 alvos aplicados para GEPMOR BRAVO, BRAVO, DELTA, ECHO)",
+  "egressosStatus": "Atualizado via \"Ordem de Serviço 01-2027 - Fiscalização de Egresso.pdf\" em 29/12/2026. (60 alvos aplicados para GEPMOR BRAVO, BRAVO, DELTA, ECHO)",
   "meta": {
     "escala": {
       "updatedAt": 1798312821573,
@@ -25,8 +25,8 @@
       ]
     },
     "egressos": {
-      "updatedAt": 1798545137816,
-      "fileName": "Ordem de Serviço 01-27 VISITA DE EGRESSO JANEIRO.docx.pdf",
+      "updatedAt": 1798546285002,
+      "fileName": "Ordem de Serviço 01-2027 - Fiscalização de Egresso.pdf",
       "months": [
         "2026-12",
         "2027-01"
@@ -2448,7 +2448,7 @@
     {
       "data": "2027-01-02",
       "equipe": "BRAVO",
-      "nome": "TÁTICO FREDERICO CÂNDIDO DE ARAÚJO",
+      "nome": "FREDERICO CÂNDIDO DE ARAÚJO",
       "endereco": "Ubá/MG"
     },
     {
@@ -2472,7 +2472,7 @@
     {
       "data": "2027-01-04",
       "equipe": "BRAVO",
-      "nome": "TÁTICO REINALDO LUIZ ROSA JÚNIOR",
+      "nome": "REINALDO LUIZ ROSA JÚNIOR",
       "endereco": "Ubá/MG"
     },
     {
@@ -2496,13 +2496,13 @@
     {
       "data": "2027-01-06",
       "equipe": "BRAVO",
-      "nome": "TÁTICO MATHEUS COSTA PIEROPAN*** CARLOS HENRIQUE DE ASSIS",
+      "nome": "MATHEUS COSTA PIEROPAN***",
       "endereco": "Ubá/MG"
     },
     {
       "data": "2027-01-06",
       "equipe": "DELTA",
-      "nome": "DELFINO***",
+      "nome": "CARLOS HENRIQUE DE ASSIS DELFINO***",
       "endereco": "Ubá/MG"
     },
     {
@@ -2520,13 +2520,13 @@
     {
       "data": "2027-01-08",
       "equipe": "BRAVO",
-      "nome": "TÁTICO ANDERSON SILVA DE ALMEIDA*** MATEUS OLIMPIO MARCELINO DA",
+      "nome": "ANDERSON SILVA DE ALMEIDA***",
       "endereco": "Ubá/MG"
     },
     {
       "data": "2027-01-08",
       "equipe": "DELTA",
-      "nome": "SILVA***",
+      "nome": "MATEUS OLIMPIO MARCELINO DA SILVA***",
       "endereco": "Ubá/MG"
     },
     {
@@ -2538,13 +2538,13 @@
     {
       "data": "2027-01-10",
       "equipe": "GEPMOR BRAVO",
-      "nome": "MARCELINO ANDERSON JANUÁRIO GONÇALVES",
+      "nome": "ALEXSANDER FREITAS AGOSTINHO MARCELINO",
       "endereco": "Ubá/MG"
     },
     {
       "data": "2027-01-10",
       "equipe": "BRAVO",
-      "nome": "TÁTICO FILHO",
+      "nome": "ANDERSON JANUÁRIO GONÇALVES FILHO",
       "endereco": "Ubá/MG"
     },
     {
@@ -2568,7 +2568,7 @@
     {
       "data": "2027-01-12",
       "equipe": "BRAVO",
-      "nome": "TÁTICO MARCO ANTÔNIO SILVA",
+      "nome": "MARCO ANTÔNIO SILVA",
       "endereco": "Ubá/MG"
     },
     {
@@ -2592,7 +2592,7 @@
     {
       "data": "2027-01-14",
       "equipe": "BRAVO",
-      "nome": "TÁTICO WELLINGTON LOPES PEREIRA",
+      "nome": "WELLINGTON LOPES PEREIRA",
       "endereco": "Ubá/MG"
     },
     {
@@ -2610,19 +2610,19 @@
     {
       "data": "2027-01-16",
       "equipe": "GEPMOR BRAVO",
-      "nome": "GUILHERME AUGUSTO CASAL*** HELIO AUGUSTO GONCALVES",
+      "nome": "GUILHERME AUGUSTO CASAL***",
       "endereco": "Ubá/MG"
     },
     {
       "data": "2027-01-16",
       "equipe": "BRAVO",
-      "nome": "TÁTICO RUFFATO*** LEONARDO RODRIGUES",
+      "nome": "HELIO AUGUSTO GONCALVES RUFFATO***",
       "endereco": "Ubá/MG"
     },
     {
       "data": "2027-01-16",
       "equipe": "DELTA",
-      "nome": "FERNANDES***",
+      "nome": "LEONARDO RODRIGUES FERNANDES***",
       "endereco": "Ubá/MG"
     },
     {
@@ -2640,19 +2640,19 @@
     {
       "data": "2027-01-18",
       "equipe": "BRAVO",
-      "nome": "TÁTICO WEMERSON JUNIO VICENTE*** JOSE WILLIAM SCHIAVON",
+      "nome": "WEMERSON JUNIO VICENTE***",
       "endereco": "Ubá/MG"
     },
     {
       "data": "2027-01-18",
       "equipe": "DELTA",
-      "nome": "LEOPOLDINO*** TOMAS HUMBERTO SILVA DOS",
+      "nome": "JOSE WILLIAM SCHIAVON LEOPOLDINO***",
       "endereco": "Ubá/MG"
     },
     {
       "data": "2027-01-18",
       "equipe": "ECHO",
-      "nome": "SANTOS*** ALEXSANDER FREITAS AGOSTINHO",
+      "nome": "TOMAS HUMBERTO SILVA DOS SANTOS***",
       "endereco": "Ubá/MG"
     },
     {
@@ -2664,7 +2664,7 @@
     {
       "data": "2027-01-20",
       "equipe": "BRAVO",
-      "nome": "TÁTICO FREDERICO CÂNDIDO DE ARAÚJO",
+      "nome": "FREDERICO CÂNDIDO DE ARAÚJO",
       "endereco": "Ubá/MG"
     },
     {
@@ -2688,7 +2688,7 @@
     {
       "data": "2027-01-22",
       "equipe": "BRAVO",
-      "nome": "TÁTICO REINALDO LUIZ ROSA JÚNIOR",
+      "nome": "REINALDO LUIZ ROSA JÚNIOR",
       "endereco": "Ubá/MG"
     },
     {
@@ -2712,13 +2712,13 @@
     {
       "data": "2027-01-24",
       "equipe": "BRAVO",
-      "nome": "TÁTICO MATHEUS COSTA PIEROPAN*** CARLOS HENRIQUE DE ASSIS",
+      "nome": "MATHEUS COSTA PIEROPAN***",
       "endereco": "Ubá/MG"
     },
     {
       "data": "2027-01-24",
       "equipe": "DELTA",
-      "nome": "DELFINO***",
+      "nome": "CARLOS HENRIQUE DE ASSIS DELFINO***",
       "endereco": "Ubá/MG"
     },
     {
@@ -2736,13 +2736,13 @@
     {
       "data": "2027-01-26",
       "equipe": "BRAVO",
-      "nome": "TÁTICO ANDERSON SILVA DE ALMEIDA*** MATEUS OLIMPIO MARCELINO DA",
+      "nome": "ANDERSON SILVA DE ALMEIDA***",
       "endereco": "Ubá/MG"
     },
     {
       "data": "2027-01-26",
       "equipe": "DELTA",
-      "nome": "SILVA***",
+      "nome": "MATEUS OLIMPIO MARCELINO DA SILVA***",
       "endereco": "Ubá/MG"
     },
     {
@@ -2754,13 +2754,13 @@
     {
       "data": "2027-01-28",
       "equipe": "GEPMOR BRAVO",
-      "nome": "MARCELINO ANDERSON JANUÁRIO GONÇALVES",
+      "nome": "ALEXSANDER FREITAS AGOSTINHO MARCELINO",
       "endereco": "Ubá/MG"
     },
     {
       "data": "2027-01-28",
       "equipe": "BRAVO",
-      "nome": "TÁTICO FILHO",
+      "nome": "ANDERSON JANUÁRIO GONÇALVES FILHO",
       "endereco": "Ubá/MG"
     },
     {
@@ -2784,7 +2784,7 @@
     {
       "data": "2027-01-30",
       "equipe": "BRAVO",
-      "nome": "TÁTICO MARCO ANTÔNIO SILVA",
+      "nome": "MARCO ANTÔNIO SILVA",
       "endereco": "Ubá/MG"
     },
     {
