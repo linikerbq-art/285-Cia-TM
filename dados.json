@@ -1,8 +1,8 @@
 {
   "egressosLink": "https://lookerstudio.google.com/u/0/reporting/14aa6b86-a831-4533-9371-16f828fa64f1/page/XJ8dC",
   "escalaStatus": "Atualizado via \"01 - ESCALA DE JANEIRO.xlsx - ESCALA (1).pdf\" em 26/12/2026. (10 militares salvos em 01/2027)",
-  "operacoesStatus": "Atualizado via \"CARTA DE OPERAÇÕES 285 CIA TM 21 A 31 DE DEZEMBRO (2).xlsx - 2110-3110 (1).pdf\" em 20/12/2026. (41 op. aplicadas para GEPMOR BRAVO, BRAVO, ECHO, DELTA)",
-  "egressosStatus": "Atualizado via \"Ordem de Serviço 57-26 VISITA DE EGRESSO DEZEMBRO (1).pdf\" em 20/12/2026. (56 alvos aplicados para GEPMOR BRAVO, BRAVO, DELTA, ECHO)",
+  "operacoesStatus": "Atualizado via \"Carta de Operações - 285 Cia Tático Móvel (01 a 10 Jan 2027).pdf\" em 29/12/2026. (22 op. aplicadas para GEPMOR BRAVO, BRAVO, ECHO, DELTA)",
+  "egressosStatus": "Atualizado via \"Ordem de Serviço 01-27 VISITA DE EGRESSO JANEIRO.docx.pdf\" em 29/12/2026. (60 alvos aplicados para GEPMOR BRAVO, BRAVO, DELTA, ECHO)",
   "meta": {
     "escala": {
       "updatedAt": 1798312821573,
@@ -14,20 +14,22 @@
       ]
     },
     "operacoes": {
-      "updatedAt": 0,
-      "fileName": "padrao",
+      "updatedAt": 1798545527181,
+      "fileName": "Carta de Operações - 285 Cia Tático Móvel (01 a 10 Jan 2027).pdf",
       "months": [
-        "2026-12"
+        "2026-12",
+        "2027-01"
       ],
       "ranges": [
         "2026-12:11..20"
       ]
     },
     "egressos": {
-      "updatedAt": 0,
-      "fileName": "padrao",
+      "updatedAt": 1798545137816,
+      "fileName": "Ordem de Serviço 01-27 VISITA DE EGRESSO JANEIRO.docx.pdf",
       "months": [
-        "2026-12"
+        "2026-12",
+        "2027-01"
       ]
     }
   },
@@ -1279,6 +1281,825 @@
       "horario": "14:00 às 14:30",
       "apoio": "GEPMOR",
       "responsavel": ""
+    },
+    {
+      "data": "2027-01-01",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PALMEIRAS/ CÓRREGO DOS BRAGUINHAS- UBA",
+      "horario": "18:00 às 18:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-01",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-01",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA/TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-02",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "PALMEIRAS/ CÓRREGO DOS",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-02",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-02",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA/TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-03",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-03",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-03",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA/TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-04",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-04",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "15:00 às 15:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-04",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA/TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-05",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-05",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-05",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "15:00 às 15:30",
+      "apoio": "ROCCA/TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-06",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-06",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-06",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA/TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-07",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-07",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-07",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-07",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA/TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-08",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-08",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-08",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "15:00 às 15:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-09",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-09",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBA",
+      "horario": "22:00 às 22:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-09",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-10",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-10",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PALMEIRAS/ CÓRREGO DOS BRAGUINHAS- UBA",
+      "horario": "22:00 às 22:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-10",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-11",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-12",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-12",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PALMEIRAS/ CÓRREGO DOS BRAGUINHAS- UBA",
+      "horario": "18:00 às 18:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-12",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-13",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL- UBA",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-13",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "21:00 às 21:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-13",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-14",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-14",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "21:00 às 21:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-14",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "15:00 às 15:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-15",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-15",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBÁ",
+      "horario": "17:00 às 17:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-15",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-15",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "15:00 às 15:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-16",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "21:00 às 21:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-16",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-17",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-17",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "21:00 às 21:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-17",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-18",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-18",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "16:00 às 16:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-18",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "15:00 às 15:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-19",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA / TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-19",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "SOLAR - UBA",
+      "horario": "22:00 às 22:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-19",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-20",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA / TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-20",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM ZQC",
+      "local": "PALMEIRAS/ CÓRREGO DOS BRAGUINHAS- UBA",
+      "horario": "22:00 às 22:30",
+      "apoio": "TM ECHO/ TM ALPHA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-20",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-21",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "14:00 às 14:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-21",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "16:00 às 16:30",
+      "apoio": "ROCCA/TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-22",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "PALMEIRAS/ CÓRREGO DOS",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-22",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-22",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA/TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-23",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-23",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-23",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA/TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-24",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-24",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "15:00 às 15:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-24",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA/TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-25",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-25",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-25",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "15:00 às 15:30",
+      "apoio": "ROCCA/TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-26",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-26",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-26",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA/TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-27",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-27",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "INDUSTRIAL (BECO DO ZANGA)",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-27",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL (QUEROSENE) - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA/TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-28",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-28",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-28",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "20:00 às 20:30",
+      "apoio": "ROCCA/TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-29",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-29",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "15:00 às 15:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-29",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA/TM BRAVO",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-30",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-30",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "PIRES DA LUZ - UBÁ",
+      "horario": "20:00 às 20:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-30",
+      "equipe": "DELTA",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "FAZENDINHA - UBÁ",
+      "horario": "15:00 às 15:30",
+      "apoio": "ROCCA/TM DELTA",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-31",
+      "equipe": "ECHO",
+      "natureza": "Y07003 - INCURSÃO EM",
+      "local": "Conforme Carta de Operações",
+      "horario": "Conforme Carta",
+      "apoio": "TM ECHO/TM",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-31",
+      "equipe": "GEPMOR BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "VILA CASAL - UBA",
+      "horario": "15:00 às 15:30",
+      "apoio": "GEPMOR",
+      "responsavel": ""
+    },
+    {
+      "data": "2027-01-31",
+      "equipe": "BRAVO",
+      "natureza": "Y07001 - BATIDA POLICIAL",
+      "local": "SÃO DOMINGOS - UBA",
+      "horario": "17:00 às 17:30",
+      "apoio": "ROCCA/TM BRAVO",
+      "responsavel": ""
     }
   ],
   "egressos": [
@@ -1616,6 +2437,366 @@
       "data": "2026-12-30",
       "equipe": "ECHO",
       "nome": "LEONARDO RODRIGUES FERNANDES***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-02",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "EVERTON DE LOURDES CARVALHO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-02",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO FREDERICO CÂNDIDO DE ARAÚJO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-02",
+      "equipe": "DELTA",
+      "nome": "GABRIEL DE SOUZA FELISBERTO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-02",
+      "equipe": "ECHO",
+      "nome": "JOÃO PEDRO PEREIRA DA SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-04",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "RAY FRANCA DOS ANJOS",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-04",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO REINALDO LUIZ ROSA JÚNIOR",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-04",
+      "equipe": "DELTA",
+      "nome": "SEBASTIÃO LUIZ DE SOUZA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-04",
+      "equipe": "ECHO",
+      "nome": "SIMONE DA SILVA COSTA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-06",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "MARCOS FELIPE GONÇALVES DA SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-06",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO MATHEUS COSTA PIEROPAN*** CARLOS HENRIQUE DE ASSIS",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-06",
+      "equipe": "DELTA",
+      "nome": "DELFINO***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-06",
+      "equipe": "ECHO",
+      "nome": "OTAVIO SIQUEIRA ALMEIDA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-08",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "AFONSO CARLOS BESSA DA SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-08",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO ANDERSON SILVA DE ALMEIDA*** MATEUS OLIMPIO MARCELINO DA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-08",
+      "equipe": "DELTA",
+      "nome": "SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-08",
+      "equipe": "ECHO",
+      "nome": "PAULO VITOR FAGUNDES DA SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-10",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "MARCELINO ANDERSON JANUÁRIO GONÇALVES",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-10",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO FILHO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-10",
+      "equipe": "DELTA",
+      "nome": "CARLOS EDUARDO LEANDRO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-10",
+      "equipe": "ECHO",
+      "nome": "EMERSON JAIRO DE PAULA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-12",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "LUCIANO MOREIRA RODRIGUES",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-12",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO MARCO ANTÔNIO SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-12",
+      "equipe": "DELTA",
+      "nome": "MARCOS PAULO DONOLA DE OLIVEIRA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-12",
+      "equipe": "ECHO",
+      "nome": "PAULO ROBERTO NICOLAU DE AQUINO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-14",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "TEOFILO DE MELO SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-14",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO WELLINGTON LOPES PEREIRA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-14",
+      "equipe": "DELTA",
+      "nome": "WILLIAN MARTINS JÚNIOR",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-14",
+      "equipe": "ECHO",
+      "nome": "ALEXANDRE DA SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-16",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "GUILHERME AUGUSTO CASAL*** HELIO AUGUSTO GONCALVES",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-16",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO RUFFATO*** LEONARDO RODRIGUES",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-16",
+      "equipe": "DELTA",
+      "nome": "FERNANDES***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-16",
+      "equipe": "ECHO",
+      "nome": "KASSIO GUIMARAES DOS SANTOS***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-18",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "WELLINGTON BRANDAO DA COSTA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-18",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO WEMERSON JUNIO VICENTE*** JOSE WILLIAM SCHIAVON",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-18",
+      "equipe": "DELTA",
+      "nome": "LEOPOLDINO*** TOMAS HUMBERTO SILVA DOS",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-18",
+      "equipe": "ECHO",
+      "nome": "SANTOS*** ALEXSANDER FREITAS AGOSTINHO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-20",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "EVERTON DE LOURDES CARVALHO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-20",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO FREDERICO CÂNDIDO DE ARAÚJO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-20",
+      "equipe": "DELTA",
+      "nome": "GABRIEL DE SOUZA FELISBERTO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-20",
+      "equipe": "ECHO",
+      "nome": "JOÃO PEDRO PEREIRA DA SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-22",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "RAY FRANCA DOS ANJOS",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-22",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO REINALDO LUIZ ROSA JÚNIOR",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-22",
+      "equipe": "DELTA",
+      "nome": "SEBASTIÃO LUIZ DE SOUZA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-22",
+      "equipe": "ECHO",
+      "nome": "SIMONE DA SILVA COSTA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-24",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "MARCOS FELIPE GONÇALVES DA SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-24",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO MATHEUS COSTA PIEROPAN*** CARLOS HENRIQUE DE ASSIS",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-24",
+      "equipe": "DELTA",
+      "nome": "DELFINO***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-24",
+      "equipe": "ECHO",
+      "nome": "OTAVIO SIQUEIRA ALMEIDA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-26",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "AFONSO CARLOS BESSA DA SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-26",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO ANDERSON SILVA DE ALMEIDA*** MATEUS OLIMPIO MARCELINO DA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-26",
+      "equipe": "DELTA",
+      "nome": "SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-26",
+      "equipe": "ECHO",
+      "nome": "PAULO VITOR FAGUNDES DA SILVA***",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-28",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "MARCELINO ANDERSON JANUÁRIO GONÇALVES",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-28",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO FILHO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-28",
+      "equipe": "DELTA",
+      "nome": "CARLOS EDUARDO LEANDRO",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-28",
+      "equipe": "ECHO",
+      "nome": "EMERSON JAIRO DE PAULA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-30",
+      "equipe": "GEPMOR BRAVO",
+      "nome": "LUCIANO MOREIRA RODRIGUES",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-30",
+      "equipe": "BRAVO",
+      "nome": "TÁTICO MARCO ANTÔNIO SILVA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-30",
+      "equipe": "DELTA",
+      "nome": "MARCOS PAULO DONOLA DE OLIVEIRA",
+      "endereco": "Ubá/MG"
+    },
+    {
+      "data": "2027-01-30",
+      "equipe": "ECHO",
+      "nome": "PAULO ROBERTO NICOLAU DE AQUINO",
       "endereco": "Ubá/MG"
     }
   ],
